@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · N · Log</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;letter-spacing:inherit}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;box-sizing:border-box;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">AP-0004</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<button style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button><div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>41,200 cr/h</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>3 · 2 supervisor · 1 nobody</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="Z6-LCARS-Autopilot.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span>
+<span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">175,000</span></span>
+<span style="color:#9a9aa5">Faction <span style="color:#f5f6fa;font-weight:600">Cosmic</span></span>
+<span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">2</span></span>
+</div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="Z4-LCARS-Galaxy.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Galaxy</span></a><a href="Z3-LCARS-Fleet-List.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Fleet</span></a><a href="Z6-LCARS-Autopilot.dc.html" aria-current="page" style="height:44px;flex:none;background:#f5f6fa;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Autopilot</span></a><a href="Z7-LCARS-Routes.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Routes</span></a><a href="Z11-LCARS-Prices.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">06</span><span>Trading</span></a><a href="Z12-LCARS-Contracts.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">07</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">AP-0004</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:stretch;height:44px;gap:4px;flex:none">
+<div style="flex:1;min-width:0;background:#15151c;display:flex;align-items:center;gap:14px;padding:0 14px 0 18px;white-space:nowrap;border-radius:22px 0 0 22px">
+<span style="font-size:19px;font-weight:700;color:#33cc99">Autopilot</span>
+<span style="flex:1"></span>
+<div style="display:flex;gap:3px;border-radius:14px;overflow:hidden"><a href="Z6-LCARS-Autopilot.dc.html" style="height:28px;padding:0 16px;background:#3a2d22;color:#ffbb88;font-weight:600;display:flex;align-items:center;text-decoration:none">Status</a><a href="Z8-LCARS-Knobs.dc.html" style="height:28px;padding:0 16px;background:#3a2d22;color:#ffbb88;font-weight:600;display:flex;align-items:center;text-decoration:none">Knobs</a><a href="Z9-LCARS-Model.dc.html" style="height:28px;padding:0 16px;background:#3a2d22;color:#ffbb88;font-weight:600;display:flex;align-items:center;text-decoration:none">Model</a><a href="Z10-LCARS-Log.dc.html" style="height:28px;padding:0 16px;background:#ffbb88;color:#000;font-weight:600;display:flex;align-items:center;text-decoration:none">Log</a></div>
+<button style="height:30px;padding:0 14px;border-radius:15px;background:#15151c;color:#f5f6fa;box-shadow:inset 0 0 0 1px #55555f">Replan now</button>
+</div>
+</div><div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:8px">
+<div style="display:flex;flex-direction:column;gap:4px;min-height:0;min-width:0">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#0c0c10;margin-bottom:4px"><button style="height:26px;padding:0 10px;border-radius:13px;background:#f5f6fa;color:#000;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">All</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Lifecycle</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Decisions</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Ship tasks</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Earnings</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Errors</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Knobs</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Supervisor</button><button style="height:26px;padding:0 10px;border-radius:13px;background:#15151c;color:#9a9aa5;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px #33333e">Anomalies</button><span style="flex:1"></span><button role="switch" aria-checked="true" style="display:flex;align-items:center;gap:8px;background:transparent;color:#f5f6fa;font-size:12px;padding:0">Collapse repeats<span style="width:40px;height:22px;border-radius:11px;background:#7788ff;display:flex;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box"><span style="width:18px;height:18px;border-radius:50%;background:#000"></span></span></button></div>
+<div style="display:grid;grid-template-columns:96px 104px minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:12px;align-items:center;font-size:12px;color:#9a9aa5;padding:4px 12px"><span>Time</span><span>Kind</span><span>Event</span><span>Ship</span><span>Summary</span></div>
+<div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px">
+<button style="display:grid;grid-template-columns:96px 104px minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:12px;align-items:center;min-height:40px;padding:0 12px;background:#1a1d33;color:#f5f6fa;text-align:left;box-shadow:inset 3px 0 0 #7788ff"><span style="font-size:13px;color:#9a9aa5">19:44:01</span><span style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#7788ff;flex:none"></span>Decision</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px">planner_shadow_assignment</span><span style="font-size:13px;color:#ffbb88">Radomsky-1</span><span style="font-size:13px;color:#9a9aa5">Scout A1 · score 50,000 · 20× since 19:42:26</span></button>
+<button style="display:grid;grid-template-columns:96px 104px minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:12px;align-items:center;min-height:40px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="font-size:13px;color:#9a9aa5">19:32:58</span><span style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#dd4444;flex:none"></span>Anomaly</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px">earnings_stalled</span><span style="font-size:13px;color:#ffbb88">—</span><span style="font-size:13px;color:#9a9aa5">No earnings in 60 min</span></button>
+<button style="display:grid;grid-template-columns:96px 104px minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:12px;align-items:center;min-height:40px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="font-size:13px;color:#9a9aa5">19:17:58</span><span style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#dd4444;flex:none"></span>Anomaly</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px">earnings_stalled</span><span style="font-size:13px;color:#ffbb88">—</span><span style="font-size:13px;color:#9a9aa5">No earnings in 60 min</span></button>
+<button style="display:grid;grid-template-columns:96px 104px minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:12px;align-items:center;min-height:40px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="font-size:13px;color:#9a9aa5">19:02:58</span><span style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#dd4444;flex:none"></span>Anomaly</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px">earnings_stalled</span><span style="font-size:13px;color:#ffbb88">—</span><span style="font-size:13px;color:#9a9aa5">No earnings in 60 min</span></button>
+<button style="display:grid;grid-template-columns:96px 104px minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:12px;align-items:center;min-height:40px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="font-size:13px;color:#9a9aa5">18:47:58</span><span style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#dd4444;flex:none"></span>Anomaly</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px">earnings_stalled</span><span style="font-size:13px;color:#ffbb88">—</span><span style="font-size:13px;color:#9a9aa5">No earnings in 60 min</span></button>
+<button style="display:grid;grid-template-columns:96px 104px minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:12px;align-items:center;min-height:40px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="font-size:13px;color:#9a9aa5">Nov 7 · 20:00</span><span style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99;flex:none"></span>Lifecycle</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px">armed</span><span style="font-size:13px;color:#ffbb88">—</span><span style="font-size:13px;color:#9a9aa5">Autopilot armed</span></button>
+<button style="height:36px;background:transparent;color:#9a9aa5;box-shadow:inset 0 0 0 1px #33333e;margin-top:4px;flex:none">Load older</button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto">
+<section style="position:relative;background:#000;border-left:12px solid #7788ff;border-top:5px solid #7788ff;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:4px;min-width:0;flex:none"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#7788ff;white-space:nowrap">Selected event</span><span style="font-size:12px;color:#9a9aa5">19:44:01</span>
+<div style="background:#0c0c10;padding:14px;display:flex;flex-direction:column">
+<span style="text-transform:none;letter-spacing:.02em;font-size:16px;font-weight:600;margin-bottom:6px">planner_shadow_assignment</span>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #1c1c24"><span style="font-size:13px;color:#9a9aa5">Ship</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px;text-align:right">RADOMSKY-1 at X1-PZ26-A1</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #1c1c24"><span style="font-size:13px;color:#9a9aa5">Chosen</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px;text-align:right">scout → X1-PZ26-A1</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #1c1c24"><span style="font-size:13px;color:#9a9aa5">Scout score</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px;text-align:right">50,000</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #1c1c24"><span style="font-size:13px;color:#9a9aa5">Market staleness</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px;text-align:right">5 h</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #1c1c24"><span style="font-size:13px;color:#9a9aa5">Mining score</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px;text-align:right">none · 0 candidates</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #1c1c24"><span style="font-size:13px;color:#9a9aa5">Contract score</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px;text-align:right">none</span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #1c1c24"><span style="font-size:13px;color:#9a9aa5">Credits at the time</span><span style="text-transform:none;letter-spacing:.02em;font-size:14px;text-align:right">175,000</span></div>
+<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><a href="Z6-LCARS-Autopilot.dc.html" style="height:30px;padding:0 14px;border-radius:15px;background:#7788ff;color:#000;font-weight:600;display:flex;align-items:center;text-decoration:none">See it in the plan ›</a><button style="height:30px;padding:0 14px;border-radius:15px;background:#2a2a33;color:#f5f6fa">Raw JSON</button></div>
+</div>
+<span style="font-size:12px;color:#9a9aa5;padding:0 4px">Repeats of one decision fold into a single row with a counter.</span>
+</section></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = { lcOpen: false, lcMode: 'armed' };
+renderVals() {
+return lcVals(this);
+}
+}
+</script>
+</body>
+</html>
