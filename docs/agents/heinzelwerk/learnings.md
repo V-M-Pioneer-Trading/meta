@@ -49,7 +49,6 @@ Curated by tech-lead at the end of each team run, merged by a human. Max 80 line
 ## st-gateway
 - **warning** (adopted: st-gateway/README.md): queues drain strictly interactive-first, no fairness cap; sustained operator traffic can starve background (autopilot), see ../st-gateway/src/tokenBucket.ts:76
 - **warning** (adopted: st-gateway/README.md): a failing center (rotated `AUTH_INTROSPECTION_SECRET`, trailing-slash URL) silently demotes every operator to background; one `console.warn` per minute is the only signal, see ../st-gateway/src/server.ts:64
-- **codebase** (adopted: st-gateway/README.md): `/metrics` latency counters are cumulative for the process life, so a bad minute is diluted, see ../st-gateway/src/tokenBucket.ts:63
 
 ## fleet-service
 - **discovery** (adopted: fleet-service/README.md): no retries on any upstream call; one failed fetch fails the request, see ../fleet-service/src/spacetraders/client.ts:73
@@ -70,6 +69,7 @@ Curated by tech-lead at the end of each team run, merged by a human. Max 80 line
 - **warning** (#203): the react-hooks compiler lint rules reject reading a ref inside a function handed to a render prop, and a `useCallback` that refers to itself; `BandMenu` focuses its trigger by element id and keys its one-open handle on a `Symbol` instead, see ../command-interface/src/components/common/BandMenu.tsx:46
 - **warning** (#205): Windows and macOS file systems ignore case, so a pure `helm.ts` beside `Helm.tsx` is one import path and TypeScript fails with TS1149 under `forceConsistentCasingInFileNames`; give a component's pure rules module its own name (`helmRows.ts`), see ../command-interface/tsconfig.json:15
 - **warning** (#206): never junction or symlink `node_modules` into a throwaway screenshot worktree and then `git worktree remove` it: the removal deletes through the link (it emptied the task worktree's node_modules bin folder; `npm ci` restored it); run `npm ci` in the throwaway worktree or remove the link first (verified 2026-12-10: frontend-206's harness worktree, PR command-interface#71 done note)
+- **warning** (#203, #204, #207): a PR that adds or removes lines in a cited file shifts every later `file:NN` citation of it in CLAUDE.md, design.md, repo-map.md and team.md, and `check-refs` stays green because the shifted line still exists; re-derive every citation past the edit by content, and after a docs rebase with conflicts take the upstream docs whole, redo the prose, then re-map old citations from the `git diff -U0` hunks (verified 2026-12-10: stale refs failed a validation round of command-interface#68, #69 and #72)
 
 ## eslint-config
 - **warning** (adopted: eslint-config/README.md): one eslint-config release does not lint identically across consumers: caret peers (typescript-eslint, react-hooks deps) resolve per lockfile (../eslint-config/package.json:47). A `vite.config.ts` gets type info via the project service and must be in a tsconfig, else ESLint reports it not found; command-interface keeps `vite.config.js`, see ../eslint-config/index.js:137
