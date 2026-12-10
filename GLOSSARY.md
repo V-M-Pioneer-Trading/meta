@@ -157,3 +157,10 @@ but auth-service verifies a token.*
   the autopilot holds no task for has **no task**; the planner calls it idle
   and may give it one on the next replan. _Avoid_: "idle pool" for it: the pool
   new and unused ships wait in is not built yet (meta#198).
+- **Running** / **offered** / **expired** contract — where a contract stands
+  by the clock. Running: accepted, not fulfilled, its deadline not past.
+  Offered: not accepted, its deadline to accept not past. Expired: accepted
+  and past its deadline without being fulfilled; it can no longer be
+  fulfilled. An offer that lapsed unaccepted is none of these (meta#193 owns
+  contracts seen and passed over). _Avoid_: active contract (the old word
+  for accepted and unfulfilled, past deadline included).
