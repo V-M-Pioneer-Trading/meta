@@ -124,7 +124,7 @@ but auth-service verifies a token.*
   The AI supervisor may write `policy` knobs only.
 - **Reserve floor** — the credit balance the planner never spends past: work
   whose estimated cost would breach it is dropped, not scored against.
-  _Avoid_: cash floor. No code identifier uses it; exempt text: the knob description and a scoring comment still say "cash floor" (`../automation-service/src/knobs.ts:179`, `../automation-service/src/scoring.ts:116`).
+  _Avoid_: cash floor. No code identifier uses it; exempt text: the knob description and a scoring comment still say "cash floor" (`../automation-service/src/knobs.ts:179`, `../automation-service/src/scoring.ts:116`), and command-interface's Shipyard Buy label "Below the cash floor", quoted from the redesign spec (`../command-interface/src/components/shipyard/buyGate.ts:23,77`); its code, tests and docs say reserve floor.
 - **Field** — an asteroid field: a mining target.
 - **Cycle** — one round of a task, travel and work included; the planner
   prices every task as credits per cycle over cycle hours.
