@@ -164,3 +164,12 @@ but auth-service verifies a token.*
   fulfilled. An offer that lapsed unaccepted is none of these (meta#193 owns
   contracts seen and passed over). _Avoid_: active contract (the old word
   for accepted and unfulfilled, past deadline included).
+- **Ship worth a look** — a ship the Overview puts in front of the operator
+  for one of three reasons, the first that applies: failures on its task, no
+  task, or under way longer than the others. A ship whose task is not known
+  (no answer) is not "no task" and is not worth a look for that. _Avoid_:
+  problem ship (open problems are anomalies), idle ship (the planner's word
+  for no task).
+- **Window average** — the mean credits per hour over the newest rollups the
+  operator sees, labelled with how many rollups it spans; a count of rollups,
+  not a stretch of hours. _Avoid_: hourly average, "6 h average".
