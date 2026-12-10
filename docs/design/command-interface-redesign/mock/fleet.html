@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · Fleet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;letter-spacing:inherit}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;box-sizing:border-box;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">FL-0064</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<button style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button><div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>41,200 cr/h</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>3 · 2 supervisor · 1 nobody</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="Z6-LCARS-Autopilot.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span><span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">[credits]</span></span><span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">64</span></span></div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="Z4-LCARS-Galaxy.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Galaxy</span></a><a href="Z3-LCARS-Fleet-List.dc.html" aria-current="page" style="height:44px;flex:none;background:#f5f6fa;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Fleet</span></a><a href="Z6-LCARS-Autopilot.dc.html" aria-current="false" style="height:44px;flex:none;background:#ff9966;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Autopilot</span></a><a href="Z7-LCARS-Routes.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Routes</span></a><a href="Z11-LCARS-Prices.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">06</span><span>Trading</span></a><a href="Z12-LCARS-Contracts.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">07</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">FL-0064</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+
+<div style="display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;background:#15151c;flex:none;white-space:nowrap;border-radius:20px 0 0 20px">
+<span style="font-size:19px;font-weight:700;color:#ffbb88">Fleet · 64 ships</span>
+<span style="background:#ffcc33;color:#000;font-weight:600;font-size:12px;padding:2px 8px">Example scale · numbers invented</span>
+<span style="flex:1"></span>
+<label style="display:flex;align-items:center;height:28px;width:260px;padding:0 10px;background:#000;box-shadow:inset 0 0 0 1px #33333e"><input placeholder="Find ship…" aria-label="Find ship" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#f5f6fa"></label>
+</div>
+<div style="display:flex;flex-direction:column;gap:3px;flex:none">
+<div style="display:flex;height:8px;gap:2px"><sc-for list="{{mix}}" as="m" hint-placeholder-count="6"><span style="flex:{{m.n}} 0 0;background:{{m.col}}"></span></sc-for></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px"><sc-for list="{{mix}}" as="m" hint-placeholder-count="6"><span style="display:flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:8px;height:8px;background:{{m.col}}"></span>{{m.label}} <span style="font-weight:700">{{m.n}}</span></span></sc-for><span style="flex:1"></span><span style="font-size:12px;color:#9a9aa5">New and unused ships wait in the idle pool; the autopilot takes from it and returns to it</span></div>
+</div>
+<section style="position:relative;background:#000;border-left:12px solid #7788ff;border-top:5px solid #7788ff;border-radius:22px 0 0 0;margin-top:10px;padding:14px 12px 10px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0">
+<span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#7788ff;white-space:nowrap">Ships · needs a look first</span>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:none">
+<div style="display:flex;gap:3px;border-radius:14px;overflow:hidden;flex:none"><sc-for list="{{kinds}}" as="y" hint-placeholder-count="7"><button onClick="{{y.pick}}" style="height:28px;padding:0 12px;background:{{y.bg}};color:{{y.col}};font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:8px;height:8px;background:{{y.dot}};display:{{y.dotShow}}"></span>{{y.label}}</button></sc-for></div>
+<div style="display:flex;gap:3px;border-radius:14px;overflow:hidden;flex:none"><sc-for list="{{systems}}" as="y" hint-placeholder-count="5"><button onClick="{{y.pick}}" style="height:28px;padding:0 12px;background:{{y.bg}};color:{{y.col}};font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap"><span style="width:8px;height:8px;background:{{y.dot}};display:{{y.dotShow}}"></span>{{y.label}}</button></sc-for></div>
+<span style="font-size:12px;color:#9a9aa5">A filter with no ships in it is not shown</span>
+</div>
+<div style="position:relative;display:flex;align-items:center;gap:12px;flex:none;padding:6px 12px;background:{{barBg}};min-height:42px;box-sizing:border-box">
+<span style="font-weight:700;color:{{selCol}};white-space:nowrap">{{selText}}</span>
+<div style="display:flex;gap:3px;border-radius:15px;overflow:hidden"><sc-for list="{{actions}}" as="a" hint-placeholder-count="4"><button onClick="{{a.go}}" style="height:30px;padding:0 16px;background:#ffbb88;color:#000;font-weight:700;white-space:nowrap">{{a.label}}</button></sc-for></div>
+<span style="flex:1"></span>
+<sc-if value="{{anySel}}" hint-placeholder-val="{{ true }}"><button onClick="{{clear}}" style="height:30px;padding:0 14px;background:transparent;color:#c8c8d2;box-shadow:inset 0 0 0 1px #33333e;white-space:nowrap">Clear</button></sc-if>
+<sc-if value="{{dlgReplan}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:120px;top:44px;width:540px;z-index:4;background:#000;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 14px 30px #000;padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:#ffbb88;font-size:16px">Replan {{selN}}</span><span style="font-size:12px;color:#9a9aa5">1 · Ask what would be best for them</span><sc-if value="{{evalHide}}" hint-placeholder-val="{{ true }}"><button onClick="{{doEval}}" style="align-self:flex-start;height:32px;padding:0 16px;border-radius:16px;background:#7788ff;color:#000;font-weight:700">Evaluate these ships</button></sc-if><sc-if value="{{evalShow}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;background:#ffcc33;color:#000;font-weight:600;font-size:12px;padding:1px 8px">Example · numbers invented</span><sc-for list="{{evalRows}}" as="e" hint-placeholder-count="2"><div style="background:#15151c;padding:8px 10px;display:flex;flex-direction:column;gap:3px;box-shadow:inset 3px 0 0 {{e.vCol}}"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:700;color:#ffbb88">{{e.name}}</span><span style="font-size:12px;color:{{e.vCol}};font-weight:700">{{e.verdict}}</span></div><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>Best: {{e.best}}</span><span style="font-weight:700;white-space:nowrap">{{e.bestV}}</span></div><span style="font-size:12px;color:#9a9aa5">Now: {{e.now}}</span><span style="font-size:12px;color:#9a9aa5">{{e.close}}</span></div></sc-for></sc-if><span style="font-size:12px;color:#9a9aa5;margin-top:4px">2 · Or move them to another kind of work · the autopilot picks the actual task</span><sc-for list="{{prefs}}" as="p" hint-placeholder-count="5"><button onClick="{{p.pick}}" role="radio" aria-checked="{{p.on}}" style="display:flex;align-items:center;gap:10px;min-height:34px;padding:0 10px;background:{{p.bg}};color:#f5f6fa;text-align:left"><span style="width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid #ffbb88;background:{{p.dot}};flex:none"></span><span style="flex:1">{{p.label}}</span><span style="font-size:12px;color:#9a9aa5">{{p.note}}</span></button></sc-for><span style="font-size:12px;color:#9a9aa5;line-height:1.4">Neither exists in the autopilot yet · meta#192</span>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden;align-self:flex-end"><button onClick="{{closeDlg}}" style="height:34px;padding:0 18px;background:#3a2d22;color:#ffbb88;font-weight:700">Cancel</button><button onClick="{{closeDlg}}" style="height:34px;padding:0 20px;background:#ffbb88;color:#000;font-weight:700">Move</button></div>
+</div></sc-if>
+<sc-if value="{{dlgCourse}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:120px;top:44px;width:430px;z-index:4;background:#000;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 14px 30px #000;padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:#ffbb88;font-size:16px">Set course for {{selN}}</span><div style="display:flex;gap:3px;border-radius:14px;overflow:hidden;align-self:flex-start"><button style="height:28px;padding:0 12px;background:#cc88ff;color:#000;font-weight:700">X1-PZ26</button><button style="height:28px;padding:0 12px;background:#2b1f3a;color:#c9a8ff;font-weight:700">X1-FH26</button><button style="height:28px;padding:0 12px;background:#2b1f3a;color:#c9a8ff;font-weight:700">X1-SV21</button><button style="height:28px;padding:0 12px;background:#2b1f3a;color:#c9a8ff;font-weight:700">X1-K68</button></div><label style="display:flex;align-items:center;height:34px;padding:0 10px;background:#0c0c10;box-shadow:inset 0 0 0 1px #33333e"><input placeholder="Waypoint, for example A1…" aria-label="Waypoint" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#f5f6fa"></label><span style="font-size:12px;color:#9a9aa5;line-height:1.4">Only the ticked ships in manual control go. A ship on autopilot is not flown by hand.</span>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden;align-self:flex-end"><button onClick="{{closeDlg}}" style="height:34px;padding:0 18px;background:#3a2d22;color:#ffbb88;font-weight:700">Cancel</button><button onClick="{{closeDlg}}" style="height:34px;padding:0 20px;background:#ffbb88;color:#000;font-weight:700">Send</button></div>
+</div></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:22px 140px 150px 80px minmax(0,1fr) 90px 90px 90px 140px;gap:12px;align-items:center;font-size:12px;color:#9a9aa5;padding:0 12px;flex:none"><span></span><span>Ship</span><span>Where</span><span>Status</span><span>Task · phase</span><span>Fuel</span><span>Cargo</span><span style="text-align:right">Earned 6 h</span><span>Flag</span></div>
+<div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="14">
+<div style="display:grid;grid-template-columns:22px 140px 150px 80px minmax(0,1fr) 90px 90px 90px 140px;gap:12px;align-items:center;min-height:38px;padding:0 12px;background:{{r.bg}};flex:none"><button onClick="{{r.toggle}}" role="checkbox" aria-checked="{{r.on}}" aria-label="{{r.aria}}" style="width:18px;height:18px;box-sizing:border-box;padding:0;border:2px solid #ffbb88;background:{{r.box}};color:#000;font-size:13px;line-height:14px;font-weight:700">{{r.tick}}</button><a href="Z2-LCARS-Ship.dc.html" style="font-weight:600;color:#ffbb88;font-size:15px;text-decoration:none;white-space:nowrap">Radomsky-{{r.n}} ›</a><span style="font-size:13px;white-space:nowrap">{{r.where}}</span><span style="font-size:12px;color:{{r.stc}}">{{r.st}}</span><span style="display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap"><span style="width:8px;height:8px;background:{{r.kc}};flex:none"></span>{{r.kind}}<span style="color:#9a9aa5">{{r.phase}}</span></span><span style="display:flex;align-items:center;gap:6px"><span style="flex:1;height:6px;background:#2a2a33;border-radius:3px;overflow:hidden"><span style="display:block;width:{{r.fu}}%;height:100%;background:#ff9900"></span></span><span style="font-size:12px;color:#9a9aa5;width:30px;text-align:right">{{r.fu}}%</span></span><span style="display:flex;align-items:center;gap:6px"><span style="flex:1;height:6px;background:#2a2a33;border-radius:3px;overflow:hidden"><span style="display:block;width:{{r.ca}}%;height:100%;background:#ffbb88"></span></span><span style="font-size:12px;color:#9a9aa5;width:30px;text-align:right">{{r.ca}}%</span></span><span style="text-align:right;font-size:14px">{{r.earn}}</span><span style="font-size:12px;color:{{r.fc}};font-weight:600;white-space:nowrap">{{r.flag}}</span></div>
+</sc-for>
+<button style="height:34px;background:transparent;color:#9a9aa5;box-shadow:inset 0 0 0 1px #33333e;flex:none">Show 50 more</button>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const FROWS = [{"n": 41, "where": "X1-K68 · B12", "st": "Orbit", "stc": "#a9b4ff", "kind": "Mining", "phase": "· extract", "fu": 38, "ca": 100, "earn": "1,200", "flag": "Failed 3× in a row", "fc": "#ff8a8a"}, {"n": 17, "where": "X1-SV21 · C3", "st": "Docked", "stc": "#33cc99", "kind": "Idle", "phase": "· 14 min", "fu": 71, "ca": 0, "earn": "3,900", "flag": "Idle 14 min", "fc": "#c8c8d2"}, {"n": 23, "where": "X1-SV21 · A1", "st": "Docked", "stc": "#33cc99", "kind": "Idle", "phase": "· 12 min", "fu": 64, "ca": 0, "earn": "4,100", "flag": "Idle 12 min", "fc": "#c8c8d2"}, {"n": 1, "where": "X1-PZ26 · A1", "st": "Docked", "stc": "#33cc99", "kind": "Manual", "phase": "· you", "fu": 100, "ca": 0, "earn": "0", "flag": "Manual", "fc": "#ffbb88"}, {"n": 2, "where": "X1-PZ26 · B8", "st": "Orbit", "stc": "#a9b4ff", "kind": "Mining", "phase": "· extract", "fu": 82, "ca": 45, "earn": "5,600", "flag": "", "fc": ""}, {"n": 3, "where": "X1-SV21 → X1-FH26", "st": "Transit", "stc": "#ffcc33", "kind": "Trade", "phase": "· go sell", "fu": 55, "ca": 100, "earn": "14,200", "flag": "", "fc": ""}, {"n": 4, "where": "X1-PZ26 · B9", "st": "Orbit", "stc": "#a9b4ff", "kind": "Mining", "phase": "· survey", "fu": 90, "ca": 10, "earn": "5,200", "flag": "", "fc": ""}, {"n": 5, "where": "X1-PZ26 · → B11", "st": "Transit", "stc": "#ffcc33", "kind": "Mining", "phase": "· to field", "fu": 76, "ca": 0, "earn": "4,800", "flag": "", "fc": ""}, {"n": 6, "where": "X1-SV21 · A2", "st": "Docked", "stc": "#33cc99", "kind": "Trade", "phase": "· buy", "fu": 48, "ca": 60, "earn": "13,900", "flag": "", "fc": ""}, {"n": 7, "where": "X1-PZ26 · → K83", "st": "Transit", "stc": "#ffcc33", "kind": "Contract", "phase": "· to destination", "fu": 61, "ca": 80, "earn": "9,000", "flag": "", "fc": ""}, {"n": 8, "where": "X1-PZ26 · D43", "st": "Docked", "stc": "#33cc99", "kind": "Contract", "phase": "· purchase", "fu": 88, "ca": 35, "earn": "7,500", "flag": "", "fc": ""}, {"n": 9, "where": "X1-PZ26 · → H50", "st": "Transit", "stc": "#ffcc33", "kind": "Scout", "phase": "· travel", "fu": 93, "ca": 0, "earn": "0", "flag": "", "fc": ""}, {"n": 10, "where": "X1-FH26 · C2", "st": "Orbit", "stc": "#a9b4ff", "kind": "Mining", "phase": "· extract", "fu": 67, "ca": 70, "earn": "5,900", "flag": "", "fc": ""}, {"n": 11, "where": "X1-PZ26 → X1-SV21", "st": "Transit", "stc": "#ffcc33", "kind": "Trade", "phase": "· go sell", "fu": 42, "ca": 100, "earn": "8,800", "flag": "", "fc": ""}];
+const KC = {"Mining": "#ff9900", "Trade": "#33cc99", "Contract": "#cc88ff", "Scout": "#7788ff", "Idle": "#55555f", "Manual": "#ffbb88"};
+const KINDS = [['all', 'All', 64], ['Mining', 'Mining', 29], ['Trade', 'Trade', 9], ['Contract', 'Contract', 9], ['Scout', 'Scout', 6], ['Idle', 'Idle', 8], ['Manual', 'Manual', 3]];
+const PREFS = [['any', 'Leave it to the autopilot', 'default'], ['Mining', 'Mining', 'becomes a miner'], ['Trade', 'Trade', 'becomes a trader'], ['Contract', 'Contracts', 'flies contracts'], ['Scout', 'Scouting', 'becomes a scout']];
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = { lcOpen: false, lcMode: 'armed', kind: 'all', sel: { 17: true, 23: true }, dlg: null, pref: 'any', rows: FROWS, evald: false };
+renderVals() {
+const self = this, S = this.state;
+const picked0 = S.rows.filter(function (r) { return S.sel[r.n]; }), n = picked0.length;
+const hasAuto = picked0.some(function (r) { return r.kind !== 'Manual'; }), hasManual = picked0.some(function (r) { return r.kind === 'Manual'; });
+const setKind = function (from, to, phase, flag, fc) { return function () { self.setState({ dlg: null, rows: S.rows.map(function (r) { return S.sel[r.n] && from(r) ? Object.assign({}, r, { kind: to, phase: phase, flag: flag, fc: fc }) : r; }) }); }; };
+const actions = [];
+if (hasAuto) actions.push({ label: 'Take manual control', go: setKind(function (r) { return r.kind !== 'Manual'; }, 'Manual', '· you', 'Manual', '#ffbb88') });
+if (hasManual) actions.push({ label: 'Back to autopilot', go: setKind(function (r) { return r.kind === 'Manual'; }, 'Idle', '· waiting for the planner', '', '') });
+if (hasManual) actions.push({ label: 'Set course…', go: function () { self.setState({ dlg: S.dlg === 'course' ? null : 'course' }); } });
+if (hasAuto) actions.push({ label: 'Replan these…', go: function () { self.setState({ dlg: S.dlg === 'replan' ? null : 'replan' }); } });
+const seg = function (on, label, pick, dot) { return { label: label, pick: pick, dot: dot || 'transparent', dotShow: dot ? 'block' : 'none', bg: on ? '#7788ff' : '#1d2140', col: on ? '#000' : '#a9b4ff' }; };
+// example only: what an evaluation could answer per ship
+const OPT = { Mining: ['Mining · X1-K68 field', 2400], Trade: ['Trade · SV21 → FH26', 2380], Contract: ['Contract · [delivery]', 1900], Scout: ['Scout · X1-FH26 markets', 1100] };
+const fmt = function (v) { return v.toLocaleString('en-US'); };
+const evalRows = picked0.filter(function (r) { return r.kind !== 'Manual'; }).map(function (r) { const order = ['Mining', 'Trade', 'Contract', 'Scout'].map(function (k) { return { k: k, label: OPT[k][0], v: OPT[k][1] + ((r.n * 37 + k.length * 53) % 9 - 4) * 40 }; }).sort(function (a, b) { return b.v - a.v; });
+  const best = order[0], cur = order.filter(function (o) { return o.k === r.kind; })[0], close = order.filter(function (o) { return o !== best && o.v >= best.v * 0.9; });
+  return { name: 'Radomsky-' + r.n, now: r.kind + (cur ? ' · ' + fmt(cur.v) + ' cr/h' : ' · earns nothing'), best: best.label, bestV: fmt(best.v) + ' cr/h', verdict: best.k === r.kind ? 'Already on the best work' : 'Would earn more', vCol: best.k === r.kind ? '#33cc99' : '#ffcc33',
+    close: close.length ? 'Close: ' + close.map(function (o) { return o.label + ' ' + fmt(o.v); }).join(' · ') : 'Nothing else comes close' }; });
+return Object.assign(lcVals(this), {
+  mix: [['Mining', 29], ['Trade', 9], ['Contract', 9], ['Scout', 6], ['Idle', 8], ['Manual', 3]].map(function (m) { return { label: m[0] === 'Contract' ? 'Contracts' : m[0] === 'Scout' ? 'Scouting' : m[0] === 'Idle' ? 'Idle pool' : m[0], n: m[1], col: KC[m[0]] }; }),
+  evalRows: evalRows, evalShow: !!S.evald, evalHide: !S.evald, doEval: function () { self.setState({ evald: true }); },
+  kinds: KINDS.filter(function (k) { return k[2] > 0; }).map(function (k) { return seg(S.kind === k[0], k[1] + ' ' + k[2], function () { self.setState({ kind: k[0] }); }, KC[k[0]]); }),
+  systems: [['All systems', 1], ['X1-PZ26 22', 0], ['X1-FH26 18', 0], ['X1-SV21 14', 0], ['X1-K68 10', 0]].map(function (y) { const o = seg(!!y[1], y[0], function () {}); if (y[1]) o.bg = '#cc88ff'; else { o.bg = '#2b1f3a'; o.col = '#c9a8ff'; } return o; }),
+  rows: S.rows.filter(function (r) { return S.kind === 'all' || r.kind === S.kind; }).map(function (r) { const on = !!S.sel[r.n]; return Object.assign({}, r, { on: on, tick: on ? '✓' : '', box: on ? '#ffbb88' : 'transparent', bg: on ? '#221a0c' : '#15151c', kc: KC[r.kind], flag: r.flag || 'On task', fc: r.fc || '#9a9aa5', aria: 'Select Radomsky-' + r.n,
+    toggle: function () { const c = Object.assign({}, S.sel); c[r.n] = !on; self.setState({ sel: c, dlg: null }); } }); }),
+  actions: actions, anySel: n > 0, selText: n ? n + ' selected' : 'Tick ships to act on several at once', selCol: n ? '#ffbb88' : '#9a9aa5', barBg: n ? '#221a0c' : '#0c0c10', selN: n + (n === 1 ? ' ship' : ' ships'),
+  clear: function () { self.setState({ sel: {}, dlg: null }); }, closeDlg: function () { self.setState({ dlg: null }); },
+  dlgReplan: S.dlg === 'replan', dlgCourse: S.dlg === 'course',
+  prefs: PREFS.map(function (p) { const on = S.pref === p[0]; return { label: p[1], note: p[2], on: on, bg: on ? '#221a0c' : '#15151c', dot: on ? '#ffbb88' : 'transparent', pick: function () { self.setState({ pref: p[0] }); } }; })
+});
+}
+}
+</script>
+</body>
+</html>

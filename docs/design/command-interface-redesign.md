@@ -1,0 +1,158 @@
+# command-interface redesign (LCARS frame, seven sections)
+
+Status: decided by the operator, 2026-12-09. Parent ticket: V-M-Pioneer-Trading/meta#200.
+This file is the source of truth for the redesign. Where it and a mock disagree, this file wins. Where it and `command-interface/docs/agents/heinzelwerk/design.md` or `command-interface/CLAUDE.md` disagree, **those win** unless a section below says "changes the rule".
+
+## Why
+
+The fleet is meant to run on autopilot. The operator comes in to see what is happening and to judge how well the autopilot does, and can still take any ship by hand. The UI has to stay usable with many systems and 50 to 100 ships. Today's single dashboard does not: one long ship column, every control of a ship visible at once, panels stacked over the map.
+
+## What is in this folder
+
+`command-interface-redesign/`
+
+- `screens/<name>.png`: what each screen looks like. Rendered without the sprite images and without the Antonio font (grey boxes and a fallback font are artefacts of the render, not design).
+- `mock/<name>.html`: the mock behind each picture. It is a design-tool template (`<x-dc>`, `<sc-if>`, `<sc-for>`, `{{holes}}`, inline styles, a small script with example state). **Read it for structure, copy, sizes and behaviour. Do not copy its markup, inline styles or script into the app.** Its `/_blob/...` images do not exist outside the design tool; the app draws sprites with `src/map/sprites`.
+
+| name | section | menu entry |
+|---|---|---|
+| `overview` | Overview, the start screen | 01 |
+| `galaxy` | Galaxy | 02 |
+| `fleet` | Fleet | 03 |
+| `autopilot-status`, `autopilot-knobs`, `autopilot-model`, `autopilot-log` | Autopilot, four tabs | 04 |
+| `routes` | Routes | 05 |
+| `trading` | Trading | 06 |
+| `contracts` | Contracts | 07 |
+| `system-map` | one system, opened from a map | none |
+| `ship` | one ship, opened from Fleet or a map | none |
+| `shipyard` | a shipyard, opened from a waypoint | none |
+| `frame-states` | states of the frame: autopilot button, arming, services, operator, panel states | |
+| `waypoint-panel` | what the system map says about a waypoint | |
+
+Numbers in the mocks that describe a fleet of 64 ships, routes between systems, trade goods and price history are invented to show scale. Bracketed text like `[price]` marks a value nobody had when the mock was drawn. Real at the time: the home system X1-PZ26 (83 waypoints, their types and positions), two ships, 175,000 credits, the knob list.
+
+## Rules that hold on every screen
+
+### The frame
+
+- An L-shaped frame: an elbow top left, a band along the top, a menu down the left. Sizes in the mock: menu 128 px wide, band 30 px high, elbow outer radius 44 px, 4 px black gaps between blocks, a peach block fills the rest of the menu column and ends in a rounded bottom-left corner.
+- **Menu**, top to bottom: Overview, Galaxy, Fleet, Autopilot, Routes, Trading, Contracts. Each block shows a two-digit number and the name. The current section is the light block. There is no menu entry for a ship, a system or a shipyard.
+- **Band**, left to right: a filler that joins the elbow, two short decorative blocks, the services button, the autopilot button, the operator block (initials, or "Log in").
+- Under the band: agent name, credits, faction, ship count (today's `AgentBar` stats).
+- The frame is the same on every section. Only the area right of the menu changes.
+
+### Panels and buttons
+
+- **Bracket**: a panel has a thick left edge with a rounded top-left corner and a thin top line in one accent colour; its title sits in the top line at the right, on black. This replaces the filled title bar of today's `Panel`. *Changes the rule* in design.md "Components / Panel".
+- **Solid bar** is kept for the two things that ask for attention only: open problems (red) and "not at default" (yellow).
+- **Joined buttons**: tabs, filters and any group of related actions are blocks side by side with a 3 px gap and one shared rounded outline; the chosen block is bright with black text, the others a dark tint of the same colour with coloured text.
+- A single action stays a `PillButton`.
+
+### Colour
+
+- Frame, brackets and joined buttons use orange, tan, peach, lavender and blue only.
+- **Green, yellow and red mean state, nothing else**: autopilot armed / paused / aborted, problems, changed values, earnings up or down.
+- Kinds of work keep one colour everywhere they appear as a small square or a bar: mining orange, trade green, contract lavender, scout blue, idle grey, manual tan.
+- New colours go through tokens in `src/styles/theme.css` (existing rule). Tints used by the mock that have no token yet: `#3a2d22` (dark tan), `#1d2140` (dark blue), `#2b1f3a` (dark lavender), `#221a0c` (selected row), `#15151c` (row), `#0c0c10` (panel fill).
+
+### Behaviour
+
+- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/galaxy`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/shipyard/<waypointSymbol>`). Static S3 hosting needs no rewrite rule for hashes. An unknown hash shows Overview.
+- **Signed out**: a visitor sees every screen and every number. Nothing is hidden. The operator block reads "Log in". Controls that change something follow the existing rule: rendered disabled with the reason in `title`, never hidden. (An earlier mock sheet says "not drawn"; the existing rule wins.) The backend refuses every POST, PUT, PATCH and DELETE without a session: V-M-Pioneer-Trading/meta#199.
+- **Autopilot button** (see `frame-states`): one button, its colour and label are the state: grey "off" (disarmed), blue "shadow" (armed, shadow), green "armed" (armed, live), yellow "paused", red "aborted". A click opens a small menu: the state in words, earnings per hour, open problems, the actions that apply (Arm…, Go live…, Pause, Resume, Abort) and a link to the Autopilot section. Arm… and Go live… open the dialog with the shadow / live choice and the warnings.
+- **Pause** means: ships finish the step they are on and start no new one (V-M-Pioneer-Trading/meta#197).
+- **A ship on autopilot is not flown by hand.** Set course, dock, orbit, refuel, buy, sell and fitting parts are available only for a ship in manual control; otherwise the screen offers one "Take manual control" button. Needs V-M-Pioneer-Trading/meta#191; until it exists there is no manual control and today's scope gating is the only gate.
+- **Spending credits** keeps today's two-step confirmation (design.md "Spend confirmation").
+- No-data states go through `QueryState` as today.
+
+## Screens
+
+Each entry: what it is for, what is on it, where the data comes from today, what waits for the backend.
+
+### Overview (start screen)
+
+For a glance: is the autopilot earning, is anything wrong, where are the ships.
+
+- Status band of three cells: credits per hour (last rollup and the window average), open problems, who has them.
+- The map. With one known system it is that system's map; it starts on the system with the most ships. Thin lines only, no flows.
+- Right panel with three tabs: **Activity** (ships per kind of work, "By route", "Ships worth a look"), **Problems** (one card per open problem), **Plan changes**.
+- Data today: `GET /api/automation/v1/metrics/context` (credits per hour), `GET /anomalies/digest` (problems, grouped by `dedupeKey`), `GET /autopilot/status`, `GET /api/agent/v1/ships` plus `GET /autopilot/ships/{shipSymbol}` (kind of work per ship).
+- Waits: a galaxy of several systems on this map (meta#201); "By route" (meta#124); "Plan changes" (no source today: events may cover it, to be checked when built); who has a problem (supervisor answer per anomaly is not in the digest).
+
+### Galaxy
+
+The map of maps, with layers switched on top: money and ship traffic between systems. Waits entirely for meta#201 (which systems are known) and meta#124 (flows). Until then the menu entry is disabled with the reason in `title`.
+
+### Fleet
+
+The list of every ship, made for many.
+
+- A thin bar of shares and the count per kind of work, read only.
+- Joined filters by kind of work and by system; a filter with no ships is not shown.
+- Rows: tick box, ship (opens the ship), where, status, task and phase, fuel, cargo, earned, flag. Ships that need a look come first.
+- Ticking ships opens the action bar. Actions appear only when they apply to a ticked ship: Take manual control, Back to autopilot, Set course… (manual ships only), Replan these… (evaluate, or move to another kind of work).
+- Data today: ships, per-ship task.
+- Waits: every group action (meta#191, meta#192); "earned" per ship (`GET /api/agent/v1/transactions` may be enough: to be checked when built); the idle pool as a kind (meta#198).
+
+### System map
+
+- Nothing picked: the right panel lists Ships and Waypoints (two tabs). A click on a row or on the map picks.
+- Ship picked: the panel shows the ship (picture, kind of work, where, fuel, cargo), quick actions, and "Ship details". A click on a waypoint then draws a course; nothing moves until "Fly there" is confirmed.
+- Waypoint picked, no ship: the panel shows type, a one-line description, market, shipyard, who is there, and "send a ship here".
+- A click on empty map, or Deselect, clears the pick.
+- The picked thing gets a ring and a glow.
+- Ships are drawn as their sprite with a small name chip, as long as a place holds at most three ships.
+- **Ships at fleet scale** (`screens/ship-names-at-scale.png`, meta#222). What a place with more than three ships shows depends on zoom:
+  - Far (whole system, and Overview's map): no ship sprites there. One small block per kind of work with its count, in the kind's colour.
+  - Near (the body fills about a third of the map): the ships spread on rings around the body, one ring per kind of work. The chip is the ship's number only (the part of the symbol after the last `-`).
+  - At any zoom a click on the blocks opens a small list: the count per kind, the first numbers, and a link to Fleet filtered to that place.
+  - Always named in full, at any zoom: the picked ship, ships under way, ships alone at their place, ships in manual control.
+- Below the map: zoom buttons and the "show on map" filters by waypoint type.
+- **Reuse `src/map` and `src/components/map`.** Zoom, pan, fit, sprites that grow less than distances (`ICON_ZOOM_EXPONENT`), orbitals fanned onto rings, and a ship's place in transit from `departureTime` and `arrival` already exist. The mock re-implements them crudely; do not port its code.
+- One layout change is decided: distances from the star are compressed so a wide system fits one screen with its inner waypoints still apart: radius on the chart = `R * (r / rmax) ^ 0.45`, direction unchanged. Cards and labels keep saying real units.
+- Data today: system waypoints, waypoint, market, shipyard, ships.
+- Waits: the manual-control gate (meta#191).
+
+### Ship
+
+Three columns: **Helm** (destinations with joined type filters and real distances, flight mode as a four-step slider Drift, Stealth, Cruise, Burn with Cruise as default, Navigate), **the ship at the waypoint** (Docked / Orbit switch; tabs Market, Cargo, Systems), **autopilot for this ship** (its task, phase and why; a small system map).
+
+- **Systems tab**: a blueprint. Module slots as a grid, a module covering as many cells as `requirements.slots`; mounting points around the hull; reactor and engine. A click on a slot shows what the part is. Read only until meta#196.
+- Data today: ship, cargo, cooldown, market, per-ship task, and every existing fleet-service action.
+- Waits: remove and install parts (meta#196); the manual gate (meta#191).
+
+### Autopilot
+
+One section, four tabs.
+
+- **Status**: open problems (grouped, with delivery state), plan by ship (task, phase, the options it weighed), plan changes, how good its decisions are.
+- **Knobs**: grouped by purpose: Balance of work (the task weights side by side), Thresholds, Safety, Timing. The three classes (policy, alerts, model priors) stay as the left-hand switch with one line each: "Fleet preferences. You and the supervisor may change them." / "What counts as something being wrong. Only you may change them." / "Assumptions used until the fleet has measured the real value. Only you may change them." Changed knobs are listed on the right with their recent changes.
+- **Model**: every belief, measured or still assumed.
+- **Log**: the events.
+- Data today: status, anomalies digest, events, knobs, model, metrics context, replan.
+- Waits: groups from the API (meta#194; until then the frontend maps knob names to groups); expected against actual per cycle; the supervisor's answer per problem.
+
+### Routes, Trading
+
+What the autopilot flies between systems and why (Routes, mining included), and goods, prices and trade routes in one place (Trading). Both wait for meta#124. Menu entries disabled until then.
+
+### Contracts
+
+- **Now**: what runs, what is offered, what the autopilot passed over and why. "Accept anyway" on a passed-over contract waits for meta#193.
+- **History**: finished contracts with paid, profit and expected.
+- Data today: `GET /api/agent/v1/contracts`, accept, fulfill.
+
+### Shipyard
+
+Ships for sale at one yard, the chosen one with its fit, price, and credits after the purchase.
+
+- A purchase that would leave credits below the knob `credit.reserveFloor` is not possible: Buy is disabled and the screen says "Below the cash floor".
+- A new ship joins the idle pool (meta#198); the screen only says so.
+- Data today: `GET /api/navigation/v1/waypoints/{symbol}/shipyard`, `POST /api/agent/v1/ships/purchase`, knobs. A yard lists its ship types always; prices and fits only after one of the operator's ships has been there.
+
+## Not in this redesign
+
+- Phone and narrow layouts. Sketches exist; the first version is for a desktop screen. Today's ≤1100 px reflow may be dropped where the frame makes it meaningless, as long as the page still scrolls.
+- The fleet mix (floors and ceilings per kind of work): designed, then dropped by the operator.
+- Replay of knob changes (meta#190, parked).
+- New ship sprites. The mock's ship pictures are stand-ins; the app keeps `src/map/sprites/ships.ts`.

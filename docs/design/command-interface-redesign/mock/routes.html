@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · V · Routes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;letter-spacing:inherit}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;box-sizing:border-box;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">RT-0005</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<button style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button><div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>41,200 cr/h</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>3 · 2 supervisor · 1 nobody</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="Z6-LCARS-Autopilot.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span>
+<span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">[credits]</span></span>
+<span style="color:#9a9aa5">Faction <span style="color:#f5f6fa;font-weight:600">Cosmic</span></span>
+<span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">64</span></span>
+</div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="Z4-LCARS-Galaxy.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Galaxy</span></a><a href="Z3-LCARS-Fleet-List.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Fleet</span></a><a href="Z6-LCARS-Autopilot.dc.html" aria-current="false" style="height:44px;flex:none;background:#ff9966;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Autopilot</span></a><a href="Z7-LCARS-Routes.dc.html" aria-current="page" style="height:44px;flex:none;background:#f5f6fa;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Routes</span></a><a href="Z11-LCARS-Prices.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">06</span><span>Trading</span></a><a href="Z12-LCARS-Contracts.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">07</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">RT-0005</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:stretch;height:44px;gap:4px;flex:none">
+<div style="flex:1;min-width:0;background:#15151c;display:flex;align-items:center;gap:14px;padding:0 14px 0 18px;white-space:nowrap;border-radius:22px 0 0 22px">
+<span style="font-size:19px;font-weight:700;color:#ffbb88">Routes</span><span style="font-size:12px;color:#9a9aa5">What the autopilot runs between systems, and what it passed over</span>
+<span style="flex:1"></span>
+
+<button style="height:30px;padding:0 14px;border-radius:15px;background:#15151c;color:#f5f6fa;box-shadow:inset 0 0 0 1px #55555f">Replan now</button>
+</div>
+</div><div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:8px">
+<div style="display:flex;flex-direction:column;gap:4px;min-height:0;min-width:0;overflow:auto">
+<section style="position:relative;background:#000;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:4px;min-width:0;flex:none"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#ffbb88;white-space:nowrap">Routes running now</span><span style="font-size:12px;color:#9a9aa5">Example · numbers invented, the trade loop is not built yet</span>
+<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 60px 100px 90px;gap:12px;align-items:center;font-size:12px;color:#9a9aa5;padding:4px 12px"><span>Kind</span><span>Route</span><span style="text-align:right">Ships</span><span style="text-align:right">Net cr / h</span><span style="text-align:right">Per ship</span></div>
+<button style="display:grid;grid-template-columns:90px minmax(0,1fr) 60px 100px 90px;gap:12px;align-items:center;min-height:44px;padding:0 12px;background:#12241d;color:#f5f6fa;text-align:left;box-shadow:inset 3px 0 0 #33cc99"><span style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:8px;height:8px;background:#33cc99;flex:none"></span>Trade</span><span style="font-size:15px;font-weight:700">X1-SV21 → X1-FH26 · equipment</span><span style="text-align:right">6</span><span style="text-align:right;font-size:16px;font-weight:600">14,300</span><span style="text-align:right;color:#9a9aa5">2,383</span></button>
+<button style="display:grid;grid-template-columns:90px minmax(0,1fr) 60px 100px 90px;gap:12px;align-items:center;min-height:44px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:8px;height:8px;background:#ff9900;flex:none"></span>Mining</span><span style="font-size:15px;font-weight:400">X1-PZ26 · mine and sell</span><span style="text-align:right">13</span><span style="text-align:right;font-size:16px;font-weight:600">9,800</span><span style="text-align:right;color:#9a9aa5">754</span></button>
+<button style="display:grid;grid-template-columns:90px minmax(0,1fr) 60px 100px 90px;gap:12px;align-items:center;min-height:44px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:8px;height:8px;background:#ff9900;flex:none"></span>Mining</span><span style="font-size:15px;font-weight:400">X1-FH26 · mine and sell</span><span style="text-align:right">12</span><span style="text-align:right;font-size:16px;font-weight:600">7,100</span><span style="text-align:right;color:#9a9aa5">592</span></button>
+<button style="display:grid;grid-template-columns:90px minmax(0,1fr) 60px 100px 90px;gap:12px;align-items:center;min-height:44px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:8px;height:8px;background:#ff9900;flex:none"></span>Mining</span><span style="font-size:15px;font-weight:400">X1-K68 → X1-PZ26 · mine, sell</span><span style="text-align:right">10</span><span style="text-align:right;font-size:16px;font-weight:600">5,600</span><span style="text-align:right;color:#9a9aa5">560</span></button>
+<button style="display:grid;grid-template-columns:90px minmax(0,1fr) 60px 100px 90px;gap:12px;align-items:center;min-height:44px;padding:0 12px;background:#0c0c10;color:#f5f6fa;text-align:left;box-shadow:none"><span style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:8px;height:8px;background:#33cc99;flex:none"></span>Trade</span><span style="font-size:15px;font-weight:400">X1-PZ26 → X1-SV21 · food</span><span style="text-align:right">3</span><span style="text-align:right;font-size:16px;font-weight:600">4,400</span><span style="text-align:right;color:#9a9aa5">1,467</span></button>
+<div style="display:flex;justify-content:space-between;padding:8px 12px;background:#15151c"><span>All routes</span><span style="font-size:16px;font-weight:700">41,200 cr / h</span></div>
+</section><section style="position:relative;background:#000;border-left:12px solid #7788ff;border-top:5px solid #7788ff;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:4px;min-width:0;flex:none"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#7788ff;white-space:nowrap">Looked at and passed over · last 24 h</span>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px;gap:12px;align-items:center;font-size:12px;color:#9a9aa5;padding:4px 12px"><span>Route</span><span>Why not</span><span style="text-align:right">Last look</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px;gap:12px;align-items:center;min-height:36px;padding:0 12px;background:#0c0c10"><span style="font-size:14px">X1-SV21 → X1-PZ26 · medicine</span><span style="font-size:13px;color:#9a9aa5">Slower round trip, lower score</span><span style="font-size:12px;color:#9a9aa5;text-align:right">12:40</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px;gap:12px;align-items:center;min-height:36px;padding:0 12px;background:#0c0c10"><span style="font-size:14px">X1-PZ26 → X1-FH26 · clothing</span><span style="font-size:13px;color:#9a9aa5">Prices 9 h old, scout sent first</span><span style="font-size:12px;color:#9a9aa5;text-align:right">11:05</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px;gap:12px;align-items:center;min-height:36px;padding:0 12px;background:#0c0c10"><span style="font-size:14px">X1-PZ26 → X1-SV21 · AI mainframes</span><span style="font-size:13px;color:#9a9aa5">One unit costs 124,462: breaks the cash floor</span><span style="font-size:12px;color:#9a9aa5;text-align:right">09:30</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px;gap:12px;align-items:center;min-height:36px;padding:0 12px;background:#0c0c10"><span style="font-size:14px">X1-FH26 → X1-K68 · jewelry</span><span style="font-size:13px;color:#9a9aa5">Nobody buys it at the far end</span><span style="font-size:12px;color:#9a9aa5;text-align:right">08:15</span></div>
+</section></div>
+<div style="display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto">
+<section style="position:relative;background:#000;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:4px;min-width:0;flex:none"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#ffbb88;white-space:nowrap">Why X1-SV21 → X1-FH26</span><span style="font-size:12px;color:#9a9aa5">Last decision · 13:02</span>
+<div style="background:#0c0c10;padding:12px;display:flex;flex-direction:column;gap:4px">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 70px 50px 70px;gap:8px;align-items:center;font-size:12px;color:#9a9aa5;padding:0 10px 2px"><span>Route · good</span><span style="text-align:right">Buy</span><span style="text-align:right">Sell</span><span style="text-align:right">× hold 40</span><span style="text-align:right">Trip h</span><span style="text-align:right">Cr / h</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 70px 50px 70px;gap:8px;align-items:center;padding:6px 10px 0;min-height:34px;background:#12241d;box-shadow:inset 3px 0 0 #33cc99"><span style="font-size:14px;font-weight:700">SV21 → FH26 · equipment</span><span style="text-align:right;font-size:13px">6,548</span><span style="text-align:right;font-size:13px">6,798</span><span style="text-align:right;font-size:13px">10,000</span><span style="text-align:right;font-size:13px">4.2</span><span style="text-align:right;font-size:14px;font-weight:700">2,381</span><span style="grid-column:1 / -1;font-size:12px;color:#33cc99;padding-bottom:6px">Chosen · prices read 20 min ago</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 70px 50px 70px;gap:8px;align-items:center;padding:6px 10px 0;min-height:34px;background:#15151c;box-shadow:none"><span style="font-size:14px;font-weight:400">SV21 → PZ26 · medicine</span><span style="text-align:right;font-size:13px">10,100</span><span style="text-align:right;font-size:13px">10,652</span><span style="text-align:right;font-size:13px">22,080</span><span style="text-align:right;font-size:13px">11.5</span><span style="text-align:right;font-size:14px;font-weight:400">1,920</span><span style="grid-column:1 / -1;font-size:12px;color:#ff8a8a;padding-bottom:6px">Higher margin, far slower</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 70px 50px 70px;gap:8px;align-items:center;padding:6px 10px 0;min-height:34px;background:#15151c;box-shadow:none"><span style="font-size:14px;font-weight:400">SV21 → SV21 · food</span><span style="text-align:right;font-size:13px">4,560</span><span style="text-align:right;font-size:13px">4,708</span><span style="text-align:right;font-size:13px">5,920</span><span style="text-align:right;font-size:13px">3.4</span><span style="text-align:right;font-size:14px;font-weight:400">1,741</span><span style="grid-column:1 / -1;font-size:12px;color:#ff8a8a;padding-bottom:6px">Same system, thin margin</span></div>
+<span style="font-size:12px;color:#9a9aa5;margin-top:6px">Score = margin for a full hold ÷ round-trip hours, the same cr/h currency mining and contracts use.</span>
+</div>
+</section><section style="position:relative;background:#000;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:4px;min-width:0;flex:none"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#ffbb88;white-space:nowrap">This route over time</span>
+<div style="background:#0c0c10;padding:12px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between"><span>Expected</span><span style="font-weight:600">2,381 cr / h per ship</span></div>
+<div style="display:flex;justify-content:space-between"><span>Actual, last 6 h</span><span style="font-weight:600">2,383 cr / h per ship</span></div>
+<a href="Z11-LCARS-Prices.dc.html" style="align-self:flex-start;height:30px;padding:0 14px;border-radius:15px;background:#15151c;color:#a9b4ff;box-shadow:inset 0 0 0 1px #7788ff;display:flex;align-items:center;text-decoration:none;font-size:13px;margin-top:4px">Price history for equipment ›</a>
+</div>
+</section></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = { lcOpen: false, lcMode: 'armed' };
+renderVals() {
+return lcVals(this);
+}
+}
+</script>
+</body>
+</html>

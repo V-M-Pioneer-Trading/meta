@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · Shipyard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;letter-spacing:inherit}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;box-sizing:border-box;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">SY-C41</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<button style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button><div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>41,200 cr/h</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>3 · 2 supervisor · 1 nobody</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="Z6-LCARS-Autopilot.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span><span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">175,000</span></span><span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">2</span></span></div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="Z4-LCARS-Galaxy.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Galaxy</span></a><a href="Z3-LCARS-Fleet-List.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Fleet</span></a><a href="Z6-LCARS-Autopilot.dc.html" aria-current="false" style="height:44px;flex:none;background:#ff9966;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Autopilot</span></a><a href="Z7-LCARS-Routes.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Routes</span></a><a href="Z11-LCARS-Prices.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">06</span><span>Trading</span></a><a href="Z12-LCARS-Contracts.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">07</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">SY-C41</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+
+<div style="display:flex;align-items:stretch;height:44px;gap:4px;flex:none">
+<a href="Z5-LCARS-System.dc.html" style="background:#7788ff;color:#000;font-weight:700;padding:0 16px;border-radius:22px 0 0 22px;display:flex;align-items:center;text-decoration:none">‹ X1-PZ26</a>
+<div style="flex:1;min-width:0;background:#15151c;display:flex;align-items:center;gap:14px;padding:0 14px;white-space:nowrap">
+<span style="font-size:19px;font-weight:700;color:#cc88ff">Shipyard · X1-PZ26-C41</span><span style="font-size:12px;color:#9a9aa5">Orbital station</span>
+<span style="background:#ffcc33;color:#000;font-weight:600;font-size:12px;padding:2px 8px">Not designed with real data · ship types and prices are placeholders</span>
+<span style="flex:1"></span><div style="display:flex;gap:3px;border-radius:14px;overflow:hidden"><button style="height:28px;padding:0 14px;background:#ffbb88;color:#000;font-weight:700">C41</button><button style="height:28px;padding:0 14px;background:#3a2d22;color:#ffbb88;font-weight:700">A2</button><button style="height:28px;padding:0 14px;background:#3a2d22;color:#ffbb88;font-weight:700">H51</button></div>
+</div></div>
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:16px">
+<section style="position:relative;background:#000;border-left:12px solid #cc88ff;border-top:5px solid #cc88ff;border-radius:22px 0 0 0;margin-top:10px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:4px;min-height:0;min-width:0"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#cc88ff;white-space:nowrap">Ships for sale here</span>
+<div style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px 110px;gap:14px;align-items:center;font-size:12px;color:#9a9aa5;padding:0 12px"><span></span><span>Ship</span><span>Supply</span><span style="text-align:right">Price</span></div>
+<button style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px 110px;gap:14px;align-items:center;min-height:68px;padding:6px 12px;background:#15151c;color:#f5f6fa;text-align:left;box-shadow:none;flex:none"><span style="width:56px;height:56px;overflow:hidden;background:#05060a;flex:none;display:block"><img src="/_blob/b8d781dc0bcd5331e37fdbb57259737b" alt="" style="width:448px;display:block;margin-left:-0px;margin-top:-0px"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700;color:#ffbb88">Probe</span><span style="font-size:12px;color:#9a9aa5">Sits at a market and keeps its prices fresh</span></span><span style="font-size:12px;color:#9a9aa5">[supply]</span><span style="text-align:right;font-size:16px;font-weight:700">[price]</span></button>
+<button style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px 110px;gap:14px;align-items:center;min-height:68px;padding:6px 12px;background:#15151c;color:#f5f6fa;text-align:left;box-shadow:none;flex:none"><span style="width:56px;height:56px;overflow:hidden;background:#05060a;flex:none;display:block"><img src="/_blob/b8d781dc0bcd5331e37fdbb57259737b" alt="" style="width:448px;display:block;margin-left:-56px;margin-top:-0px"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700;color:#ffbb88">Mining drone</span><span style="font-size:12px;color:#9a9aa5">Small miner, cheap to field in numbers</span></span><span style="font-size:12px;color:#9a9aa5">[supply]</span><span style="text-align:right;font-size:16px;font-weight:700">[price]</span></button>
+<button style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px 110px;gap:14px;align-items:center;min-height:68px;padding:6px 12px;background:#221a0c;color:#f5f6fa;text-align:left;box-shadow:inset 3px 0 0 #ffbb88;flex:none"><span style="width:56px;height:56px;overflow:hidden;background:#05060a;flex:none;display:block"><img src="/_blob/b8d781dc0bcd5331e37fdbb57259737b" alt="" style="width:448px;display:block;margin-left:-56px;margin-top:-56px"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700;color:#ffbb88">Light hauler</span><span style="font-size:12px;color:#9a9aa5">Cargo first: the trade and delivery ship</span></span><span style="font-size:12px;color:#9a9aa5">[supply]</span><span style="text-align:right;font-size:16px;font-weight:700">[price]</span></button>
+<button style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px 110px;gap:14px;align-items:center;min-height:68px;padding:6px 12px;background:#15151c;color:#f5f6fa;text-align:left;box-shadow:none;flex:none"><span style="width:56px;height:56px;overflow:hidden;background:#05060a;flex:none;display:block"><img src="/_blob/b8d781dc0bcd5331e37fdbb57259737b" alt="" style="width:448px;display:block;margin-left:-336px;margin-top:-0px"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700;color:#ffbb88">Shuttle</span><span style="font-size:12px;color:#9a9aa5">Light and quick, small hold</span></span><span style="font-size:12px;color:#9a9aa5">[supply]</span><span style="text-align:right;font-size:16px;font-weight:700">[price]</span></button>
+<span style="font-size:12px;color:#9a9aa5;padding:6px 2px;line-height:1.4">A yard lists its types to anyone. Prices and the full fit are only known once one of your ships has been there.</span>
+</section>
+<section style="position:relative;background:#000;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;margin-top:10px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#ffbb88;white-space:nowrap">Light hauler</span>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:96px;height:96px;overflow:hidden;background:#05060a;flex:none;display:block"><img src="/_blob/b8d781dc0bcd5331e37fdbb57259737b" alt="" style="width:768px;display:block;margin-left:-96px;margin-top:-96px"></span><span style="font-size:13px;color:#9a9aa5;line-height:1.4">The same blueprint as on a ship's Systems tab can sit here once the fit is known.</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;min-height:30px;align-items:center;padding:0 10px;background:#15151c"><span style="font-size:12px;color:#9a9aa5">Frame</span><span>[frame] · [n] module slots · [n] mounts</span></div><div style="display:flex;justify-content:space-between;gap:12px;min-height:30px;align-items:center;padding:0 10px;background:#15151c"><span style="font-size:12px;color:#9a9aa5">Reactor</span><span>[reactor]</span></div><div style="display:flex;justify-content:space-between;gap:12px;min-height:30px;align-items:center;padding:0 10px;background:#15151c"><span style="font-size:12px;color:#9a9aa5">Engine</span><span>[engine] · speed [n]</span></div><div style="display:flex;justify-content:space-between;gap:12px;min-height:30px;align-items:center;padding:0 10px;background:#15151c"><span style="font-size:12px;color:#9a9aa5">Modules</span><span>[list]</span></div><div style="display:flex;justify-content:space-between;gap:12px;min-height:30px;align-items:center;padding:0 10px;background:#15151c"><span style="font-size:12px;color:#9a9aa5">Mounts</span><span>[list]</span></div><div style="display:flex;justify-content:space-between;gap:12px;min-height:30px;align-items:center;padding:0 10px;background:#15151c"><span style="font-size:12px;color:#9a9aa5">Cargo · fuel · crew</span><span>[n] · [n] · [n]</span></div>
+<div style="display:flex;gap:3px;border-radius:13px;overflow:hidden;align-self:flex-start;margin-top:6px"><sc-for list="{{demo}}" as="d" hint-placeholder-count="2"><button onClick="{{d.pick}}" style="height:26px;padding:0 12px;background:{{d.bg}};color:{{d.col}};font-size:12px;font-weight:700;white-space:nowrap">{{d.label}}</button></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:{{payBg}};box-shadow:inset 3px 0 0 {{payCol}}"><span style="display:flex;justify-content:space-between"><span>Price</span><span style="font-weight:700">{{price}}</span></span><span style="display:flex;justify-content:space-between"><span>Credits after</span><span style="color:{{afterCol}};font-weight:700">{{after}}</span></span><span style="display:flex;justify-content:space-between"><span style="font-size:12px;color:#9a9aa5">Cash floor · credit.reserveFloor</span><span style="font-size:12px;color:#9a9aa5">5,000</span></span>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}"><span role="alert" style="color:#ff8a8a;font-weight:700;margin-top:4px">Below the cash floor · this purchase is not possible</span><span style="font-size:12px;color:#9a9aa5;line-height:1.4">It would leave {{after}} credits, under the floor of 5,000. Earn {{short}} more, or lower the floor in Knobs.</span></sc-if></div>
+<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#15151c"><span style="width:8px;height:8px;background:#55555f"></span><span style="font-size:13px;line-height:1.35">The new ship joins the <span style="font-weight:700">idle pool</span>. The autopilot takes it from there when it needs one.</span></div>
+<span style="flex:1"></span>
+<button disabled="{{blocked}}" style="height:40px;border-radius:20px;background:{{buyBg}};color:{{buyCol}};font-weight:700;font-size:16px">{{buyLabel}}</button>
+<span style="font-size:12px;color:#9a9aa5">Buying needs one of your ships at this waypoint. Nobody is: send one first.</span>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = { lcOpen: false, lcMode: 'armed', demo: 'ok' };
+renderVals() {
+const self = this, S = this.state, bad = S.demo === 'low';
+return Object.assign(lcVals(this), { blocked: bad, price: bad ? '172,000 · example' : '[price]', after: bad ? '3,000' : '[credits]', short: '2,000', afterCol: bad ? '#ff8a8a' : '#f5f6fa',
+  payBg: bad ? '#2a1414' : '#15151c', payCol: bad ? '#dd4444' : '#ffbb88', buyBg: bad ? '#2a2a33' : '#ff9900', buyCol: bad ? '#9a9aa6' : '#000', buyLabel: bad ? 'Below the cash floor' : 'Buy light hauler · [price]',
+  demo: [['ok', 'Example: enough credits'], ['low', 'Example: below the floor']].map(function (d) { const on = S.demo === d[0]; return { label: d[1], bg: on ? '#ffcc33' : '#2a2a33', col: on ? '#000' : '#c8c8d2', pick: function () { self.setState({ demo: d[0] }); } }; }) });
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · K · Ship</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+button:disabled{cursor:default}
+input{font:inherit;letter-spacing:inherit}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+input[type=range]{accent-color:#7788ff;width:100%;margin:0;height:24px}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;box-sizing:border-box;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">SH-0002</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<div style="position:relative;display:flex">
+<button onClick="{{toggleServices}}" aria-expanded="{{servicesOpen}}" style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button>
+<sc-if value="{{servicesOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:220px;background:#0c0c10;border:1px solid #33cc99;padding:8px 12px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="6">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>{{s}}</span><span style="font-size:12px;color:#33cc99">Up</span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>[cr/h]</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>[count]</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="Z6-LCARS-Autopilot.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span>
+<span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">{{creditsText}}</span></span>
+<span style="color:#9a9aa5">Faction <span style="color:#f5f6fa;font-weight:600">Cosmic</span></span>
+<span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">2</span></span>
+</div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="Z4-LCARS-Galaxy.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Galaxy</span></a><a href="Z3-LCARS-Fleet-List.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Fleet</span></a><a href="Z6-LCARS-Autopilot.dc.html" aria-current="false" style="height:44px;flex:none;background:#ff9966;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Autopilot</span></a><a href="Z7-LCARS-Routes.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Routes</span></a><a href="Z11-LCARS-Prices.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">06</span><span>Trading</span></a><a href="Z12-LCARS-Contracts.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">07</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">SH-0002</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+
+
+<sc-if value="{{isShip}}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px">
+
+<div style="display:flex;align-items:stretch;height:44px;gap:4px;flex:none">
+<a href="Z5-LCARS-System.dc.html" style="background:#7788ff;color:#000;font-weight:700;padding:0 16px;border-radius:22px 0 0 22px;display:flex;align-items:center;text-decoration:none">‹ X1-PZ26</a>
+<div style="flex:1;min-width:0;background:#15151c;display:flex;align-items:center;gap:16px;padding:0 14px;white-space:nowrap">
+<div style="display:flex;gap:3px;border-radius:14px;overflow:hidden;flex:none"><sc-for list="{{shipPick}}" as="t" hint-placeholder-count="2"><button onClick="{{t.pick}}" style="height:28px;padding:0 16px;background:{{t.bg}};color:{{t.col}};font-weight:700">{{t.label}}</button></sc-for></div>
+<sc-if value="{{notTransit}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;color:{{dockLblCol}}">Docked</span><button onClick="{{toggleDock}}" disabled="{{handOff}}" role="switch" aria-checked="{{isOrbit}}" aria-label="Docked or in orbit" style="opacity:{{handOpacity}};width:48px;height:26px;border-radius:13px;background:{{dockSwBg}};display:flex;align-items:center;justify-content:{{dockSwJustify}};padding:3px;box-sizing:border-box"><span style="width:20px;height:20px;border-radius:50%;background:#000"></span></button><span style="font-size:12px;color:{{orbitLblCol}}">Orbit</span></div>
+</sc-if>
+<sc-if value="{{isTransit}}" hint-placeholder-val="{{ false }}">
+<span style="height:26px;padding:0 12px;border-radius:13px;background:#ffcc33;color:#000;font-weight:600;display:flex;align-items:center">In transit · {{modeName}}</span>
+</sc-if>
+<span>{{locText}}</span>
+<span style="display:flex;align-items:center;gap:8px;font-size:12px;color:#9a9aa5"><span style="height:22px;padding:0 10px;border-radius:11px;background:{{kindBg}};color:#000;font-weight:700;display:flex;align-items:center">{{kindLabel}}</span></span>
+<span style="flex:1"></span>
+<span style="display:flex;align-items:center;gap:8px;font-size:12px;color:#9a9aa5">Fuel <span style="width:70px;height:6px;background:#2a2a33;border-radius:3px;overflow:hidden"><span style="display:block;width:100%;height:100%;background:#ff9900"></span></span><span style="color:#f5f6fa">400/400</span></span>
+<span style="display:flex;align-items:center;gap:8px;font-size:12px;color:#9a9aa5">Cargo <span style="width:70px;height:6px;background:#2a2a33;border-radius:3px;overflow:hidden"><span style="display:block;width:{{cargoPct}}%;height:100%;background:#ffbb88"></span></span><span style="color:#f5f6fa">{{cargoText}}</span></span>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 300px;gap:6px">
+
+<section style="position:relative;background:#000;border-left:12px solid #7788ff;border-top:5px solid #7788ff;border-radius:22px 0 0 0;margin-top:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:0">
+<span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#7788ff;white-space:nowrap">Helm · set course</span>
+<div style="display:flex;gap:3px;flex-wrap:wrap">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+<button onClick="{{f.pick}}" style="height:24px;padding:0 10px;border-radius:2px;background:{{f.bg}};color:{{f.col}};font-size:12px;font-weight:700">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px">
+<sc-for list="{{dests}}" as="d" hint-placeholder-count="6">
+<button onClick="{{d.pick}}" disabled="{{d.here}}" style="flex:none;display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 10px;background:{{d.bg}};color:{{d.col}};box-shadow:{{d.shadow}}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0"><span style="font-weight:600">{{d.c}}</span> <span style="font-size:12px;color:#9a9aa5">{{d.type}}</span></span><span style="font-size:12px;color:#9a9aa5;white-space:nowrap;flex:none;margin-left:8px">{{d.right}}</span></button>
+</sc-for>
+<span style="font-size:12px;color:#9a9aa5;padding:4px 2px">+ 58 asteroids · [search by code]</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #26262f;padding-top:8px">
+<span style="display:flex;justify-content:space-between"><span style="font-size:12px;color:#9a9aa5">Flight mode</span><span style="font-weight:600">{{modeName}}</span></span>
+<input type="range" min="0" max="3" step="1" value="{{modeIdx}}" onChange="{{setMode}}" aria-label="Flight mode, slow to fast">
+<div style="display:flex;justify-content:space-between;font-size:12px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="4"><span style="color:{{m.col}};font-weight:{{m.w}}">{{m.label}}</span></sc-for>
+</div>
+</div>
+<button onClick="{{navigate}}" disabled="{{navOff}}" style="height:36px;border-radius:18px;background:{{navBg}};color:{{navCol}};font-weight:700">{{navLabel}}</button>
+</section>
+
+<section style="position:relative;background:#000;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;margin-top:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0">
+<span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:16px;line-height:20px;font-weight:700;color:#ffbb88;white-space:nowrap">{{ship.name}} · frigate · command</span>
+<sc-if value="{{isDocked}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;color:#9a9aa5;white-space:nowrap">At this dock</span><button disabled style="height:32px;padding:0 16px;border-radius:16px;background:#2a2a33;color:#9a9aa6">Refuel · tanks full</button></div>
+</sc-if>
+<sc-if value="{{isOrbit}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;color:#9a9aa5;white-space:nowrap">In this orbit</span><button style="height:32px;padding:0 16px;border-radius:16px;background:#cc88ff;color:#000;font-weight:600">Survey</button><button style="height:32px;padding:0 16px;border-radius:16px;background:#cc88ff;color:#000;font-weight:600">Extract</button></div>
+</sc-if>
+<sc-if value="{{isTransit}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:10px"><span>{{ship.wp}}</span><span style="flex:1;height:8px;background:#2a2a33;border-radius:4px;overflow:hidden"><span style="display:block;width:50%;height:100%;background:#ffcc33"></span></span><span style="color:#ffcc33;font-weight:600">{{ship.dest}}</span><span style="font-size:12px;color:#9a9aa5">Arrives in [eta]</span><button onClick="{{arrive}}" style="height:28px;padding:0 12px;border-radius:14px;background:#15151c;color:#f5f6fa;font-size:12px;box-shadow:inset 0 0 0 1px #55555f">Prototype: arrive now</button></div>
+</sc-if>
+
+<sc-if value="{{lockShow}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:#12241d;box-shadow:inset 3px 0 0 #33cc99"><span style="flex:1;font-size:13px;line-height:1.4">On autopilot. Flying, docking, refuelling, trading and fitting are locked until you take the ship.</span><button onClick="{{toggleManual}}" style="height:32px;padding:0 16px;border-radius:16px;background:#ffbb88;color:#000;font-weight:700;white-space:nowrap">Take manual control</button></div></sc-if>
+<div style="display:flex;gap:3px;border-radius:15px;overflow:hidden;align-self:flex-start;flex:none">
+<sc-for list="{{shipTabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" style="height:30px;padding:0 22px;background:{{t.bg}};color:{{t.col}};font-weight:700">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{tabMarket}}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:6px">
+<sc-if value="{{noMarket}}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 10px;color:#9a9aa5">{{noMarketText}}</div>
+</sc-if>
+<sc-if value="{{hasMarket}}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:4px">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 100px 100px 80px;gap:10px;font-size:12px;color:#9a9aa5;padding:0 12px"><span>Good · A1</span><span style="text-align:right">Buy</span><span style="text-align:right">Sell</span><span style="text-align:right">In hold</span></div>
+<div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{goods}}" as="g" hint-placeholder-count="7">
+<button onClick="{{g.pick}}" style="flex:none;display:grid;grid-template-columns:minmax(0,1fr) 100px 100px 80px;gap:10px;align-items:center;height:38px;padding:0 12px;background:{{g.bg}};color:#f5f6fa;text-align:left;box-shadow:{{g.shadow}}"><span style="color:#ffbb88;font-weight:{{g.w}}">{{g.name}}</span><span style="text-align:right">{{g.price}}</span><span style="text-align:right;color:#9a9aa5">[sell]</span><span style="text-align:right;color:{{g.holdCol}}">{{g.hold}}</span></button>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#221a0c;box-shadow:inset 3px 0 0 #ff9900;flex-wrap:wrap">
+<span style="font-weight:700;color:#ffbb88;min-width:110px">{{pickName}}</span>
+<div style="display:flex;align-items:center;background:#000;border-radius:16px">
+<button onClick="{{dec}}" aria-label="Less" style="width:32px;height:32px;border-radius:16px;background:#2a2a33;color:#f5f6fa;font-size:18px">−</button>
+<span style="width:44px;text-align:center;font-weight:600;font-size:16px">{{qty}}</span>
+<button onClick="{{inc}}" aria-label="More" style="width:32px;height:32px;border-radius:16px;background:#2a2a33;color:#f5f6fa;font-size:18px">+</button>
+</div>
+<button onClick="{{max}}" style="height:32px;padding:0 12px;border-radius:16px;background:#2a2a33;color:#f5f6fa;font-size:12px">Max</button>
+<span style="flex:1;text-align:right;font-size:12px;color:#9a9aa5">= <span style="color:#f5f6fa;font-size:16px;font-weight:600">{{totalText}} cr</span></span>
+<button onClick="{{sell}}" disabled="{{sellOff}}" style="height:32px;padding:0 18px;border-radius:16px;background:{{sellBg}};color:{{sellCol}};font-weight:700">Sell</button>
+<button onClick="{{buy}}" disabled="{{buyOff}}" style="height:32px;padding:0 18px;border-radius:16px;background:{{buyBg}};color:{{buyCol}};font-weight:700">Buy</button>
+</div>
+<span style="font-size:12px;color:#9a9aa5">{{tradeHint}}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{tabCargo}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px">
+<sc-if value="{{holdEmpty}}" hint-placeholder-val="{{ true }}"><div style="padding:16px 10px;color:#9a9aa5">Cargo hold empty</div></sc-if>
+<sc-for list="{{holdRows}}" as="h" hint-placeholder-count="0">
+<div style="display:flex;justify-content:space-between;align-items:center;height:38px;padding:0 12px;background:#15151c"><span style="color:#ffbb88">{{h.name}}</span><span>{{h.n}} units</span></div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{tabSystems}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:276px minmax(0,1fr);gap:16px;align-content:start;scrollbar-color:#2a2a33 transparent">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="position:relative;width:276px;height:384px;background:#05060a;flex:none"><svg viewBox="-33 -12 66 93" width="264" height="372" shape-rendering="crispEdges" style="position:absolute;left:6px;top:6px" aria-hidden="true"><rect x="0" y="-8" width="1" height="1" fill="#33406f"/><rect x="0" y="-7" width="1" height="1" fill="#33406f"/><rect x="0" y="-6" width="1" height="1" fill="#33406f"/><rect x="0" y="-5" width="1" height="1" fill="#33406f"/><rect x="0" y="-4" width="1" height="1" fill="#33406f"/><rect x="0" y="-3" width="1" height="1" fill="#33406f"/><rect x="0" y="-2" width="1" height="1" fill="#33406f"/><rect x="0" y="-1" width="1" height="1" fill="#33406f"/><rect x="-2" y="0" width="5" height="1" fill="#3b4a8c"/><rect x="-2" y="1" width="1" height="1" fill="#3b4a8c"/><rect x="-1" y="1" width="3" height="1" fill="#0a0f1e"/><rect x="2" y="1" width="1" height="1" fill="#3b4a8c"/><rect x="-3" y="2" width="7" height="1" fill="#ffbb88"/><rect x="-3" y="3" width="1" height="1" fill="#3b4a8c"/><rect x="-2" y="3" width="5" height="1" fill="#0a0f1e"/><rect x="3" y="3" width="1" height="1" fill="#3b4a8c"/><rect x="-4" y="4" width="1" height="1" fill="#3b4a8c"/><rect x="-3" y="4" width="7" height="1" fill="#0a0f1e"/><rect x="4" y="4" width="1" height="1" fill="#3b4a8c"/><rect x="-5" y="5" width="1" height="1" fill="#3b4a8c"/><rect x="-4" y="5" width="9" height="1" fill="#0a0f1e"/><rect x="5" y="5" width="1" height="1" fill="#3b4a8c"/><rect x="-6" y="6" width="1" height="1" fill="#3b4a8c"/><rect x="-5" y="6" width="11" height="1" fill="#0a0f1e"/><rect x="6" y="6" width="1" height="1" fill="#3b4a8c"/><rect x="-6" y="7" width="1" height="1" fill="#3b4a8c"/><rect x="-5" y="7" width="11" height="1" fill="#0a0f1e"/><rect x="6" y="7" width="1" height="1" fill="#3b4a8c"/><rect x="-7" y="8" width="1" height="1" fill="#3b4a8c"/><rect x="-6" y="8" width="13" height="1" fill="#0a0f1e"/><rect x="7" y="8" width="1" height="1" fill="#3b4a8c"/><rect x="-8" y="9" width="1" height="1" fill="#3b4a8c"/><rect x="-7" y="9" width="15" height="1" fill="#0a0f1e"/><rect x="8" y="9" width="1" height="1" fill="#3b4a8c"/><rect x="-8" y="10" width="1" height="1" fill="#3b4a8c"/><rect x="-7" y="10" width="15" height="1" fill="#0a0f1e"/><rect x="8" y="10" width="1" height="1" fill="#3b4a8c"/><rect x="-9" y="11" width="1" height="1" fill="#3b4a8c"/><rect x="-8" y="11" width="17" height="1" fill="#0a0f1e"/><rect x="9" y="11" width="1" height="1" fill="#3b4a8c"/><rect x="-9" y="12" width="1" height="1" fill="#3b4a8c"/><rect x="-8" y="12" width="17" height="1" fill="#0a0f1e"/><rect x="9" y="12" width="1" height="1" fill="#3b4a8c"/><rect x="-10" y="13" width="1" height="1" fill="#3b4a8c"/><rect x="-9" y="13" width="19" height="1" fill="#0a0f1e"/><rect x="10" y="13" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="14" width="1" height="1" fill="#3b4a8c"/><rect x="-10" y="14" width="21" height="1" fill="#0a0f1e"/><rect x="11" y="14" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="15" width="1" height="1" fill="#3b4a8c"/><rect x="-10" y="15" width="21" height="1" fill="#0a0f1e"/><rect x="11" y="15" width="1" height="1" fill="#3b4a8c"/><rect x="-23" y="16" width="4" height="1" fill="#33406f"/><rect x="-12" y="16" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="16" width="23" height="1" fill="#0a0f1e"/><rect x="12" y="16" width="1" height="1" fill="#3b4a8c"/><rect x="19" y="16" width="4" height="1" fill="#33406f"/><rect x="-19" y="17" width="7" height="1" fill="#33406f"/><rect x="-12" y="17" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="17" width="23" height="1" fill="#0a0f1e"/><rect x="12" y="17" width="1" height="1" fill="#3b4a8c"/><rect x="13" y="17" width="6" height="1" fill="#33406f"/><rect x="-13" y="18" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="18" width="25" height="1" fill="#0a0f1e"/><rect x="13" y="18" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="19" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="19" width="25" height="1" fill="#0a0f1e"/><rect x="13" y="19" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="20" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="20" width="27" height="1" fill="#0a0f1e"/><rect x="14" y="20" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="21" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="21" width="27" height="1" fill="#0a0f1e"/><rect x="14" y="21" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="22" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="22" width="29" height="1" fill="#0a0f1e"/><rect x="15" y="22" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="23" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="23" width="29" height="1" fill="#0a0f1e"/><rect x="15" y="23" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="24" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="24" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="24" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="25" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="25" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="25" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="26" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="26" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="26" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="27" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="27" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="27" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="28" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="28" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="28" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="29" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="29" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="29" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="30" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="30" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="30" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="31" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="31" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="31" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="32" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="32" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="32" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="33" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="33" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="33" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="34" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="34" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="34" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="35" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="35" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="35" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="36" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="36" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="36" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="37" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="37" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="37" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="38" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="38" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="38" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="39" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="39" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="39" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="40" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="40" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="40" width="1" height="1" fill="#3b4a8c"/><rect x="-17" y="41" width="2" height="1" fill="#3b4a8c"/><rect x="-15" y="41" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="41" width="2" height="1" fill="#3b4a8c"/><rect x="-29" y="42" width="2" height="1" fill="#33406f"/><rect x="-18" y="42" width="1" height="1" fill="#3b4a8c"/><rect x="-17" y="42" width="1" height="1" fill="#0a0f1e"/><rect x="-16" y="42" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="42" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="42" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="42" width="1" height="1" fill="#0a0f1e"/><rect x="18" y="42" width="1" height="1" fill="#3b4a8c"/><rect x="27" y="42" width="2" height="1" fill="#33406f"/><rect x="-27" y="43" width="3" height="1" fill="#33406f"/><rect x="-18" y="43" width="1" height="1" fill="#3b4a8c"/><rect x="-17" y="43" width="1" height="1" fill="#0a0f1e"/><rect x="-16" y="43" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="43" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="43" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="43" width="1" height="1" fill="#0a0f1e"/><rect x="18" y="43" width="1" height="1" fill="#3b4a8c"/><rect x="24" y="43" width="3" height="1" fill="#33406f"/><rect x="-24" y="44" width="4" height="1" fill="#33406f"/><rect x="-18" y="44" width="1" height="1" fill="#3b4a8c"/><rect x="-17" y="44" width="1" height="1" fill="#0a0f1e"/><rect x="-16" y="44" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="44" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="44" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="44" width="1" height="1" fill="#0a0f1e"/><rect x="18" y="44" width="1" height="1" fill="#3b4a8c"/><rect x="21" y="44" width="3" height="1" fill="#33406f"/><rect x="-20" y="45" width="1" height="1" fill="#33406f"/><rect x="-19" y="45" width="1" height="1" fill="#3b4a8c"/><rect x="-18" y="45" width="2" height="1" fill="#0a0f1e"/><rect x="-16" y="45" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="45" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="45" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="45" width="2" height="1" fill="#0a0f1e"/><rect x="19" y="45" width="1" height="1" fill="#3b4a8c"/><rect x="20" y="45" width="1" height="1" fill="#33406f"/><rect x="-20" y="46" width="1" height="1" fill="#3b4a8c"/><rect x="-19" y="46" width="3" height="1" fill="#0a0f1e"/><rect x="-16" y="46" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="46" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="46" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="46" width="3" height="1" fill="#0a0f1e"/><rect x="20" y="46" width="1" height="1" fill="#3b4a8c"/><rect x="-20" y="47" width="1" height="1" fill="#3b4a8c"/><rect x="-19" y="47" width="3" height="1" fill="#0a0f1e"/><rect x="-16" y="47" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="47" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="47" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="47" width="3" height="1" fill="#0a0f1e"/><rect x="20" y="47" width="1" height="1" fill="#3b4a8c"/><rect x="-20" y="48" width="1" height="1" fill="#3b4a8c"/><rect x="-19" y="48" width="3" height="1" fill="#0a0f1e"/><rect x="-16" y="48" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="48" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="48" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="48" width="3" height="1" fill="#0a0f1e"/><rect x="20" y="48" width="1" height="1" fill="#3b4a8c"/><rect x="-21" y="49" width="1" height="1" fill="#3b4a8c"/><rect x="-20" y="49" width="4" height="1" fill="#0a0f1e"/><rect x="-16" y="49" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="49" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="49" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="49" width="4" height="1" fill="#0a0f1e"/><rect x="21" y="49" width="1" height="1" fill="#3b4a8c"/><rect x="-22" y="50" width="1" height="1" fill="#3b4a8c"/><rect x="-21" y="50" width="5" height="1" fill="#0a0f1e"/><rect x="-16" y="50" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="50" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="50" width="1" height="1" fill="#3b4a8c"/><rect x="17" y="50" width="5" height="1" fill="#0a0f1e"/><rect x="22" y="50" width="1" height="1" fill="#3b4a8c"/><rect x="-22" y="51" width="7" height="1" fill="#3b4a8c"/><rect x="-15" y="51" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="51" width="7" height="1" fill="#3b4a8c"/><rect x="-16" y="52" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="52" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="52" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="53" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="53" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="53" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="54" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="54" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="54" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="55" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="55" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="55" width="1" height="1" fill="#3b4a8c"/><rect x="-16" y="56" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="56" width="31" height="1" fill="#0a0f1e"/><rect x="16" y="56" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="57" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="57" width="29" height="1" fill="#0a0f1e"/><rect x="15" y="57" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="58" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="58" width="29" height="1" fill="#0a0f1e"/><rect x="15" y="58" width="1" height="1" fill="#3b4a8c"/><rect x="-15" y="59" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="59" width="29" height="1" fill="#0a0f1e"/><rect x="15" y="59" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="60" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="60" width="27" height="1" fill="#0a0f1e"/><rect x="14" y="60" width="1" height="1" fill="#3b4a8c"/><rect x="-14" y="61" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="61" width="27" height="1" fill="#0a0f1e"/><rect x="14" y="61" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="62" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="62" width="25" height="1" fill="#0a0f1e"/><rect x="13" y="62" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="63" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="63" width="25" height="1" fill="#0a0f1e"/><rect x="13" y="63" width="1" height="1" fill="#3b4a8c"/><rect x="-13" y="64" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="64" width="25" height="1" fill="#0a0f1e"/><rect x="13" y="64" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="65" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="65" width="23" height="1" fill="#0a0f1e"/><rect x="12" y="65" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="66" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="66" width="23" height="1" fill="#0a0f1e"/><rect x="12" y="66" width="1" height="1" fill="#3b4a8c"/><rect x="-12" y="67" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="67" width="11" height="1" fill="#0a0f1e"/><rect x="0" y="67" width="1" height="1" fill="#33406f"/><rect x="1" y="67" width="11" height="1" fill="#0a0f1e"/><rect x="12" y="67" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="68" width="1" height="1" fill="#3b4a8c"/><rect x="-10" y="68" width="10" height="1" fill="#0a0f1e"/><rect x="0" y="68" width="1" height="1" fill="#33406f"/><rect x="1" y="68" width="10" height="1" fill="#0a0f1e"/><rect x="11" y="68" width="1" height="1" fill="#3b4a8c"/><rect x="-11" y="69" width="11" height="1" fill="#3b4a8c"/><rect x="0" y="69" width="1" height="1" fill="#33406f"/><rect x="1" y="69" width="11" height="1" fill="#3b4a8c"/><rect x="0" y="70" width="1" height="1" fill="#33406f"/><rect x="0" y="71" width="1" height="1" fill="#33406f"/></svg>
+<sc-for list="{{slots}}" as="q" hint-placeholder-count="15">
+<button onClick="{{q.pick}}" aria-label="{{q.aria}}" style="position:absolute;left:{{q.x}}px;top:{{q.y}}px;width:36px;height:{{q.h}}px;padding:0;background:{{q.bg}};border:4px {{q.line}} {{q.col}};box-shadow:{{q.ring}}"><img src="{{q.src}}" alt="" style="position:absolute;left:0;top:{{q.iy}}px;width:28px;height:28px;display:{{q.show}}"><span style="position:absolute;left:0;bottom:-4px;height:4px;width:{{q.pips}}px;background:repeating-linear-gradient(90deg,#fff2b0 0 4px,transparent 4px 8px)"></span></button>
+</sc-for>
+</div>
+<span style="font-size:13px">Frigate · module slots {{slotsUsed}} of 8 · mounts {{mountCount}} of 5</span>
+<span style="font-size:12px;color:#9a9aa5;line-height:1.3">Power [used] of [reactor output] · crew [required] of [capacity]</span>
+<span style="font-size:12px;color:#9a9aa5;line-height:1.3">Example fit and slot sizes, not read from your ship</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;background:#15151c;box-shadow:inset 3px 0 0 {{dCol}}">
+<div style="display:flex;align-items:center;gap:12px"><img src="{{dSrc}}" alt="" style="width:40px;height:40px;flex:none;background:#05060a;display:{{dShow}}"><div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:18px;font-weight:700">{{dTitle}}</span><span style="font-size:13px;color:#9a9aa5">{{dSub}}</span></div></div>
+<span style="font-size:14px">{{dWhat}}</span>
+<sc-if value="{{dPart}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button onClick="{{remove}}" disabled="{{removeOff}}" style="height:36px;padding:0 18px;border-radius:18px;background:{{removeBg}};color:{{removeCol}};font-weight:700;white-space:nowrap">Remove to hold</button><span style="font-size:13px;color:#9a9aa5">{{fitHint}}</span></div></sc-if>
+<sc-if value="{{dEmpty}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><sc-for list="{{installs}}" as="n" hint-placeholder-count="0"><button onClick="{{n.go}}" disabled="{{n.off}}" style="height:36px;padding:0 18px;border-radius:18px;background:{{n.bg}};color:{{n.col}};font-weight:700;white-space:nowrap">{{n.label}}</button></sc-for><span style="font-size:13px;color:#9a9aa5">{{fitHint}}</span></div></sc-if>
+<sc-if value="{{showPlot}}" hint-placeholder-val="{{ false }}"><button onClick="{{plot}}" style="align-self:flex-start;height:32px;padding:0 16px;border-radius:16px;background:#1c1c24;color:#a9b4ff;font-weight:600;white-space:nowrap">{{plotLabel}}</button></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="color:#a9b4ff;font-weight:600;margin-bottom:2px">Mounts · {{mountCount}} of 5</span>
+<sc-for list="{{mounts}}" as="m" hint-placeholder-count="4"><button onClick="{{m.pick}}" style="display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;background:{{m.bg}};box-shadow:{{m.shadow}};text-align:left;color:#f5f6fa"><img src="{{m.src}}" alt="" style="width:24px;height:24px;flex:none"><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{m.label}}</span><span style="font-size:12px;color:#9a9aa5;white-space:nowrap">{{m.note}}</span><span style="font-size:13px;color:#fff2b0;width:18px;text-align:right">{{m.tier}}</span></button></sc-for>
+<sc-if value="{{noMounts}}" hint-placeholder-val="{{ false }}"><div style="padding:10px;color:#9a9aa5;background:#15151c">Nothing mounted</div></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="color:#ffbb88;font-weight:600;margin-bottom:2px">Modules · {{slotsUsed}} of 8 slots</span>
+<sc-for list="{{modules}}" as="m" hint-placeholder-count="4"><button onClick="{{m.pick}}" style="display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;background:{{m.bg}};box-shadow:{{m.shadow}};text-align:left;color:#f5f6fa"><img src="{{m.src}}" alt="" style="width:24px;height:24px;flex:none"><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{m.label}}</span><span style="font-size:12px;color:#9a9aa5;white-space:nowrap">{{m.note}}</span><span style="font-size:13px;color:#fff2b0;width:18px;text-align:right">{{m.tier}}</span></button></sc-for></div>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<div style="display:flex;flex-direction:column;gap:6px;min-height:0;margin-top:10px">
+<div style="position:relative;aspect-ratio:1;flex:none;overflow:hidden;background:#03040a">
+<sc-for list="{{asts}}" as="p" hint-placeholder-count="0"><span style="position:absolute;left:{{p.x}}%;top:{{p.y}}%;width:3px;height:3px;background:{{p.col}}"></span></sc-for>
+<img src="/_blob/bebf3c5f0354d27b460b44c7c2e06923" alt="Star" style="position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%)">
+<sc-for list="{{miniWps}}" as="w" hint-placeholder-count="0">
+<button onClick="{{w.pick}}" aria-label="{{w.c}}" style="position:absolute;left:{{w.mx}}%;top:{{w.my}}%;transform:translate(-50%,-50%);background:transparent;padding:3px;display:flex"><span style="display:flex;border-radius:50%;box-shadow:{{w.ring}}"><img src="{{w.src}}" alt="" style="width:{{w.ms}}px;height:{{w.ms}}px;display:block"></span></button>
+</sc-for>
+<span style="position:absolute;left:8px;top:6px;font-size:12px;color:#9a9aa5;background:rgba(3,4,10,.7);padding:0 4px">X1-PZ26 · click to set course</span>
+<span style="position:absolute;left:8px;bottom:6px;font-size:12px;display:flex;gap:10px;background:rgba(3,4,10,.7);padding:0 4px"><span style="color:#ff9900">● Ship</span><span style="color:#a9b4ff">● Course</span></span>
+</div>
+<div style="display:flex;align-items:stretch;height:26px;gap:4px;flex:none"><div style="flex:1;background:#33cc99;color:#000;font-weight:600;display:flex;align-items:center;padding:0 10px">Autopilot · this ship</div><div style="width:26px;background:#33cc99;border-radius:0 13px 13px 0"></div></div>
+<div style="flex:1;min-height:0;overflow:auto;background:#0c0c10;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+<span style="display:flex;justify-content:space-between"><span style="font-size:12px;color:#9a9aa5">Assignment</span><span style="color:#c9a8ff">{{ship.task}}</span></span>
+<span style="font-size:12px;color:#9a9aa5">{{ship.why}}</span>
+<button onClick="{{toggleManual}}" role="switch" aria-checked="{{ship.manual}}" style="display:flex;align-items:center;justify-content:space-between;background:transparent;color:#f5f6fa;padding:0;margin-top:4px"><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><span>Manual control</span><span style="font-size:12px;color:#9a9aa5">Autopilot skips this ship</span></span><span style="width:44px;height:24px;border-radius:12px;background:{{manBg}};display:flex;align-items:center;justify-content:{{manJustify}};padding:2px;box-sizing:border-box"><span style="width:20px;height:20px;border-radius:50%;background:#000"></span></span></button>
+</div>
+</div>
+
+</div>
+</div>
+</sc-if>
+
+<footer style="display:flex;align-items:stretch;gap:6px;height:36px;flex:none">
+<div style="width:70px;background:#b07cff;color:#000;font-weight:700;border-radius:18px 0 0 18px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px">Cmd</div>
+<label style="flex:1;min-width:0;display:flex;align-items:center;background:#0c0c10;box-shadow:inset 0 0 0 1px #b07cff;padding:0 12px;border-radius:0 18px 18px 0"><input placeholder="Enter command…" aria-label="Command" style="flex:1;background:transparent;border:0;outline:0;color:#f5f6fa"></label>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const WPS = [{"c":"A1","type":"Planet","g":"planet","src":"/_blob/84fe39905af3c6333c38aaa6a36c9a9c","ms":12,"mx":40.2,"my":50.4,"rx":-25,"ry":1,"x":40.2,"y":50.4,"s":12,"col":"#888"},{"c":"A2","type":"Moon \u00b7 shipyard","g":"moon","src":"/_blob/c6106aa60384196b76ab58aa07ac6c99","ms":6,"mx":37.7,"my":54.0,"rx":-25,"ry":1,"x":37.7,"y":54.0,"s":6,"col":"#888"},{"c":"A3","type":"Moon","g":"moon","src":"/_blob/c6106aa60384196b76ab58aa07ac6c99","ms":6,"mx":35.8,"my":50.6,"rx":-25,"ry":1,"x":35.8,"y":50.6,"s":6,"col":"#888"},{"c":"A4","type":"Station","g":"station","src":"/_blob/316bb0a6f27337013663a176f3a1bc99","ms":8,"mx":37.4,"my":47.0,"rx":-25,"ry":1,"x":37.4,"y":47.0,"s":8,"col":"#888"},{"c":"BE5B","type":"Engineered","g":"other","src":"/_blob/8b77e791307c25f38add311c8ce28280","ms":6,"mx":50.0,"my":40.2,"rx":0,"ry":-25,"x":50.0,"y":40.2,"s":6,"col":"#888"},{"c":"B6","type":"Fuel","g":"fuel","src":"/_blob/50cf57815f2fa2f61f451767629346a1","ms":6,"mx":26.6,"my":57.2,"rx":-183,"ry":56,"x":26.6,"y":57.2,"s":6,"col":"#888"},{"c":"B7","type":"Base","g":"other","src":"/_blob/78f353f24ae89b0c9b8206be2d469a32","ms":8,"mx":19.2,"my":58.0,"rx":-332,"ry":86,"x":19.2,"y":58.0,"s":8,"col":"#888"},{"c":"C40","type":"Gas giant","g":"other","src":"/_blob/318dc60684a52019dec49bc9643a5d21","ms":18,"mx":70.4,"my":41.1,"rx":142,"ry":-62,"x":70.4,"y":41.1,"s":18,"col":"#888"},{"c":"C41","type":"Orbital station \u00b7 shipyard","g":"station","src":"/_blob/316bb0a6f27337013663a176f3a1bc99","ms":8,"mx":74.4,"my":39.3,"rx":142,"ry":-62,"x":74.4,"y":39.3,"s":8,"col":"#888"},{"c":"C42","type":"Fuel","g":"fuel","src":"/_blob/50cf57815f2fa2f61f451767629346a1","ms":6,"mx":68.0,"my":42.3,"rx":107,"ry":-46,"x":68.0,"y":42.3,"s":6,"col":"#888"},{"c":"D43","type":"Planet","g":"planet","src":"/_blob/eb2b6ed96c93c4aea5c4ab4affcc0d11","ms":12,"mx":35.3,"my":41.7,"rx":-73,"ry":-41,"x":35.3,"y":41.7,"s":12,"col":"#888"},{"c":"D44","type":"Moon","g":"moon","src":"/_blob/c6106aa60384196b76ab58aa07ac6c99","ms":6,"mx":31.5,"my":39.6,"rx":-73,"ry":-41,"x":31.5,"y":39.6,"s":6,"col":"#888"},{"c":"E45","type":"Planet","g":"planet","src":"/_blob/bac67b1a7b40c4040ab0c03b0c9eb185","ms":12,"mx":52.5,"my":63.7,"rx":10,"ry":54,"x":52.5,"y":63.7,"s":12,"col":"#888"},{"c":"E46","type":"Moon","g":"moon","src":"/_blob/c6106aa60384196b76ab58aa07ac6c99","ms":6,"mx":53.3,"my":68.0,"rx":10,"ry":54,"x":53.3,"y":68.0,"s":6,"col":"#888"},{"c":"F47","type":"Planet","g":"planet","src":"/_blob/605d2a59bd436688d4f18ca1f5f8928c","ms":12,"mx":34.9,"my":54.8,"rx":-70,"ry":22,"x":34.9,"y":54.8,"s":12,"col":"#888"},{"c":"F48","type":"Station","g":"station","src":"/_blob/316bb0a6f27337013663a176f3a1bc99","ms":8,"mx":30.7,"my":56.1,"rx":-70,"ry":22,"x":30.7,"y":56.1,"s":8,"col":"#888"},{"c":"G49","type":"Planet","g":"planet","src":"/_blob/ec019aa4e46f0d6aa1590658bc42a7dd","ms":12,"mx":65.0,"my":47.9,"rx":65,"ry":-9,"x":65.0,"y":47.9,"s":12,"col":"#888"},{"c":"H50","type":"Planet","g":"planet","src":"/_blob/3609c9f38129e49f666f323b17c2cbf1","ms":12,"mx":46.3,"my":38.0,"rx":-13,"ry":-42,"x":46.3,"y":38.0,"s":12,"col":"#888"},{"c":"H51","type":"Moon \u00b7 shipyard","g":"moon","src":"/_blob/b085234777ec462373d1aa0cf9faf68f","ms":6,"mx":42.2,"my":36.4,"rx":-13,"ry":-42,"x":42.2,"y":36.4,"s":6,"col":"#888"},{"c":"H52","type":"Moon","g":"moon","src":"/_blob/c6106aa60384196b76ab58aa07ac6c99","ms":6,"mx":45.0,"my":33.8,"rx":-13,"ry":-42,"x":45.0,"y":33.8,"s":6,"col":"#888"},{"c":"H53","type":"Moon","g":"moon","src":"/_blob/c6106aa60384196b76ab58aa07ac6c99","ms":6,"mx":48.8,"my":34.3,"rx":-13,"ry":-42,"x":48.8,"y":34.3,"s":6,"col":"#888"},{"c":"I54","type":"Jump gate","g":"other","src":"/_blob/8ea2173b416c973b4486d100d2519fbd","ms":10,"mx":71.5,"my":78.8,"rx":269,"ry":360,"x":71.5,"y":78.8,"s":10,"col":"#888"},{"c":"I55","type":"Fuel","g":"fuel","src":"/_blob/50cf57815f2fa2f61f451767629346a1","ms":6,"mx":65.9,"my":71.2,"rx":137,"ry":183,"x":65.9,"y":71.2,"s":6,"col":"#888"},{"c":"J56","type":"Fuel","g":"fuel","src":"/_blob/50cf57815f2fa2f61f451767629346a1","ms":6,"mx":74.5,"my":82.8,"rx":361,"ry":482,"x":74.5,"y":82.8,"s":6,"col":"#888"},{"c":"J57","type":"Base","g":"other","src":"/_blob/78f353f24ae89b0c9b8206be2d469a32","ms":8,"mx":76.6,"my":85.5,"rx":432,"ry":576,"x":76.6,"y":85.5,"s":8,"col":"#888"},{"c":"K83","type":"Planet","g":"planet","src":"/_blob/5a36660fcf4fe59589d747542b90f851","ms":12,"mx":59.8,"my":66.1,"rx":56,"ry":92,"x":59.8,"y":66.1,"s":12,"col":"#888"}];
+const ASTS = [{"x":25.8,"y":70.8,"col":"#5c5045"},{"x":24.1,"y":33.5,"col":"#7a6a5b"},{"x":18.6,"y":39.1,"col":"#998874"},{"x":26.8,"y":27.5,"col":"#b3a184"},{"x":31.6,"y":25.8,"col":"#5c5045"},{"x":29.8,"y":23.4,"col":"#7a6a5b"},{"x":19.0,"y":41.5,"col":"#998874"},{"x":23.2,"y":30.1,"col":"#b3a184"},{"x":29.9,"y":23.9,"col":"#5c5045"},{"x":52.2,"y":17.4,"col":"#7a6a5b"},{"x":61.7,"y":21.0,"col":"#998874"},{"x":69.5,"y":24.3,"col":"#b3a184"},{"x":76.1,"y":28.8,"col":"#5c5045"},{"x":82.9,"y":48.1,"col":"#7a6a5b"},{"x":81.2,"y":45.3,"col":"#998874"},{"x":72.1,"y":25.7,"col":"#b3a184"},{"x":80.9,"y":40.8,"col":"#5c5045"},{"x":74.4,"y":68.5,"col":"#7a6a5b"},{"x":75.1,"y":67.5,"col":"#998874"},{"x":80.6,"y":57.7,"col":"#b3a184"},{"x":68.9,"y":76.4,"col":"#5c5045"},{"x":60.3,"y":80.7,"col":"#7a6a5b"},{"x":42.6,"y":82.0,"col":"#998874"},{"x":45.1,"y":83.1,"col":"#b3a184"},{"x":35.7,"y":77.3,"col":"#5c5045"},{"x":41.0,"y":79.2,"col":"#7a6a5b"},{"x":54.8,"y":82.0,"col":"#998874"},{"x":42.8,"y":80.4,"col":"#b3a184"},{"x":30.7,"y":77.3,"col":"#5c5045"},{"x":32.0,"y":77.0,"col":"#7a6a5b"},{"x":38.1,"y":80.1,"col":"#998874"},{"x":17.3,"y":52.1,"col":"#b3a184"},{"x":52.3,"y":5.0,"col":"#5c5045"},{"x":59.6,"y":4.8,"col":"#7a6a5b"},{"x":63.6,"y":6.8,"col":"#998874"},{"x":79.1,"y":16.8,"col":"#b3a184"},{"x":70.9,"y":9.1,"col":"#5c5045"},{"x":78.4,"y":13.8,"col":"#7a6a5b"},{"x":78.0,"y":14.4,"col":"#998874"},{"x":95.5,"y":49.9,"col":"#b3a184"},{"x":94.7,"y":41.5,"col":"#5c5045"},{"x":75.1,"y":87.6,"col":"#7a6a5b"},{"x":93.5,"y":62.5,"col":"#998874"},{"x":64.1,"y":93.9,"col":"#b3a184"},{"x":79.4,"y":83.8,"col":"#5c5045"},{"x":53.4,"y":94.0,"col":"#7a6a5b"},{"x":17.2,"y":81.9,"col":"#998874"},{"x":11.5,"y":71.7,"col":"#b3a184"},{"x":17.3,"y":81.0,"col":"#5c5045"},{"x":12.3,"y":75.5,"col":"#7a6a5b"},{"x":22.4,"y":84.8,"col":"#998874"},{"x":14.9,"y":77.6,"col":"#b3a184"},{"x":12.2,"y":72.9,"col":"#5c5045"},{"x":5.3,"y":53.0,"col":"#7a6a5b"},{"x":28.9,"y":10.2,"col":"#998874"},{"x":6.8,"y":34.3,"col":"#b3a184"},{"x":25.9,"y":12.3,"col":"#5c5045"}];
+const PARTS = {"Mining laser II": {"k": "t", "src": "/_blob/f05e676ed2f3c18894c685d7b91acef0", "label": "Mining laser", "tier": "II", "what": "Extracts ore from asteroids", "slots": 1}, "Gas siphon II": {"k": "t", "src": "/_blob/44a1bcf710f8385e57e6877db37efdb1", "label": "Gas siphon", "tier": "II", "what": "Siphons gas from gas giants", "slots": 1}, "Surveyor II": {"k": "t", "src": "/_blob/d105fb3627c465e34cb9d8ffb228bf93", "label": "Surveyor", "tier": "II", "what": "Surveys deposits before mining", "slots": 1}, "Sensor array II": {"k": "t", "src": "/_blob/0ee18b2dbc0fd2df6a44c7c91a2dabdd", "label": "Sensor array", "tier": "II", "what": "Scans systems, waypoints and ships", "slots": 1}, "Cargo hold II": {"k": "m", "src": "/_blob/c89f9b4d912b933f773cfac48b681251", "label": "Cargo hold", "tier": "II", "what": "Adds cargo space", "slots": 2}, "Crew quarters I": {"k": "m", "src": "/_blob/29a4feefb5627fb6b856aed85af8e4c0", "label": "Crew quarters", "tier": "I", "what": "Houses the crew", "slots": 1}, "Mineral processor I": {"k": "m", "src": "/_blob/00b166a084f6a172cb33b3347b6cfaaa", "label": "Mineral processor", "tier": "I", "what": "Lets the ship extract minerals", "slots": 1}, "Gas processor I": {"k": "m", "src": "/_blob/aeff531e3b2e2c7b2f34f0891b91f634", "label": "Gas processor", "tier": "I", "what": "Lets the ship siphon gas", "slots": 1}, "Cargo hold III": {"k": "m", "src": "/_blob/c89f9b4d912b933f773cfac48b681251", "label": "Cargo hold", "tier": "III", "what": "Adds cargo space", "slots": 3}, "Jump drive I": {"k": "m", "src": "/_blob/87af89691b63254e06a39ec38d731db7", "label": "Jump drive", "tier": "I", "what": "Jumps to another system", "slots": 1}};
+const GEO = {"t": [{"x": 122, "y": 6}, {"x": 30, "y": 102}, {"x": 210, "y": 102}, {"x": 6, "y": 206}, {"x": 234, "y": 206}], "m": [{"x": 98, "y": 114}, {"x": 142, "y": 114}, {"x": 98, "y": 154}, {"x": 142, "y": 154}, {"x": 98, "y": 194}, {"x": 142, "y": 194}, {"x": 98, "y": 234}, {"x": 142, "y": 234}], "r": {"x": 122, "y": 282}, "e": {"x": 122, "y": 342}};
+const CORE = {"r": {"src": "/_blob/beaa8f926d4afc2f48e8ca0c0c6ecaf5", "kind": "Reactor", "label": "Fission I"}, "e": {"src": "/_blob/94c1ff114b2a7fa5e312e2d245846b9c", "kind": "Engine", "label": "Ion drive II"}};
+const YARDS = ["A2","C41","H51"];
+const GOODS = [['Food',4708],['Clothing',10538],['Fuel',72],['Medicine',10652],['Jewelry',7606],['Equipment',6798],['AI mainframes',124462]];
+const MODES = ['Drift','Stealth','Cruise','Burn'];
+const FILTERS = [['all','All'],['station','Stations 3'],['planet','Planets 7'],['moon','Moons 7'],['fuel','Fuel 4'],['other','Other 5']];
+
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = {
+  view: 'ship', sel: 0, dockTab: 'auto', shipTab: 'market', filter: 'all',
+  servicesOpen: false, mapSel: null, credits: 175000, pick: 'Fuel', qty: 10,
+  apPaused: false, shadow: true, lcOpen: false, lcMode: 'armed', slot: 'm0',
+  fits: [{"t": ["Mining laser II", "Gas siphon II", "Surveyor II", "Sensor array II", null], "m": ["Cargo hold II", "Crew quarters I", "Mineral processor I", "Gas processor I"]}, {"t": [null, null, null, null, null], "m": ["Cargo hold III", "Cargo hold III", "Crew quarters I", "Jump drive I"]}],
+  ships: [
+    { name: 'Radomsky-1', wp: 'A1', status: 'docked', mode: 2, dest: null, plan: null, hold: {}, manual: false, task: 'Scout · scout_travel', why: 'Score 50,000 · market 5 h stale' },
+    { name: 'Radomsky-2', wp: 'H51', status: 'docked', mode: 2, dest: null, plan: null, hold: {}, manual: false, task: 'No assignment', why: '[reason from planner]' }
+  ]
+};
+renderVals() {
+  const S = this.state, self = this;
+  const fmt = function (n) { return n.toLocaleString('en-US'); };
+  const wp = function (c) { return WPS.find(function (w) { return w.c === c; }); };
+  const upd = function (i, p) { self.setState(function (st) { return { ships: st.ships.map(function (s, j) { return j === i ? Object.assign({}, s, p) : s; }) }; }); };
+  const ship = S.ships[S.sel];
+  const used = Object.keys(ship.hold).reduce(function (a, k) { return a + ship.hold[k]; }, 0);
+  const pos = function (s) { const a = wp(s.wp); if (s.status !== 'transit') return a; const b = wp(s.dest); return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  const statusText = function (s) { return s.status === 'transit' ? 'In transit → ' + s.dest : (s.status === 'orbit' ? 'Orbit · ' : 'Docked · ') + s.wp; };
+  const statusCol = function (s) { return s.status === 'transit' ? '#ffcc33' : s.status === 'orbit' ? '#a9b4ff' : '#33cc99'; };
+  const rad = function (w) { return w.g === 'station' ? '2px' : w.g === 'other' && w.c !== 'C40' && w.c !== 'I54' ? '3px' : '50%'; };
+  const open = function (i) { return function () { self.setState({ view: 'ship', sel: i, mapSel: null, servicesOpen: false }); }; };
+  const sw = function (on, col) { return { bg: on ? col : '#55555f', j: on ? 'flex-end' : 'flex-start' }; };
+
+  const mapWps = WPS.map(function (w) { return Object.assign({}, w, {
+    rad: rad(w), label: w.g === 'moon' ? '' : w.c, lc: S.mapSel === w.c ? '#7788ff' : '#9a9aa5',
+    ring: S.mapSel === w.c ? '0 0 0 3px #000,0 0 0 5px #7788ff' : 'none',
+    pick: function () { self.setState({ mapSel: w.c }); } }); });
+  const shipMarks = S.ships.map(function (s, i) { const p = pos(s); return { x: p.x, y: p.y, bg: s.status === 'transit' ? '#ffcc33' : '#ff9900', label: s.name + (s.status === 'transit' ? ' → ' + s.dest : ''), open: open(i) }; });
+  const cw = S.mapSel ? wp(S.mapSel) : WPS[0];
+  const cardShips = S.ships.map(function (s, i) { const off = s.status === 'transit' || s.wp === cw.c; return {
+    label: s.wp === cw.c && s.status !== 'transit' ? s.name + ' is here' : s.status === 'transit' ? s.name + ' in transit' : 'Set course · ' + s.name,
+    off: off, bg: off ? '#2a2a33' : '#7788ff', col: off ? '#9a9aa6' : '#000',
+    go: function () { upd(i, { status: 'transit', dest: cw.c, plan: null }); self.setState({ mapSel: null }); } }; });
+  const fleet = S.ships.map(function (s, i) { return { name: s.name, status: statusText(s), col: statusCol(s), task: s.manual ? 'Manual control' : s.task, open: open(i) }; });
+  const tab = function (key, cur, label, set) { const on = key === cur; return { label: label, bg: on ? '#ffbb88' : '#3a2d22', col: on ? '#000' : '#ffbb88', pick: set }; };
+  const dockTabs = [['auto','Overview'],['anom','Anomalies · 4'],['feed','Decisions']].map(function (t) { return tab(t[0], S.dockTab, t[1], function () { self.setState({ dockTab: t[0] }); }); });
+  const shipTabs = [['market','Market'],['cargo','Cargo ' + used + '/40'],['systems','Systems']].map(function (t) { return tab(t[0], S.shipTab, t[1], function () { self.setState({ shipTab: t[0] }); }); });
+
+  const isTransit = ship.status === 'transit', isDocked = ship.status === 'docked', isOrbit = ship.status === 'orbit';
+  const here = wp(ship.wp);
+  const setPlan = function (c) { if (!isTransit && c !== ship.wp) upd(S.sel, { plan: c }); };
+  const dests = WPS.filter(function (w) { return S.filter === 'all' || w.g === S.filter; }).map(function (w) { const on = ship.plan === w.c, h = w.c === ship.wp; return {
+    c: w.c, type: w.type, here: h, bg: on ? '#1a1d33' : '#15151c', col: h ? '#9a9aa6' : '#f5f6fa', shadow: on ? 'inset 3px 0 0 #7788ff' : 'none',
+    right: h ? 'Here' : Math.round(Math.hypot(w.rx - here.rx, w.ry - here.ry)) + ' units', pick: function () { setPlan(w.c); } }; });
+  const filters = FILTERS.map(function (f) { const on = f[0] === S.filter; return { label: f[1], bg: on ? '#7788ff' : '#1d2140', col: on ? '#000' : '#a9b4ff', pick: function () { self.setState({ filter: f[0] }); } }; });
+  const miniWps = WPS.map(function (w) { const isShip = w.c === ship.wp, isPlan = w.c === (ship.plan || ship.dest); return Object.assign({}, w, {
+    ring: isShip ? '0 0 0 2px #03040a,0 0 0 4px #ff9900' : isPlan ? '0 0 0 2px #03040a,0 0 0 4px #a9b4ff' : 'none',
+    pick: function () { setPlan(w.c); } }); });
+  const navOff = isTransit || !ship.plan || !ship.manual;
+
+  const atMarket = ship.wp === 'A1' && !isTransit;
+  const price = GOODS.find(function (g) { return g[0] === S.pick; })[1];
+  const inHold = ship.hold[S.pick] || 0, free = 40 - used, total = price * S.qty;
+  const buyOff = !(ship.manual && atMarket && isDocked && S.qty <= free && total <= S.credits);
+  const sellOff = !(ship.manual && atMarket && isDocked && inHold >= S.qty);
+  const goods = GOODS.map(function (g) { const on = g[0] === S.pick, h = ship.hold[g[0]] || 0; return {
+    name: g[0], price: fmt(g[1]), hold: h, holdCol: h ? '#f5f6fa' : '#9a9aa5', w: on ? 700 : 400,
+    bg: on ? '#221a0c' : '#15151c', shadow: on ? 'inset 3px 0 0 #ff9900' : 'none',
+    pick: function () { self.setState({ pick: g[0], qty: 1 }); } }; });
+  const holdRows = Object.keys(ship.hold).filter(function (k) { return ship.hold[k] > 0; }).map(function (k) { return { name: k, n: ship.hold[k] }; });
+  const setHold = function (n) { const h = Object.assign({}, ship.hold); h[S.pick] = n; upd(S.sel, { hold: h }); };
+  const fit = S.fits[S.sel], sk = S.slot[0], si = +S.slot.slice(1);
+  const COLS = { t: '#7788ff', m: '#ffbb88', r: '#cc88ff', e: '#ff9900', x: '#ffbb88' }, TINT = { t: '#0b1026', m: '#1a1408', r: '#160d22', e: '#1f1300' };
+  const slotBtn = function (id, k, g, h, part, label) { const on = S.slot === id; return {
+    x: g.x, y: g.y, h: h, iy: (h - 36) / 2, src: part ? part.src : '', show: part ? 'block' : 'none', pips: part && part.tier ? part.tier.length * 8 - 4 : 0,
+    bg: part ? TINT[k] : 'transparent', col: part ? COLS[k] : '#33406f', line: part ? 'solid' : 'dashed',
+    ring: on ? '0 0 0 2px #05060a,0 0 0 4px #f5f6fa' : 'none', aria: label, pick: function () { self.setState({ slot: id }); } }; };
+  const slots = [];
+  fit.t.forEach(function (nm, i) { slots.push(slotBtn('t' + i, 't', GEO.t[i], 36, nm ? PARTS[nm] : null, 'Mount ' + (i + 1) + (nm ? ' · ' + nm : ' · empty'))); });
+  // module bay: 2 columns of 4 cells; a module takes as many cells as it needs slots
+  const bay = [[null, null, null, null], [null, null, null, null]];
+  fit.m.forEach(function (nm, i) { let n = PARTS[nm].slots, done = false;
+    for (let c = 0; c < 2 && !done; c++) for (let r = 0; r + n <= 4 && !done; r++) { let ok = true; for (let q = 0; q < n; q++) if (bay[c][r + q] !== null) ok = false; if (ok) { for (let q = 0; q < n; q++) bay[c][r + q] = i; done = true; } }
+    if (!done) for (let c = 0; c < 2; c++) for (let r = 0; r < 4; r++) if (n > 0 && bay[c][r] === null) { bay[c][r] = i; n--; } });
+  let slotsUsed = 0, firstFree = null;
+  for (let c = 0; c < 2; c++) for (let r = 0; r < 4; ) { const v = bay[c][r]; let n = 1; if (v !== null) while (r + n < 4 && bay[c][r + n] === v) n++;
+    const g = GEO.m[r * 2 + c];
+    if (v === null) { if (firstFree === null) firstFree = 'x' + (c * 4 + r); slots.push(slotBtn('x' + (c * 4 + r), 'm', g, 36, null, 'Empty module slot')); }
+    else { slotsUsed += n; slots.push(slotBtn('m' + v, 'm', g, n * 40 - 4, PARTS[fit.m[v]], fit.m[v] + ' · ' + n + (n > 1 ? ' slots' : ' slot'))); }
+    r += n; }
+  const slotsFree = 8 - slotsUsed;
+  slots.push(slotBtn('r0', 'r', GEO.r, 36, CORE.r, 'Reactor · ' + CORE.r.label)); slots.push(slotBtn('e0', 'e', GEO.e, 36, CORE.e, 'Engine · ' + CORE.e.label));
+  const listRows = function (k) { const out = []; fit[k].forEach(function (nm, i) { if (!nm) return; const on = S.slot === k + i, p = PARTS[nm]; out.push({ src: p.src, label: p.label, tier: p.tier, note: k === 'm' ? p.slots + (p.slots > 1 ? ' slots' : ' slot') : '', bg: on ? '#22222c' : '#15151c', shadow: on ? 'inset 3px 0 0 ' + COLS[k] : 'none', pick: function () { self.setState({ slot: k + i }); } }); }); return out; };
+  const mounts = listRows('t'), modules = listRows('m');
+  const isCore = sk === 'r' || sk === 'e', isFree = sk === 'x', pk = isFree ? 'm' : sk;
+  const curName = isCore || isFree ? null : fit[sk][si] || null, cur = isCore ? CORE[sk] : curName ? PARTS[curName] : null;
+  const atYard = YARDS.indexOf(ship.wp) >= 0 && !isTransit, canFit = atYard && isDocked && ship.manual;
+  const nearYard = YARDS.map(function (c) { const w = wp(c); return { c: c, d: Math.round(Math.hypot(w.rx - here.rx, w.ry - here.ry)) }; }).sort(function (a, b) { return a.d - b.d; })[0];
+  const setFit = function (change, hold, slot) { self.setState(function (st) { return { slot: slot,
+    fits: st.fits.map(function (f, j) { if (j !== st.sel) return f; const c = { t: f.t.slice(), m: f.m.slice() }; change(c); return c; }),
+    ships: st.ships.map(function (sh, j) { return j === st.sel ? Object.assign({}, sh, { hold: hold }) : sh; }) }; }); };
+  const holdWith = function (nm, d) { const h = Object.assign({}, ship.hold); h[nm] = (h[nm] || 0) + d; return h; };
+  const removeOff = !(canFit && free >= 1);
+  const installs = Object.keys(ship.hold).filter(function (nm) { return ship.hold[nm] > 0 && PARTS[nm] && PARTS[nm].k === pk; }).map(function (nm) { const fitsIn = pk === 't' || PARTS[nm].slots <= slotsFree, ok = canFit && fitsIn; return {
+    label: 'Install ' + nm + (fitsIn ? '' : ' · needs ' + PARTS[nm].slots + ' slots'), off: !ok, bg: ok ? COLS[pk] : '#2a2a33', col: ok ? '#000' : '#9a9aa6',
+    go: function () { setFit(function (c) { if (pk === 't') c.t[si] = nm; else c.m.push(nm); }, holdWith(nm, -1), pk === 't' ? S.slot : 'm' + fit.m.length); } }; });
+  const yardHint = isTransit ? 'Parts change at a shipyard, not in transit' : atYard ? (isDocked ? '' : 'Dock to change parts') : 'Parts change at a shipyard · nearest ' + nearYard.c + ', ' + nearYard.d + ' units';
+  const fitHint = isCore ? '' : cur ? (yardHint || (free < 1 ? 'No room in the hold' : 'Shipyard here · goes to the hold, the yard charges a fee')) : (yardHint || (installs.length ? 'The yard charges a fee' : 'No ' + (pk === 't' ? 'mount' : 'module') + ' in the hold to install'));
+  const dKind = sk === 't' ? 'Mount ' + (si + 1) + ' of 5' : sk === 'm' && cur ? 'Module · takes ' + cur.slots + ' of 8 slots' : isFree ? 'Module bay · ' + slotsFree + ' of 8 slots free' : sk === 'r' ? 'Reactor' : 'Engine';
+  const shSw = sw(S.shadow, '#7788ff'), manSw = sw(ship.manual, '#ffbb88');
+
+  return Object.assign(lcVals(this), {
+    creditsText: fmt(S.credits), servicesOpen: S.servicesOpen,
+    services: ['Agent','Navigation','Fleet','Automation','Auth','ST gateway'],
+    toggleServices: function () { self.setState({ servicesOpen: !S.servicesOpen }); },
+    isOverview: S.view === 'overview', isShip: S.view === 'ship',
+    mapWps: mapWps, shipMarks: shipMarks, hasMapSel: !!S.mapSel,
+    card: { x: cw.x, y: cw.y, c: cw.c, type: cw.type }, cardShips: cardShips,
+    closeCard: function () { self.setState({ mapSel: null }); },
+    fleet: fleet, dockTabs: dockTabs, dAuto: S.dockTab === 'auto', dAnom: S.dockTab === 'anom', dFeed: S.dockTab === 'feed',
+    apLabel: (S.apPaused ? 'Paused' : 'Armed') + (S.shadow ? ' · shadow' : ' · live'),
+    apArmed: !S.apPaused, apPaused: S.apPaused,
+    apPause: function () { self.setState({ apPaused: true }); }, apArm: function () { self.setState({ apPaused: false }); },
+    shadow: S.shadow, toggleShadow: function () { self.setState({ shadow: !S.shadow }); },
+    shadowHint: S.shadow ? 'Plans only, no orders sent' : 'Live: orders go to the fleet',
+    swBg: shSw.bg, swJustify: shSw.j,
+    anomalies: ['19:32:58','19:17:58','19:02:58','18:47:58'],
+
+    asts: ASTS,
+    slots: slots, mounts: mounts, modules: modules, mountCount: mounts.length, slotsUsed: slotsUsed, noMounts: mounts.length === 0,
+    dCol: COLS[sk], dSrc: cur ? cur.src : '', dShow: cur ? 'block' : 'none', dSub: dKind,
+    dTitle: isCore ? cur.label : cur ? cur.label + ' ' + cur.tier : 'Empty slot',
+    dWhat: isCore ? 'Part of the ship, no swap in the game' : cur ? cur.what : 'Free for any ' + (pk === 't' ? 'mount' : 'module that fits the free slots') + ', carried in the hold',
+    dPart: !isCore && !!cur, dEmpty: !isCore && !cur, installs: installs, fitHint: fitHint,
+    removeOff: removeOff, removeBg: removeOff ? '#2a2a33' : '#f5f6fa', removeCol: removeOff ? '#9a9aa6' : '#000',
+    remove: function () { setFit(function (c) { if (sk === 't') c.t[si] = null; else c.m.splice(si, 1); }, holdWith(curName, 1), sk === 't' ? S.slot : (firstFree || 'x0')); },
+    showPlot: !isCore && !atYard && !isTransit, plotLabel: ship.plan === nearYard.c ? 'Course to ' + nearYard.c + ' plotted' : 'Plot course to ' + nearYard.c, plot: function () { setPlan(nearYard.c); },
+    kindLabel: ship.manual ? 'Manual · you' : ship.task.indexOf('Scout') === 0 ? 'Scout fleet' : 'No fleet · idle', kindBg: ship.manual ? '#ffbb88' : ship.task.indexOf('Scout') === 0 ? '#7788ff' : '#9a9aa5',
+    shipPick: S.ships.map(function (sh, i) { const on = i === S.sel; return { label: sh.name, bg: on ? '#ffbb88' : '#3a2d22', col: on ? '#000' : '#ffbb88', pick: function () { self.setState({ sel: i }); } }; }),
+    ship: ship, isTransit: isTransit, notTransit: !isTransit, isDocked: isDocked, isOrbit: isOrbit,
+    toggleDock: function () { if (ship.manual) upd(S.sel, { status: isDocked ? 'orbit' : 'docked' }); }, handOff: !ship.manual, handOpacity: ship.manual ? 1 : 0.4, lockShow: !ship.manual && !isTransit,
+    dockSwBg: isOrbit ? '#7788ff' : '#33cc99', dockSwJustify: isOrbit ? 'flex-end' : 'flex-start',
+    dockLblCol: isDocked ? '#33cc99' : '#9a9aa5', orbitLblCol: isOrbit ? '#a9b4ff' : '#9a9aa5',
+    locText: isTransit ? ship.wp + ' → ' + ship.dest : 'X1-PZ26-' + here.c + ' · ' + here.type,
+    cargoPct: used / 40 * 100, cargoText: used + '/40',
+    filters: filters, dests: dests, miniWps: miniWps,
+    modeIdx: ship.mode, modeName: MODES[ship.mode],
+    setMode: function (e) { upd(S.sel, { mode: +e.target.value }); },
+    modes: MODES.map(function (m, i) { return { label: m, col: i === ship.mode ? '#f5f6fa' : '#9a9aa5', w: i === ship.mode ? 700 : 400 }; }),
+    navOff: navOff, navBg: navOff ? '#2a2a33' : '#7788ff', navCol: navOff ? '#9a9aa6' : '#000',
+    navLabel: isTransit ? 'Under way to ' + ship.dest : !ship.manual ? 'On autopilot · take manual control to fly' : ship.plan ? 'Navigate to ' + ship.plan + (isDocked ? ' · undocks' : '') : 'Pick a destination',
+    navigate: function () { upd(S.sel, { status: 'transit', dest: ship.plan, plan: null }); },
+    arrive: function () { upd(S.sel, { wp: ship.dest, dest: null, status: 'orbit' }); },
+    shipTabs: shipTabs, tabMarket: S.shipTab === 'market', tabCargo: S.shipTab === 'cargo', tabSystems: S.shipTab === 'systems',
+    hasMarket: atMarket, noMarket: !atMarket,
+    noMarketText: isTransit ? 'No market in transit' : '[market at ' + ship.wp + ': not loaded in this prototype]',
+    goods: goods, pickName: S.pick, qty: S.qty, totalText: fmt(total),
+    dec: function () { self.setState({ qty: Math.max(1, S.qty - 1) }); },
+    inc: function () { self.setState({ qty: Math.min(40, S.qty + 1) }); },
+    max: function () { self.setState({ qty: Math.max(1, Math.min(free, Math.floor(S.credits / price))) }); },
+    buyOff: buyOff, buyBg: buyOff ? '#2a2a33' : '#ff9900', buyCol: buyOff ? '#9a9aa6' : '#000',
+    sellOff: sellOff, sellBg: sellOff ? '#2a2a33' : '#ffbb88', sellCol: sellOff ? '#9a9aa6' : '#000',
+    buy: function () { setHold(inHold + S.qty); self.setState({ credits: S.credits - total }); },
+    sell: function () { setHold(inHold - S.qty); },
+    tradeHint: !isDocked ? 'Dock to trade' : S.qty > free ? 'Not enough room in the hold' : total > S.credits ? 'Not enough credits' : 'Sell lights up for goods in the hold',
+    holdRows: holdRows, holdEmpty: holdRows.length === 0,
+    toggleManual: function () { upd(S.sel, { manual: !ship.manual }); },
+    manBg: manSw.bg, manJustify: manSw.j
+  });
+}
+}
+</script>
+</body>
+</html>
