@@ -101,7 +101,12 @@ The list of every ship, made for many.
 - Waypoint picked, no ship: the panel shows type, a one-line description, market, shipyard, who is there, and "send a ship here".
 - A click on empty map, or Deselect, clears the pick.
 - The picked thing gets a ring and a glow.
-- Ships are drawn as their sprite with a small name chip.
+- Ships are drawn as their sprite with a small name chip, as long as a place holds at most three ships.
+- **Ships at fleet scale** (`screens/ship-names-at-scale.png`, meta#222). What a place with more than three ships shows depends on zoom:
+  - Far (whole system, and Overview's map): no ship sprites there. One small block per kind of work with its count, in the kind's colour.
+  - Near (the body fills about a third of the map): the ships spread on rings around the body, one ring per kind of work. The chip is the ship's number only (the part of the symbol after the last `-`).
+  - At any zoom a click on the blocks opens a small list: the count per kind, the first numbers, and a link to Fleet filtered to that place.
+  - Always named in full, at any zoom: the picked ship, ships under way, ships alone at their place, ships in manual control.
 - Below the map: zoom buttons and the "show on map" filters by waypoint type.
 - **Reuse `src/map` and `src/components/map`.** Zoom, pan, fit, sprites that grow less than distances (`ICON_ZOOM_EXPONENT`), orbitals fanned onto rings, and a ship's place in transit from `departureTime` and `arrival` already exist. The mock re-implements them crudely; do not port its code.
 - One layout change is decided: distances from the star are compressed so a wide system fits one screen with its inner waypoints still apart: radius on the chart = `R * (r / rmax) ^ 0.45`, direction unchanged. Cards and labels keep saying real units.
