@@ -132,6 +132,10 @@ but auth-service verifies a token.*
   cycle, flight speed, overhead, fuel) that calibrates the planner's model.
   Observations decay with a half-life; a target never measured falls back to
   the fleet average or a prior.
+- **Measured** / **assumed** — whether one belief of the planner's model
+  (credits per cycle, speed, overhead, fuel price) already comes from
+  observations or still from its prior knob. _Avoid_: "prior" in text an
+  operator reads.
 - **Replan** — re-scoring every idle ship at once, on a knob write, a new
   anomaly, a manual request or a periodic fallback, all debounced together.
   Running work is never preempted.
@@ -139,6 +143,10 @@ but auth-service verifies a token.*
   (a ship idle, earnings stalled, repeated failures, a high error rate, stale
   prices, the game refusing the same call); recorded once and paged by
   webhook. Its thresholds are `alert` knobs.
+- **Open problem** — one anomaly that fired at least once inside the digest's
+  window, counted once however often it fired. Anomalies have no open or
+  closed state; "open" means "recent". _Avoid_: open anomaly, alert (a knob
+  class).
 - **Replay** — re-scoring decisions already logged under other knob values,
   offline, to count how many would have gone differently.
 - **Scout** / **scouting** — a task that sends a ship to a market to update its
