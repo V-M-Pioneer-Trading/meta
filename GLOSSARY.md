@@ -145,3 +145,7 @@ but auth-service verifies a token.*
   prices, valued by how stale they are.
 - **Market intel** — the fleet's cached knowledge of market prices, kept
   current by scouting.
+- **Kind of work** — what a ship's task does: mining, contract or scout. A ship
+  the autopilot holds no task for has **no task**; the planner calls it idle
+  and may give it one on the next replan. _Avoid_: "idle pool" for it: the pool
+  new and unused ships wait in is not built yet (meta#198).
