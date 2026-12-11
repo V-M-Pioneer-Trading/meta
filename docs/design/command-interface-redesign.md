@@ -1,4 +1,4 @@
-# command-interface redesign (LCARS frame, seven sections)
+# command-interface redesign (LCARS frame, six sections)
 
 Status: decided by the operator, 2026-12-09. Parent ticket: V-M-Pioneer-Trading/meta#200.
 This file is the source of truth for the redesign. Where it and a mock disagree, this file wins. Where it and `command-interface/docs/agents/heinzelwerk/design.md` or `command-interface/CLAUDE.md` disagree, **those win** unless a section below says "changes the rule".
@@ -16,14 +16,13 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 
 | name | section | menu entry |
 |---|---|---|
-| `overview` | Overview, the start screen | 01 |
-| `galaxy` | Galaxy | 02 |
-| `fleet` | Fleet | 03 |
-| `autopilot-status`, `autopilot-knobs`, `autopilot-model`, `autopilot-log` | Autopilot, four tabs | 04 |
-| `routes` | Routes | 05 |
-| `trading` | Trading | 06 |
-| `contracts` | Contracts | 07 |
-| `system-map` | one system, opened from a map | none |
+| `overview`, `overview-pick`, `overview-galaxy` | Overview, the start screen: one map on three levels (the same mock in three starting states) | 01 |
+| `fleet` | Fleet | 02 |
+| `autopilot-status`, `autopilot-knobs`, `autopilot-model`, `autopilot-log` | Autopilot, four tabs | 03 |
+| `routes` | Routes | 04 |
+| `trading` | Trading | 05 |
+| `contracts` | Contracts | 06 |
+| `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship and waypoint panels | none |
 | `ship` | one ship, opened from Fleet or a map | none |
 | `shipyard` | a shipyard, opened from a waypoint | none |
 | `frame-states` | states of the frame: autopilot button, arming, services, operator, panel states | |
@@ -36,7 +35,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 ### The frame
 
 - An L-shaped frame: an elbow top left, a band along the top, a menu down the left. Sizes in the mock: menu 128 px wide, band 30 px high, elbow outer radius 44 px, 4 px black gaps between blocks, a peach block fills the rest of the menu column and ends in a rounded bottom-left corner.
-- **Menu**, top to bottom: Overview, Galaxy, Fleet, Autopilot, Routes, Trading, Contracts. Each block shows a two-digit number and the name. The current section is the light block. There is no menu entry for a ship, a system or a shipyard.
+- **Menu**, top to bottom: Overview, Fleet, Autopilot, Routes, Trading, Contracts (Galaxy was a section until 2026-12-11; it is now a level of the Overview map). Each block shows a two-digit number and the name. The current section is the light block. There is no menu entry for a ship, a system or a shipyard.
 - **Band**, left to right: a filler that joins the elbow, two short decorative blocks, the services button, the autopilot button, the operator block (initials, or "Log in").
 - Under the band: agent name, credits, faction, ship count (today's `AgentBar` stats).
 - The frame is the same on every section. Only the area right of the menu changes.
@@ -57,7 +56,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 
 ### Behaviour
 
-- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/galaxy`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/shipyard/<waypointSymbol>`). Static S3 hosting needs no rewrite rule for hashes. An unknown hash shows Overview.
+- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/shipyard/<waypointSymbol>`). Static S3 hosting needs no rewrite rule for hashes. `#/system/<systemSymbol>` is the Overview map opened on that system, not a section of its own; `#/overview` opens it on the system with the most ships. An unknown hash shows Overview.
 - **Signed out**: a visitor sees every screen and every number. Nothing is hidden. The operator block reads "Log in". Controls that change something follow the existing rule: rendered disabled with the reason in `title`, never hidden. (An earlier mock sheet says "not drawn"; the existing rule wins.) The backend refuses every POST, PUT, PATCH and DELETE without a session: V-M-Pioneer-Trading/meta#199.
 - **Autopilot button** (see `frame-states`): one button, its colour and label are the state: grey "off" (disarmed), blue "shadow" (armed, shadow), green "armed" (armed, live), yellow "paused", red "aborted". A click opens a small menu: the state in words, earnings per hour, open problems, the actions that apply (Arm…, Go live…, Pause, Resume, Abort) and a link to the Autopilot section. Arm… and Go live… open the dialog with the shadow / live choice and the warnings.
 - **Pause** means: ships finish the step they are on and start no new one (V-M-Pioneer-Trading/meta#197).
@@ -71,17 +70,17 @@ Each entry: what it is for, what is on it, where the data comes from today, what
 
 ### Overview (start screen)
 
-For a glance: is the autopilot earning, is anything wrong, where are the ships.
+For a glance and for work on the map: is the autopilot earning, is anything wrong, where are the ships, and what is at a place. **One map on three levels; nothing on it leads to another page.** Pictures: `screens/overview.png` (a system, nothing picked), `screens/overview-pick.png` (ship picked, course drawn), `screens/overview-galaxy.png` (galaxy, panel hidden).
 
-- Status band of three cells: credits per hour (last rollup and the window average), open problems, who has them.
-- The map. With one known system it is that system's map; it starts on the system with the most ships. Thin lines only, no flows.
-- Right panel with three tabs: **Activity** (ships per kind of work, "By route", "Ships worth a look"), **Problems** (one card per open problem), **Plan changes**.
-- Data today: `GET /api/automation/v1/metrics/context` (credits per hour), `GET /anomalies/digest` (problems, grouped by `dedupeKey`), `GET /autopilot/status`, `GET /api/agent/v1/ships` plus `GET /autopilot/ships/{shipSymbol}` (kind of work per ship).
-- Waits: a galaxy of several systems on this map (meta#201); "By route" (meta#124); "Plan changes" (no source today: events may cover it, to be checked when built); who has a problem (supervisor answer per anomaly is not in the digest).
-
-### Galaxy
-
-The map of maps, with layers switched on top: money and ship traffic between systems. Waits entirely for meta#201 (which systems are known) and meta#124 (flows). Until then the menu entry is disabled with the reason in `title`.
+- **Levels.** Galaxy (the known systems and the gates between them), system (its waypoints and ships), pick (a ship or a waypoint, shown in the right panel). It starts on the system with the most ships. A click on a system in the galaxy opens that system on the same map.
+- **Strip above the map.** Inside a system: a "‹ Back to galaxy" button, the system's name, its counts. On the galaxy level there is no button at the left, only the title. At the right, always: credits per hour (last rollup and the average), open problems, and the button that hides or shows the right panel.
+- **Right panel**, nothing picked. Tabs: Activity (ships per kind of work, "Ships worth a look"), Problems (one row per open problem), then Ships and Waypoints inside a system, or Systems on the galaxy level. A row in any tab picks its ship, waypoint or system on the map. With something picked the panel is the ship panel or the waypoint panel of "The map inside a system" below.
+- **The panel folds away** with one button in the strip; the map then takes the full width. The choice holds while the page is open.
+- **Galaxy level.** Systems as points with their name; the home system has a thicker ring. Below the map one layer is chosen: Ships (a block per kind of work with its count, as in "Ships at fleet scale"; up to three ships are named), Money (credits per hour earned in the system), Traffic (line weight and trips per hour between systems).
+- **A click on the map never moves the map** (meta#259). A pick made anywhere else (a panel row, a chip in the waypoint panel, "Send a ship here") brings an off-screen mark into view with the fit margin, and changes no zoom.
+- **A ship under way** draws its dashed line from the ship to the destination only; the line gets shorter as it flies and is gone within 0.5 map units of the destination (meta#260). The Ship screen's small map does the same.
+- Data today: `GET /api/automation/v1/metrics/context` (credits per hour), `GET /anomalies/digest` (problems, grouped by `dedupeKey`), `GET /autopilot/status`, ships and their tasks, system waypoints, waypoint, market, shipyard.
+- Waits: the whole galaxy level and "Back to galaxy" (which systems are known and how they connect: meta#201, meta#56; the Money and Traffic layers also meta#124). Until then the map has the system and pick levels only and the button is not drawn. "By route" (meta#124); who has a problem (not in the digest).
 
 ### Fleet
 
@@ -94,7 +93,7 @@ The list of every ship, made for many.
 - Data today: ships, per-ship task.
 - Waits: every group action (meta#191, meta#192); "earned" per ship (`GET /api/agent/v1/transactions` may be enough: to be checked when built); the idle pool as a kind (meta#198).
 
-### System map
+### The map inside a system (a level of Overview; was the System map section)
 
 - Nothing picked: the right panel lists Ships and Waypoints (two tabs). A click on a row or on the map picks.
 - Ship picked: the panel shows the ship (picture, kind of work, where, fuel, cargo), quick actions, and "Ship details". A click on a waypoint then draws a course; nothing moves until "Fly there" is confirmed.
@@ -103,14 +102,13 @@ The list of every ship, made for many.
 - The picked thing gets a ring and a glow.
 - Ships are drawn as their sprite with a small name chip, as long as a place holds at most three ships.
 - **Ships at fleet scale** (`screens/ship-names-at-scale.png`, meta#222). What a place with more than three ships shows depends on zoom:
-  - Far (whole system, and Overview's map): no ship sprites there. One small block per kind of work with its count, in the kind's colour.
+  - Far (the whole system in view): no ship sprites there. One small block per kind of work with its count, in the kind's colour.
   - Near (the body fills about a third of the map): the ships spread on rings around the body, one ring per kind of work. The chip is the ship's number only (the part of the symbol after the last `-`).
   - At any zoom a click on the blocks opens a small list: the count per kind, the first numbers, and a link to Fleet filtered to that place.
   - Always named in full, at any zoom: the picked ship, ships under way, ships alone at their place, ships in manual control.
 - Below the map: zoom buttons and the "show on map" filters by waypoint type.
 - **Reuse `src/map` and `src/components/map`.** Zoom, pan, fit, sprites that grow less than distances (`ICON_ZOOM_EXPONENT`), orbitals fanned onto rings, and a ship's place in transit from `departureTime` and `arrival` already exist. The mock re-implements them crudely; do not port its code.
 - One layout change is decided: distances from the star are compressed so a wide system fits one screen with its inner waypoints still apart: radius on the chart = `R * (r / rmax) ^ 0.45`, direction unchanged. Cards and labels keep saying real units.
-- Data today: system waypoints, waypoint, market, shipyard, ships.
 - Waits: the manual-control gate (meta#191).
 
 ### Ship
