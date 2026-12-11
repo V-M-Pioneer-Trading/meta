@@ -13,7 +13,7 @@ One context per repo. The workspace glossary is `GLOSSARY.md` here in meta; comm
 | fleet-service | ship actions (`../fleet-service/src/auth.ts:15`) | none yet, created lazily |
 | navigation-service | cached waypoints, markets, shipyards; live fetch (`../navigation-service/src/main/java/de/vnm/navigation/service/LiveFetch.java:20-25`) | none yet, created lazily |
 | automation-service | autopilot: planner, task loops, knobs, anomalies (`../automation-service/src/auth.ts:22,28,34`) | none yet, created lazily |
-| command-interface | operator dashboard (`../command-interface/src/context/OperatorContext.ts:26-27`) | `../command-interface/GLOSSARY.md` (place, crowd, kind of work; meta#222) |
+| command-interface | operator dashboard (`../command-interface/src/context/OperatorContext.ts:26-27`) | `../command-interface/GLOSSARY.md` (place, crowd, kind of work; meta#222; event group, meta#267) |
 | ts-introspection-client (clerk-client) | client side of introspection, lane derivation, M2M token source (`../ts-introspection-client/src/gateway.ts:36`) | none yet, created lazily |
 | eslint-config | shared lint rules; no domain terms (`../eslint-config/package.json:4`) | none yet, created lazily |
 | V-M-Pioneer-Trading_infrastructure | Terraform for the backend containers (`../V-M-Pioneer-Trading_infrastructure/README.md:3-11`) | none yet, created lazily |
