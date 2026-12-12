@@ -4,7 +4,7 @@ This repo is the **tickets repo** of a multi-repo workspace. Mode rules live in 
 
 - **Tickets**: V-M-Pioneer-Trading/meta, the source of truth for the workspace: tickets, this file, `GLOSSARY-MAP.md`, workspace-wide ADRs, learnings
 - **Autonomy**: full (see each repo's `team.md`)
-- **Integration** (validator runs it across all touched repos on the shared branch name): `docker compose up --build` from `meta/` with all siblings checked out (`README.md:53-56`, `docker-compose.yml:1`) (unverified: Docker daemon not running locally, `docker info` fails 2026-10-29). Also builds parked `../ai-service` (`docker-compose.yml:240`); `MINING_SHIP_SYMBOL` and `OPENAI_API_KEY` have no default (`.env.example:6,9`)
+- **Integration** (validator runs it across all touched repos on the shared branch name): `docker compose up --build` from `meta/` with all siblings checked out (`README.md:53-56`, `docker-compose.yml:1`) (unverified: Docker daemon not running locally, `docker info` fails 2026-10-29). Also builds parked `../ai-service` (`docker-compose.yml:242`); `MINING_SHIP_SYMBOL` and `OPENAI_API_KEY` have no default (`.env.example:6,9`)
 
 ## Repos
 
@@ -44,7 +44,7 @@ This repo is the **tickets repo** of a multi-repo workspace. Mode rules live in 
 - agent-, fleet-, navigation-service → meta: vendored `fixtures/gateway-errors.json` (`../agent-service/contract/fixtures/SOURCE.txt:5`, `../fleet-service/src/__tests__/gatewayErrorConformance.test.ts:6-7`, `../navigation-service/src/test/java/de/vnm/navigation/client/GatewayErrorConformanceTest.java:33-34`)
 - infrastructure (Caddy) → navigation-, agent-, fleet-, automation-service, st-gateway health, auth-service public paths: reverse proxy, `../V-M-Pioneer-Trading_infrastructure/caddy/Caddyfile.tftpl:51-92`
 - service CI (agent, auth, automation, fleet, navigation, st-gateway) → infrastructure: OIDC role `github-actions-ssm-deploy`, `ssm:SendCommand` on `<svc>-bootstrap-*` docs, `../V-M-Pioneer-Trading_infrastructure/ci-deploy-role/main.tf:88-99`
-- out of scope: automation-service → ai-service anomaly webhook (`../automation-service/src/config.ts:152`, `docker-compose.yml:212`); ai-service → automation-service knobs/replan/events (`../ai-service/src/automationServiceClient.ts:83`) and → auth-service M2M (`../ai-service/src/server.ts:95`)
+- out of scope: automation-service → ai-service anomaly webhook (`../automation-service/src/config.ts:152`, `docker-compose.yml:214`); ai-service → automation-service knobs/replan/events (`../ai-service/src/automationServiceClient.ts:83`) and → auth-service M2M (`../ai-service/src/server.ts:95`)
 
 ## Cross-repo traps
 

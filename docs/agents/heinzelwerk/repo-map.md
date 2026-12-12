@@ -43,9 +43,9 @@ Verified against cd0b1eb 2026-10-29.
 ## Local stack (docker-compose.yml)
 - Project `spacetraders` (`docker-compose.yml:1`); up from `meta/` with all siblings checked out: `docker compose up --build` (`README.md:53-56`, `docs/operations.md:30-34`)
 - Host ports: st-gateway 3002 (`docker-compose.yml:9`), mysql 3306 (`:35`), agent-service 8080→80 (`:54`), navigation-service 8081→8080 (`:82`), fleet-service 3001 (`:104`), auth-service 8082→80 (`:126`), automation-postgres 5432 (`:184`), automation-service 3003 (`:202`), ai-service 3004 (`:243`)
-- Builds `../<service>` incl. parked ai-service (`docker-compose.yml:240`); no command-interface: `npm run dev` there (`README.md:59-60`)
-- `MINING_SHIP_SYMBOL`, `OPENAI_API_KEY` have no default (`.env.example:6,9`, `docker-compose.yml:211,253`)
-- auth-service gets dev public key, dev M2M signing key, `./dev-keys` mounted read-only (`docker-compose.yml:137,159,169`)
+- Builds `../<service>` incl. parked ai-service (`docker-compose.yml:242`); no command-interface: `npm run dev` there (`README.md:59-60`)
+- `MINING_SHIP_SYMBOL`, `OPENAI_API_KEY` have no default (`.env.example:6,9`, `docker-compose.yml:213,255`)
+- auth-service gets dev public key, dev M2M signing key, `./dev-keys` mounted read-only (`docker-compose.yml:139,161,171`)
 - st-gateway has no `depends_on` auth-service on purpose: cycle (`docker-compose.yml:13-18`)
 - Secrets must be pairwise distinct or auth-service won't start (`.env.example:33-36,44`)
 

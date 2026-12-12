@@ -60,6 +60,7 @@ services:
       MYSQL_DATABASE: vnm-agent-db
       CORS_ALLOWED_ORIGIN: http://localhost:3000
       ST_GATEWAY_URL: http://st-gateway:3002
+      AUTOMATION_SERVICE_URL: http://automation-service:3003/api/automation/v1
       # agent-service verifies no token itself (meta#80, decision 21): it asks
       # auth-service, which holds the dev-keys anchor. The secret must be the
       # value auth-service gets below, so it is the same expression, default
@@ -106,6 +107,7 @@ services:
       PORT: 3001
       ST_GATEWAY_URL: http://st-gateway:3002
       AGENT_SERVICE_URL: http://agent-service:80/api/agent/v1
+      AUTOMATION_SERVICE_URL: http://automation-service:3003/api/automation/v1
       CORS_ALLOWED_ORIGIN: http://localhost:3000
       # fleet-service verifies no token itself (meta#80, decision 21): it asks
       # auth-service, which holds the dev-keys anchor. The secret must be the
