@@ -113,6 +113,16 @@ but auth-service verifies a token.*
   shadow.
 - **Autopilot snapshot** — the autopilot status and mode read together, as one
   answer. _Avoid_: calling the pair "autopilot status".
+- **Manual control** — a per-ship flag only the operator sets or clears. The
+  autopilot never assigns, dispatches or pages for a ship in manual control,
+  and the flag survives restarts, pauses and aborts. Taking a ship drops its
+  task after the action under way; "back to autopilot" makes it an ordinary
+  ship with no task. _Avoid_: parked, excluded, paused ship.
+- **Hand action** — an operator's call that acts on one ship (fly, dock,
+  orbit, refuel, buy, sell, deliver, transfer, extract, survey). Allowed when
+  the ship is in manual control or the autopilot sends no orders (disarmed,
+  aborted, or shadow); refused by the server otherwise. The autopilot's own
+  calls are never hand actions.
 - **Shadow mode** — the planner scores and logs every would-be decision on the
   live schedule, but never writes task state and never dispatches.
 - **Knob** — a bounded tunable (value, default, min, max) the planner or the
@@ -155,7 +165,8 @@ but auth-service verifies a token.*
   current by scouting.
 - **Kind of work** — what a ship's task does: mining, contract or scout. A ship
   the autopilot holds no task for has **no task**; the planner calls it idle
-  and may give it one on the next replan. _Avoid_: "idle pool" for it: the pool
+  and may give it one on the next replan. A ship in manual control shows as
+  **Manual**, whatever its task row still says. _Avoid_: "idle pool" for it: the pool
   new and unused ships wait in is not built yet (meta#198).
 - **Running** / **offered** / **expired** contract — where a contract stands
   by the clock. Running: accepted, not fulfilled, its deadline not past.
