@@ -1,0 +1,16 @@
+# automation-service decides whether a hand action may run; its consumers fail open only when it is not there
+
+Whether a hand action may run is decided in one place. automation-service answers `GET /api/automation/v1/autopilot/ships/{ship}/hand-control` publicly with `allowed` and a reason: allowed when the ship is in manual control or the autopilot is not live and armed or paused. fleet-service and agent-service ask this once per operator hand action, before any st-gateway call. A machine caller is never asked, so the autopilot's own calls pass. A denial is `409 ship_on_autopilot` carrying automation-service's reason.
+
+The failure split is fixed. If automation-service refuses the connection or answers 404, the action runs: automation-service is not running or is an older build, and either way it sends no orders. A timeout, any other network error, a 5xx or an unreadable body gives `503 autopilot_state_unavailable`, because automation-service may be running live. There is no cache, so there is no stale state (meta#191).
+
+## Considered Options
+
+1. Each consumer reads the autopilot snapshot and the ship task and applies the rule itself. Lost because the rule would exist in three copies (two backends and the UI), every action would cost two calls, and a ship with no task row answers 404.
+2. automation-service pushes the flag and the snapshot to its consumers. Lost because it needs a new authenticated inbound route and state kept in two more services.
+3. st-gateway refuses the proxied ship call. Lost because the refusal would have to cross the gateway-errors fixture contract of four repos to reach the UI.
+4. **One verdict read, rule and wording in automation-service (chosen).** Price: one loopback call per operator hand action. fleet-service and agent-service each gain an outbound HTTP path, so every new route that acts on one ship must call `requireHandControl` or it is silently ungated. The UI copies the rule to disable controls, but the server decides.
+
+Consequence: dropping the task of a ship taken in hand releases its contract minus what that task delivered, so automation-service's contract row means units owed "as far as this service knows". Deliveries and fulfilments made by hand are not seen (meta#279).
+
+Source: meta#191 plan comment (Decisions), spec gate criterion 3 and product's ruling on unknown state.
