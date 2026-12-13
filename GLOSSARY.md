@@ -103,6 +103,30 @@ but auth-service verifies a token.*
   does not compute itself: it asks the center what a token carries, and reaches
   SpaceTraders through st-gateway. Distinct from the center and the gateway.
 
+## Systems
+
+- **Known system** — a system the backend holds a record of: one it has walked
+  (a **charted system**), or one only named by a jump gate it has read. The
+  galaxy level of the Overview draws exactly these, and nothing is fetched
+  ahead to add more.
+  _Avoid_: visited system, discovered system, seen system.
+- **Charted system** — a known system whose full waypoint walk is stored, so its
+  waypoints open with no call to the game. Not the game's `UNCHARTED` trait,
+  which marks one waypoint nobody has charted in the game; a charted system can
+  hold uncharted waypoints, and its jump gate is often one of them.
+  _Avoid_: visited, cached system.
+- **First walk** — the first full walk of a system's waypoints, started by the
+  first session read of that system. It is what makes a system known, and it is
+  one of the two events that spend game calls on the list of known systems (the
+  other is an explicit **Refresh** of that system). A read of the list, a poll,
+  a second ship or a retry never repeats it.
+  _Avoid_: arrival (a first walk cannot tell a ship's arrival from a system
+  someone opened by hand).
+- **Not read yet** — what a known system's position, star type or connections
+  say when the backend has not read them: position and star type `null`,
+  `connections` empty. An empty `connections` does not say the system has no
+  jump gate; only a gate that was read says what it lists.
+
 ## Autopilot
 
 - **Autopilot status** — `disarmed`, `armed`, `paused` or `aborted`. Armed is
