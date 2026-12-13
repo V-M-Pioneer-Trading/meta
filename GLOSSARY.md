@@ -87,6 +87,15 @@ but auth-service verifies a token.*
 - **Live fetch** — a call that reaches SpaceTraders (through st-gateway) rather
   than being answered from a cache or a local table.
 - **Refresh** — an explicit request to discard a cached copy and live-fetch.
+- **Stored copy** — our own copy of the agent, the ships and the contracts,
+  kept by agent-service. Every reader of ours reads it; a miss is a miss, never
+  a live fetch. Kept current by the answers of the actions we send, and
+  corrected by reconciles. _Avoid_: cache (a cache live-fetches on a miss).
+- **Reconcile** — reading the game's whole lists once (every page), comparing
+  them with the stored copy, taking the game's values and raising one
+  `copy_difference` anomaly per ship, contract or agent that differed. Values
+  that move with time (an arrival, a cooldown running out) and wear are no
+  difference. _Avoid_: refresh, sync.
 - **Priority** / **lane** — which of st-gateway's two queues a call waits in:
   `interactive` (the center answered: an active `operator`) or `background`
   (anything else: a machine, a visitor, an inactive token, or no answer from
@@ -153,7 +162,8 @@ but auth-service verifies a token.*
   anomaly checks read. Every knob has a class:
   - `model` — a claim about how the universe behaves; measured.
   - `policy` — a preference with no true value.
-  - `alert` — a threshold that decides when something is wrong.
+  - `alert` — a threshold that decides when something is wrong, and any
+    other number only the operator may set (the reconcile timer).
 
   The AI supervisor may write `policy` knobs only.
 - **Reserve floor** — the credit balance the planner never spends past: work
