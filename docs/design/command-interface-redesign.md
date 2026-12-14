@@ -80,7 +80,7 @@ For a glance and for work on the map: is the autopilot earning, is anything wron
 - **A click on the map never moves the map** (meta#259). A pick made anywhere else (a panel row, a chip in the waypoint panel, "Send a ship here") brings an off-screen mark into view with the fit margin, and changes no zoom.
 - **A ship under way** draws its dashed line from the ship to the destination only; the line gets shorter as it flies and is gone within 0.5 map units of the destination (meta#260). The Ship screen's small map does the same.
 - Data today: `GET /api/automation/v1/metrics/context` (credits per hour), `GET /anomalies/digest` (problems, grouped by `dedupeKey`), `GET /autopilot/status`, ships and their tasks, system waypoints, waypoint, market, shipyard.
-- Waits: the whole galaxy level and "Back to galaxy" (which systems are known and how they connect: meta#201, meta#56; the Money and Traffic layers also meta#124). Until then the map has the system and pick levels only and the button is not drawn. "By route" (meta#124); who has a problem (not in the digest).
+- Built (meta#298): the galaxy level with the Ships layer and "Back to galaxy" (the known systems and gates: meta#201). Waits: the Money and Traffic layers and so the layer switch (meta#124). "By route" (meta#124); who has a problem (not in the digest).
 
 ### Fleet
 
