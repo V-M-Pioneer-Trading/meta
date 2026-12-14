@@ -1962,10 +1962,12 @@ no shared code — and can land at any point.
   unused and outdated, so this is accepted rather than solved. Reviving it means
   giving it the same shared secret ai-service uses, and pointing it at
   st-gateway.
-- **`spacetraders-mcp-server`'s generated client is stale.** Separately from the
-  above: it carries the pre-2.3 `register({faction, symbol, email})` signature
-  with no account token and cannot register against the current API. auth-service
-  is written against the live spec; the generated client wants regenerating.
+- **`spacetraders-mcp-server`'s generated client is stale.** Resolved by
+  removal (2026-12-14): the generated client carried the pre-2.3
+  `register({faction, symbol, email})` signature, but nothing imported it, so it
+  was deleted along with its `generate:client` script. The server's
+  hand-written client in `src/spacetraders-api.ts` has no register call.
+  auth-service is written against the live spec.
 - **Clerk production prerequisites have external lead time.** A production
   instance needs custom-domain CNAME records — propagation up to 48 hours — which
   belong in `mradomsky/infrastructure`'s Route53 config, and it cannot use

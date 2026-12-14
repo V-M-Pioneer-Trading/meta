@@ -19,7 +19,7 @@ spacetraders/
 ├── command-interface/
 ├── spacetraders-mcp-server/
 ├── V-M-Pioneer-Trading_infrastructure/   ← backend Terraform, not run locally
-├── spacetraders-api-docs/                ← the game's own OpenAPI spec
+├── spacetraders-api-docs/                ← the game's spec repo, stale since 2025-04; live: api.spacetraders.io/v2/documentation/json
 └── meta/            ← this repo
 ```
 
