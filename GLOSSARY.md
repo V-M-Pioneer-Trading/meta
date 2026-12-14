@@ -216,9 +216,26 @@ but auth-service verifies a token.*
   by the clock. Running: accepted, not fulfilled, its deadline not past.
   Offered: not accepted, its deadline to accept not past. Expired: accepted
   and past its deadline without being fulfilled; it can no longer be
-  fulfilled. An offer that lapsed unaccepted is none of these (meta#193 owns
-  contracts seen and passed over). _Avoid_: active contract (the old word
-  for accepted and unfulfilled, past deadline included).
+  fulfilled. An offer that lapsed unaccepted is none of these. _Avoid_:
+  active contract (the old word for accepted and unfulfilled, past deadline
+  included).
+- **Passed-over offer** — an offer the autopilot evaluated and declined: the
+  expected profit did not clear `contract.minProfitThreshold`, or no market in
+  its system sells the good or no route reaches the destination (**unworkable**).
+  It stays on offer until its deadline to accept. The operator sees it with
+  payment, expected cost (payment minus expected profit) and expected profit;
+  only a workable one can be hand-accepted. _Avoid_: rejected contract,
+  skipped contract.
+- **Hand-accepted contract** — a passed-over offer the operator accepted
+  anyway (meta#193). It bypasses the profit threshold only: the reserve
+  floor still holds, and `contract.taskWeight` 0 still refuses it. Once
+  accepted it is carried out like any accepted contract, except that the
+  planner assigns it ahead of mining, scouting and the autopilot's own
+  contracts, whatever it scores (a pin to another kind still wins). The press
+  makes at most one game call; after a call whose answer is not confirmed, the
+  contract is blocked until a copy reconcile has settled well after that call.
+  Logged as an operator action naming the actor. _Avoid_: forced contract,
+  manual contract.
 - **Ship worth a look** — a ship the Overview puts in front of the operator
   for one of three reasons, the first that applies: failures on its task, no
   task, or under way longer than the others. A ship whose task is not known
