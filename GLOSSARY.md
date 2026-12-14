@@ -210,6 +210,8 @@ but auth-service verifies a token.*
   and may give it one on the next replan. A ship in manual control shows as
   **Manual**, whatever its task row still says. _Avoid_: "idle pool" for it: the pool
   new and unused ships wait in is not built yet (meta#198).
+- **Pin** — the operator's hard tie of one ship to one kind of work (mining, contract or scout): the autopilot gives it tasks of that kind or none, until the operator releases it. It survives restart, pause and abort, and a task of another kind already running finishes first. A ship in manual control keeps its pin, which takes effect when it is back on autopilot. _Avoid_: preference, weight, lock.
+- **Evaluation** — what each kind of work is worth to named ships now: per ship its current work and up to three options (one per kind that has work, best first) in credits per hour, with the difference to the best in percent. A read that changes nothing and costs no game request. _Avoid_: simulation, dry run.
 - **Running** / **offered** / **expired** contract — where a contract stands
   by the clock. Running: accepted, not fulfilled, its deadline not past.
   Offered: not accepted, its deadline to accept not past. Expired: accepted
