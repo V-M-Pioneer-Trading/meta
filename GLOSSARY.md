@@ -146,6 +146,14 @@ but auth-service verifies a token.*
   shadow.
 - **Autopilot snapshot** — the autopilot status and mode read together, as one
   answer. _Avoid_: calling the pair "autopilot status".
+- **Pause state** — what Pause means for one ship, read per ship while the
+  autopilot is paused: `finishing` (an action is under way, a flight or a
+  cooldown, and it still lands) or `waiting` (nothing is under way; Resume
+  continues the same task where it stopped). A step is one action: a flight, an
+  extraction, a sale or a delivery. Absent (null) when the autopilot is not
+  paused, for a ship in manual control and for a ship the autopilot does not
+  drive. Derived from the stored task, never stored. _Avoid_: paused ship (the
+  autopilot is paused, not the ship), ship status.
 - **Manual control** — a per-ship flag only the operator sets or clears. The
   autopilot never assigns, dispatches or pages for a ship in manual control,
   and the flag survives restarts, pauses and aborts. Taking a ship drops its
