@@ -6,6 +6,7 @@ Curated by tech-lead at the end of each team run, merged by a human. Max 80 line
 
 ## meta
 - **warning** (adopted: meta/docs/design/auth-design.md): auth-service down refuses every token-carrying request with 503, public GETs included; only tokenless reads survive, see fixtures/introspection.json:668
+- **warning** (#199): `npm audit --audit-level=high` is a team.md check but not in CI, so main goes red unnoticed (cross-spawn critical in fleet- and automation-service, 2026-12-14): the validator finds it on the first PR; fix it lockfile-only on its own branch from main, merge that PR first and rebase the blocked PR on it, see ../automation-service/package-lock.json
 
 ## infrastructure
 - **warning** (adopted: meta/docs/design/auth-design.md): authnet iptables guards must match auth-service's single IP (a /32), never the subnet; a subnet rule broke CloudFront ingress and st-gateway DNS on 2026-08-23 with every `/health` 200, see ../V-M-Pioneer-Trading_infrastructure/auth-service/main.tf:346
@@ -43,6 +44,7 @@ Curated by tech-lead at the end of each team run, merged by a human. Max 80 line
 - **codebase** (#192): the scheduler dispatches only `MINING_SHIP_SYMBOL`, so a pin on any other ship is stored and shown but nothing assigns it until the fleet-mix work (meta#198), see ../automation-service/src/scheduler.ts:499
 - **warning** (#192): a restart downgrades live to shadow and shadow never writes `ship_task`, so a "survives a restart" test must rebuild the app on the same database, re-arm live and force a tick, see ../automation-service/src/__tests__/pinScheduler.test.ts:509
 
+- **warning** (#199): a body parser or any middleware that can error before the auth guard answers a visitor 400/413 instead of 401 (automation-service also answers an unrouted path 404 now); fleet- and automation-service run `auth.guard` first and their write-refusal tests send malformed and oversized bodies, see ../automation-service/src/server.ts
 ## st-gateway
 - **warning** (adopted: st-gateway/README.md): queues drain strictly interactive-first, no fairness cap; sustained operator traffic can starve background (autopilot), see ../st-gateway/src/tokenBucket.ts:76
 - **warning** (adopted: st-gateway/README.md): a failing center (rotated `AUTH_INTROSPECTION_SECRET`, trailing-slash URL) silently demotes every operator to background; one `console.warn` per minute is the only signal, see ../st-gateway/src/server.ts:64
@@ -70,9 +72,7 @@ Curated by tech-lead at the end of each team run, merged by a human. Max 80 line
 - **warning** (#192, #297): a consumer built before its provider merges carries a byte-identical hand copy of the provider PR's `openapi.json` and leaves `../command-interface/openapi/meta-commit.txt` alone; `spec-drift` stays red until the sync PR lands the spec on meta main, then `openapi:refresh` must change only `meta-commit.txt` (`cmp` proves it), so the provider PR merges early and alone, see ../command-interface/scripts/openapi-refresh.mjs:1
 - **warning** (#298): a query that calls the game on its first read needs `retry`, `retryOnMount`, `refetchOnReconnect` AND `gcTime` set, not `retry` alone: an errored query with no data is stale for every one of them, so each reconnect, remount and cache collection re-sends the first walk; a test client with `retry: false` hides it, so pin it on a `retry: 1` client, see ../command-interface/src/hooks/queries.ts (`systemWaypointsOptions`)
 - **warning** (#193): a button whose press must never repeat a game call keeps its guard outside the mutation cache (gc after 5 min) and releases it only on a refetch STARTED after the press settled: `dataUpdatedAt` comparisons lose to a read that began earlier, and a cancelled poll still runs its `queryFn`; an offer with a decision row must never reach agent-service's plain accept (it leaves the automation row `declined`), see ../command-interface/src/hooks/pressGuard.ts
-
-## eslint-config
-- **warning** (adopted: eslint-config/README.md): one eslint-config release does not lint identically across consumers: caret peers (typescript-eslint, react-hooks deps) resolve per lockfile (../eslint-config/package.json:47). A `vite.config.ts` gets type info via the project service and must be in a tsconfig, else ESLint reports it not found; command-interface keeps `vite.config.js`, see ../eslint-config/index.js:137. Bumping with npm 12 (`--allow-remote=all`, needed for the release URL) also drops `"peer": true` flags and reflows other lockfile lines: commit only the eslint-config lines (#120: five of seven bumps hit it)
+- **warning** (#199): what a visitor may read is pinned at both ends: each service's route-tier test and command-interface's public-read list in `visitorTraffic.test.tsx`; a new read needs a public tier on its service and a line in that list, else the signed-out dashboard fires a 401 on every poll, see ../command-interface/src/visitorTraffic.test.tsx
 
 ## clerk-client
 - **codebase** (adopted: meta/docs/design/token-introspection.md): any center non-2xx is `unavailable` (503), including the center's 401 (about our secret); never relay it as 401, see ../ts-introspection-client/src/center.ts:197
