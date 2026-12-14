@@ -262,7 +262,7 @@ turn a page load into arbitrarily many upstream calls.
 | Surface | Anonymous | Why |
 |---|---|---|
 | automation-service reads | live | Postgres-backed; no upstream call at all |
-| agent-service reads (agent, ships, contracts) | live | **bounded** — a fixed set of endpoints over one small fleet; nothing a visitor supplies enlarges it |
+| agent-service reads (agent, ships, contracts) | stored copy (superseded "live", ADR 0005, meta#297) | no upstream call: our readers read `/api/agent/v1/copy/...`, served from agent-service's MySQL; only actions and reconciles reach the game. The old live read routes stay, unused, until meta#306 |
 | navigation-service (waypoints, market, shipyard) | **cache-only**, 401 on miss | **unbounded** — every route is parameterised by system and waypoint, so a visitor panning the map could enumerate thousands |
 
 So navigation-service's controllers become `required = false` on `Authorization`
