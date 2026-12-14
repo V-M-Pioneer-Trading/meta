@@ -6,7 +6,7 @@ Curated by tech-lead at the end of each team run, merged by a human. Max 80 line
 
 ## meta
 - **warning** (adopted: meta/docs/design/auth-design.md): auth-service down refuses every token-carrying request with 503, public GETs included; only tokenless reads survive, see fixtures/introspection.json:668
-- **warning** (#199): `npm audit --audit-level=high` is a team.md check but not in CI, so main goes red unnoticed (cross-spawn critical in fleet- and automation-service, 2026-12-14): the validator finds it on the first PR; fix it lockfile-only on its own branch from main, merge that PR first and rebase the blocked PR on it, see ../automation-service/package-lock.json
+- **warning** (#199): `npm audit --audit-level=high` is a team.md check but not in CI, so main goes red unnoticed (cross-spawn critical in fleet- and automation-service, 2026-12-14): the validator finds it on the first PR; fix it on its own branch from main, merge that PR first and rebase the blocked PR on it. Lockfile-only is enough for cross-spawn (`npm update cross-spawn`); minimatch under eslint needs exact minor bumps of the `eslint` and `typescript-eslint` devDependencies (meta#278), see ../automation-service/package-lock.json, ../eslint-config/package.json
 
 ## infrastructure
 - **warning** (adopted: meta/docs/design/auth-design.md): authnet iptables guards must match auth-service's single IP (a /32), never the subnet; a subnet rule broke CloudFront ingress and st-gateway DNS on 2026-08-23 with every `/health` 200, see ../V-M-Pioneer-Trading_infrastructure/auth-service/main.tf:346
