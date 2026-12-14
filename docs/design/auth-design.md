@@ -271,6 +271,8 @@ immutable, so this is free rather than merely cheap; market data has a short TTL
 which means an anonymous viewer sees slightly stale prices — an acceptable trade
 for a read surface a stranger controls the cardinality of.
 
+*Dated 2026-12-14 — meta#199: the anonymous column now holds for the whole dashboard. agent-service's stored-copy reads are `none` (a presented token is still verified); the live reads stay `session`. automation-service's evaluation read and its contract-decisions read are public like its other reads: both read stores only. navigation-service serves a visitor the stored row whatever its age (the market TTL bounds only a signed-in caller's cache hit, and a visitor never causes a live fetch); no row, or `forceRefresh=true`, is 401. The dashboard reads a ship's cooldown and cargo from the ships copy, so fleet-service's two reads stay `session` and no visitor needs them. Every POST, PUT, PATCH and DELETE of every service answers 401 without a session: a test per service builds the list from the service's OpenAPI spec.*
+
 The visible consequence — **the public map fills in as the fleet explores** — is
 intentional, and now has a second reason beyond the aesthetic one: this is the
 only read surface where a single visitor could otherwise generate unbounded
