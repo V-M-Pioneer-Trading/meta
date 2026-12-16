@@ -134,7 +134,10 @@ but auth-service verifies a token.*
 - **Not read yet** — what a known system's position, star type or connections
   say when the backend has not read them: position and star type `null`,
   `connections` empty. An empty `connections` does not say the system has no
-  jump gate; only a gate that was read says what it lists.
+  jump gate; only a gate that was read says what it lists. The same holds for
+  a system's gate waypoint symbol (`gate`): `null` means neither a gate read
+  nor a stored jump-gate waypoint gave it, and a jump to that system is not
+  offered.
 
 ## Autopilot
 
@@ -159,8 +162,8 @@ but auth-service verifies a token.*
   and the flag survives restarts, pauses and aborts. Taking a ship drops its
   task after the action under way; "back to autopilot" makes it an ordinary
   ship with no task. _Avoid_: parked, excluded, paused ship.
-- **Hand action** — an operator's call that acts on one ship (fly, dock,
-  orbit, refuel, buy, sell, deliver, transfer, extract, survey). Allowed when
+- **Hand action** — an operator's call that acts on one ship (fly, jump,
+  warp, dock, orbit, refuel, buy, sell, deliver, transfer, extract, survey). Allowed when
   the ship is in manual control or the autopilot sends no orders (disarmed,
   aborted, or shadow); refused by the server otherwise. The autopilot's own
   calls are never hand actions.
