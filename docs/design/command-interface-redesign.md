@@ -113,7 +113,7 @@ The list of every ship, made for many.
 
 ### Ship
 
-Three columns: **Helm** (destinations with joined type filters and real distances, flight mode as a four-step slider Drift, Stealth, Cruise, Burn with Cruise as default, Navigate), **the ship at the waypoint** (Docked / Orbit switch; tabs Market, Cargo, Systems), **autopilot for this ship** (its task, phase and why; a small system map).
+Three columns: **Helm** (destinations with joined type filters and real distances, flight mode as a four-step slider Drift, Stealth, Cruise, Burn with Cruise as default, Navigate, and, only while the ship is in orbit at a jump gate or with a warp drive fitted, "Jump…" and "Warp…", each opening a dialog with one Confirm; the map's ship panel draws the same two buttons, disabled with the reason when the ship cannot use them now), **the ship at the waypoint** (Docked / Orbit switch; tabs Market, Cargo, Systems), **autopilot for this ship** (its task, phase and why; a small system map).
 
 - **Systems tab**: a blueprint. Module slots as a grid, a module covering as many cells as `requirements.slots`; mounting points around the hull; reactor and engine. A click on a slot shows what the part is. Read only until meta#196.
 - Data today: ship, cargo, cooldown, market, per-ship task, and every existing fleet-service action.
