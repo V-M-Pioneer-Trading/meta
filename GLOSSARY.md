@@ -163,7 +163,7 @@ but auth-service verifies a token.*
   task after the action under way; "back to autopilot" makes it an ordinary
   ship with no task. _Avoid_: parked, excluded, paused ship.
 - **Hand action** — an operator's call that acts on one ship (fly, jump,
-  warp, dock, orbit, refuel, buy, sell, deliver, transfer, extract, survey). Allowed when
+  warp, dock, orbit, refuel, buy, sell, deliver, transfer, jettison, negotiate a contract, extract, survey). Allowed when
   the ship is in manual control or the autopilot sends no orders (disarmed,
   aborted, or shadow); refused by the server otherwise. The autopilot's own
   calls are never hand actions.
