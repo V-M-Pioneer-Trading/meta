@@ -24,7 +24,7 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 | `contracts` | Contracts | 06 |
 | `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship and waypoint panels | none |
 | `ship` | one ship, opened from Fleet or a map | none |
-| `shipyard` | a shipyard, opened from a waypoint | none |
+| `shipyard` | superseded 2026-12-16: a waypoint's shipyard is the Shipyard tab of the map's waypoint panel (see Shipyard below), not a screen | none |
 | `frame-states` | states of the frame: autopilot button, arming, services, operator, panel states | |
 | `waypoint-panel` | what the system map says about a waypoint | |
 
@@ -56,7 +56,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 
 ### Behaviour
 
-- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/shipyard/<waypointSymbol>`). Static S3 hosting needs no rewrite rule for hashes. `#/system/<systemSymbol>` is the Overview map opened on that system, not a section of its own; `#/overview` opens it on the system with the most ships. An unknown hash shows Overview.
+- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/ship/<shipSymbol>/<tab>` with the tab one of market, cargo, systems). Static S3 hosting needs no rewrite rule for hashes. `#/system/<systemSymbol>` is the Overview map opened on that system, not a section of its own; `#/overview` opens it on the system with the most ships. An unknown hash shows Overview, and so does the retired `#/shipyard/<waypointSymbol>`: a ship is bought in the Shipyard tab of the waypoint panel on the map, which has no hash of its own.
 - **Signed out**: a visitor sees every screen and every number. Nothing is hidden. The operator block reads "Log in". Controls that change something follow the existing rule: rendered disabled with the reason in `title`, never hidden. (An earlier mock sheet says "not drawn"; the existing rule wins.) The backend refuses every POST, PUT, PATCH and DELETE without a session: V-M-Pioneer-Trading/meta#199.
 - **Autopilot button** (see `frame-states`): one button, its colour and label are the state: grey "off" (disarmed), blue "shadow" (armed, shadow), green "armed" (armed, live), yellow "paused", red "aborted". A click opens a small menu: the state in words, earnings per hour, open problems, the actions that apply (Arm…, Go live…, Pause, Resume, Abort) and a link to the Autopilot section. Arm… and Go live… open the dialog with the shadow / live choice and the warnings.
 - **Pause** means: ships finish the step they are on and start no new one (V-M-Pioneer-Trading/meta#197).
@@ -97,7 +97,7 @@ The list of every ship, made for many.
 
 - Nothing picked: the right panel lists Ships and Waypoints (two tabs). A click on a row or on the map picks.
 - Ship picked: the panel shows the ship (picture, kind of work, where, fuel, cargo), quick actions, and "Ship details". A click on a waypoint then draws a course; nothing moves until "Fly there" is confirmed.
-- Waypoint picked, no ship: the panel shows type, a one-line description, market, shipyard, who is there, and "send a ship here".
+- Waypoint picked, no ship: the panel shows type, a one-line description, who is there, what the waypoint offers, and "send a ship here". A waypoint with a market and a shipyard has two tabs, Market (first) and Shipyard; with only one of them it shows that one and no tab row. The Shipyard tab is where a ship is bought. At a waypoint with a shipyard, each of the operator's ships there (docked or in orbit) has a "Fit ›" link in "Ships here" that opens its screen on the Systems tab (`#/ship/<symbol>/systems`), where parts are installed.
 - A click on empty map, or Deselect, clears the pick.
 - The picked thing gets a ring and a glow.
 - Ships are drawn as their sprite with a small name chip, as long as a place holds at most three ships.
@@ -142,7 +142,7 @@ What the autopilot flies between systems and why (Routes, mining included), and 
 
 ### Shipyard
 
-Ships for sale at one yard, the chosen one with its fit, price, and credits after the purchase.
+The Shipyard tab of the waypoint panel (one column, in the panel's width; no screen or hash of its own). Ships for sale at that yard, the chosen one with its fit (frame, reactor, engine, modules, mounts, cargo, fuel, crew), price, and credits after the purchase. Buy opens an inline Confirm that names the price; nothing is sent before Confirm. The yard is read only for a waypoint with the SHIPYARD trait, and for a waypoint that also has a market, only once the Shipyard tab is opened.
 
 - A purchase that would leave credits below the knob `credit.reserveFloor` is not possible: Buy is disabled and the screen says "Below the cash floor".
 - A new ship joins the idle pool (meta#198); the screen only says so.
