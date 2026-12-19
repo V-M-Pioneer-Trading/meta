@@ -59,7 +59,7 @@ checks are unauthenticated and skip both problems:
   `Access-Control-Allow-Headers` gets every authenticated request blocked.
   Confirm with:
   ```
-  curl -X OPTIONS http://localhost:8080/api/agent/v1/agent \
+  curl -X OPTIONS http://localhost:8080/api/agent/v1/transactions \
     -H 'Origin: http://localhost:3000' \
     -H 'Access-Control-Request-Method: GET' \
     -H 'Access-Control-Request-Headers: authorization' -D -
