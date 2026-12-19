@@ -13,7 +13,7 @@ agent-service never calls the game by itself. automation-service's 60 s check is
 
 ## Consequences
 
-- The six old live read routes (`current-agent`, `agent`, `ships`, `ships/{s}`, `contracts`, `contracts/{id}`) stay as they were, because agent-service's `contract/` parity suite pins them and agents never edit it. None of our readers call them. Retiring or converting them needs the user's word: meta#306.
+- The six old live read routes (`current-agent`, `agent`, `ships`, `ships/{s}`, `contracts`, `contracts/{id}`) stay as they were, because agent-service's `contract/` parity suite pins them and agents never edit it. None of our readers call them. Retiring or converting them needs the user's word: meta#306. *Amended 2026-12-19 (meta#306): the user gave it; the six routes are retired (404 like any unrouted path) and their `contract/` cases were deleted or moved onto surviving routes, so the copy reads and `POST /copy/reconcile` are agent-service's only read paths.*
 - An action answer that fleet-service fails to forward (agent-service down or slower than 2 s) leaves the copy stale until the next reconcile, which corrects it and raises a truthful `copy_difference`. A reconcile on agent-service's start follows within about 60 s, but not while automation-service is down.
 - Any `fleet:control` caller can write the copy through `/copy/apply`. The next reconcile corrects what the game does not confirm.
 - Rolling back agent-service means rolling back its readers first. Before rolling forward again, all five copy tables are truncated, so the first reconcile is a first load.
