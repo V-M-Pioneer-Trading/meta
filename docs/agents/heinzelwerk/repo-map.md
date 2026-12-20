@@ -29,7 +29,7 @@ Verified against cd0b1eb 2026-10-29.
 
 ## OpenAPI
 - `openapi/{agent,auth,automation,fleet,navigation}-service.json`; st-gateway publishes none (#102) (`openapi/README.md:12-26`)
-- Callers `uses: …/openapi-sync.yml@main`, spec-path `openapi.json`: `../agent-service/.github/workflows/container.yml:338`, `../auth-service/.github/workflows/container.yml:305`, `../fleet-service/.github/workflows/container.yml:230`, `../navigation-service/.github/workflows/container.yml:237`
+- Callers `uses: …/openapi-sync.yml@main`, spec-path `openapi.json`: `../agent-service/.github/workflows/container.yml:361`, `../auth-service/.github/workflows/container.yml:328`, `../fleet-service/.github/workflows/container.yml:249`, `../navigation-service/.github/workflows/container.yml:256`
 - New service = PR there plus PR here adding it to `SERVICES` (`openapi/README.md:23-25`, `scripts/validate-openapi.mjs:27`)
 
 ## openapi-sync.yml (reusable workflow)
