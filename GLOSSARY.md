@@ -126,11 +126,13 @@ but auth-service verifies a token.*
   _Avoid_: visited, cached system.
 - **First walk** — the first full walk of a system's waypoints, started by the
   first session read of that system. It is what makes a system known, and it is
-  one of the two events that spend game calls on the list of known systems (the
-  other is an explicit **Refresh** of that system). A read of the list, a poll,
+  one of the three events that spend game calls on the list of known systems (the
+  others are an explicit **Refresh** of that system and a **Gate re-read**). A read of the list, a poll,
   a second ship or a retry never repeats it.
   _Avoid_: arrival (a first walk cannot tell a ship's arrival from a system
   someone opened by hand).
+- **Gate re-read** — the operator's click that reads one known system's jump gate again, for at most two game calls (the gate waypoint, then the gate only when it is charted and finished; one call when it is still uncharted or under construction, none when no gate is stored). It is the third event that spends game calls on the list of known systems, apart from the **First walk** and an explicit **Refresh**, and never reads the system, its other waypoints or the systems at the far ends. Only a click starts it.
+  _Avoid_: refresh the system (that re-walks every waypoint), reload.
 - **Not read yet** — what a known system's position, star type or connections
   say when the backend has not read them: position and star type `null`,
   `connections` empty. An empty `connections` does not say the system has no
