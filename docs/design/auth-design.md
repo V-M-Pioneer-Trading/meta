@@ -1054,6 +1054,8 @@ The Clerk dashboard step — adding `universe:refresh` to the operator's
 `public_metadata` scope — is manual and must be done before the first
 production refresh, which otherwise 403s: the correct fail-closed state.*
 
+*Amended 2026-12-20 (meta#344): navigation-service now has one write under `fleet:control`, not `universe:refresh`: `POST /api/navigation/v1/universe/observations` stores what a scan or chart answer carried. It spends no rate budget and its caller is fleet-service forwarding the operator who just made that game call, a call that already needed `fleet:control`; asking for `universe:refresh` would drop the data silently for a caller without it. The route accepts only validated scan and chart shapes, so a holder of the scope can at most plant waypoint rows that the public reads then serve.*
+
 ### 21. One verifier: every service asks auth-service what a token carries
 
 *Status: **decided 2026-09-20; not shipped, not started.** Nothing in this
