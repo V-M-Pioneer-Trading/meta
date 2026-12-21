@@ -21,7 +21,7 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 | `autopilot-status`, `autopilot-knobs`, `autopilot-model`, `autopilot-log` | Autopilot, four tabs | 03 |
 | `routes` | Routes | 04 |
 | `trading` | Trading | 05 |
-| `contracts` | Contracts | 06 |
+| `contracts` (mock and picture), `contracts-history` (picture) | Contracts: a short list and the card of the picked contract | 06 |
 | `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship panel | none |
 | `overview-place` (mock and picture), `overview-place-market`, `overview-place-shipyard` (pictures) | Overview with a place picked: the panel stays, the middle is the map, the market or the shipyard | 01 |
 | `ship` (mock), `ship-fly`, `ship-fly-other-systems`, `ship-work`, `ship-cargo`, `ship-parts` (pictures) | one ship, opened from Fleet or a map: the panel stays, the middle is the tool | none |
@@ -152,9 +152,17 @@ What the autopilot flies between systems and why (Routes, mining included), and 
 
 ### Contracts
 
-- **Now**: what runs, what is offered, what the autopilot passed over and why. "Accept anyway" on a passed-over contract waits for meta#193.
-- **History**: finished contracts with paid, profit and expected.
-- Data today: `GET /api/agent/v1/contracts`, accept, fulfill.
+Decided 2026-12-21, replacing the three panels: **a short list and the card of the picked contract beside it**; Now and History share the layout. Mock `mock/contracts.html` (clickable), pictures `screens/contracts.png`, `screens/contracts-history.png`.
+
+- **Strip**: the title, "Running n · Offered n", the Now / History switch.
+- **The list**, only as wide as its content. Now: Running first, then Offered. A row says what is to deliver, where to, the one deadline that matters (due, or accept within) and its state as a word: Delivering, Waiting, Offered, Passed over. History: finished contracts, newest first, with Fulfilled or Ran out. The first row is picked when the view opens.
+- **The card** of the picked contract: what and where, the deadline; for a running one how much is delivered and the ship that flies it (a link to that ship), or why no ship works it yet; then the money: paid on accept, paid on fulfil, expected cost, expected profit ("not evaluated yet" for an offer the autopilot has not looked at). For a passed-over offer the reason in words, and directly under it the one button: Fulfill, Accept, or Accept anyway. Why a button is disabled stands under it.
+- **What the autopilot accepts** (minimum profit, weight against mining, the link to Knobs) is a small block under the list, not a panel of its own.
+- No row of steps (get the goods, fly, deliver, fulfill): drawn once, dropped by the operator as too much.
+- A History card says what was paid, what was delivered and the expected profit where one is stored. The profit a contract really made is not shown: nothing stores a contract's cost today.
+- The game allows one open contract at a time today, so Now mostly holds one row; the list is built for more.
+- Every rule stays as built: where a contract belongs (`contractGroups`) and the clock, the gates and reasons of Accept, Fulfill and Accept anyway (meta#193), what each press reads again.
+- Data today: the stored contracts (`GET /api/agent/v1/copy/contracts`), accept, fulfill; the autopilot's decisions (`GET /api/automation/v1/autopilot/contracts`) for cost, profit, reasons and waiting; the ship tasks for who flies a contract (`contractId`).
 
 ### Shipyard
 
