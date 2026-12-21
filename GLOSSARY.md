@@ -159,11 +159,12 @@ but auth-service verifies a token.*
   paused, for a ship in manual control and for a ship the autopilot does not
   drive. Derived from the stored task, never stored. _Avoid_: paused ship (the
   autopilot is paused, not the ship), ship status.
-- **Manual control** — a per-ship flag only the operator sets or clears. The
-  autopilot never assigns, dispatches or pages for a ship in manual control,
-  and the flag survives restarts, pauses and aborts. Taking a ship drops its
-  task after the action under way; "back to autopilot" makes it an ordinary
-  ship with no task. _Avoid_: parked, excluded, paused ship.
+- **Manual control** — a per-ship flag the operator sets or, after a sustained
+  `denied` on the ship's own actions in live mode, the autopilot sets; only the
+  operator clears it. The autopilot never assigns, dispatches or pages for a
+  ship in manual control, and the flag survives restarts, pauses and aborts.
+  Taking a ship drops its task after the action under way; "back to autopilot"
+  makes it an ordinary ship with no task. _Avoid_: parked, excluded, paused ship.
 - **Hand action** — an operator's call that acts on one ship (fly, jump,
   warp, dock, orbit, refuel, buy, sell, deliver, transfer, jettison, negotiate a contract, extract, survey). Allowed when
   the ship is in manual control or the autopilot sends no orders (disarmed,
