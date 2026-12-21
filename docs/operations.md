@@ -133,104 +133,90 @@ graph TD
     AUTOMATION["automation-service<br/>:3003"]
     GATEWAY["st-gateway<br/>:3002 (no CloudFront origin)"]
     AUTH["auth-service<br/>:3005 (no CloudFront origin)"]
-    CADDY["Caddy<br/>:443 — sole public ingress"]
-    MYSQL["MySQL<br/>(own EBS volume)"]
-    PG["Postgres<br/>(own EBS volume)"]
+    CADDY["Caddy<br/>:443 — sole public ingress, the only host publish"]
+    MYSQL["agent-service-mysql<br/>(own EBS volume)"]
+    PG["automation-service-postgres<br/>(own EBS volume)"]
 
     CF -- "default (*)" --> S3
     CF -- "/api/*" --> CADDY
-    CADDY -- "host.docker.internal:8080" --> NAV
-    CADDY -- "host.docker.internal:80" --> AGENT
-    CADDY -- "host.docker.internal:3001" --> FLEET
-    CADDY -- "host.docker.internal:3003" --> AUTOMATION
-    CADDY -- "bridge DNS" --> GATEWAY
-    CADDY -- "bridge DNS<br/>status/agent-token/register only" --> AUTH
+    CADDY -- "navigation-service:8080" --> NAV
+    CADDY -- "agent-service:80" --> AGENT
+    CADDY -- "fleet-service:3001" --> FLEET
+    CADDY -- "automation-service:3003" --> AUTOMATION
+    CADDY -- "st-gateway:3002 (health only)" --> GATEWAY
+    CADDY -- "auth-service:3005<br/>status/agent-token/register/health only" --> AUTH
     AGENT --> MYSQL
     AUTOMATION --> PG
-    NAV -.->|"ST_GATEWAY_URL=localhost:3002"| GATEWAY
-    AGENT -.->|"ST_GATEWAY_URL=localhost:3002"| GATEWAY
-    FLEET -.->|"ST_GATEWAY_URL=localhost:3002"| GATEWAY
+    NAV -.->|"ST_GATEWAY_URL=st-gateway:3002"| GATEWAY
+    AGENT -.->|"ST_GATEWAY_URL=st-gateway:3002"| GATEWAY
+    FLEET -.->|"ST_GATEWAY_URL=st-gateway:3002"| GATEWAY
     GATEWAY -.->|"agent token fetch"| AUTH
-    AUTH -.->|"reset polling, register<br/>ST_GATEWAY_URL=st-gateway:3002"| GATEWAY
+    AUTH -.->|"reset polling, register"| GATEWAY
 
-    subgraph EC2["shared EC2 host (SG scoped to CloudFront IPs)"]
-        subgraph HOSTNET["--network host"]
+    subgraph EC2["shared EC2 host (SG: 443 from CloudFront IPs only)"]
+        subgraph STNET["stnet bridge 172.29.0.0/24 — every container"]
+            CADDY
             NAV
             AGENT
             FLEET
             AUTOMATION
             MYSQL
             PG
-        end
-        subgraph AUTHNET["authnet bridge 172.28.0.0/24"]
-            CADDY
             GATEWAY
             AUTH
         end
     end
 ```
 
-**Two network modes, not one.** Four services plus both databases still run
-`--network host`; Caddy, st-gateway and auth-service sit on the private
-`authnet` bridge (auth-design decision 9). The seam between them is deliberate
-and asymmetric:
+**One bridge, names instead of ports** (meta#58, applied 2026-12-21). Every
+container runs on the user-defined `stnet` bridge (`172.29.0.0/24`, gateway
+`172.29.0.1`, no fixed IPs) and reaches every other container by its name
+through Docker's embedded DNS: `http://st-gateway:3002`,
+`http://auth-service:3005/auth/v1/introspect`, `agent-service-mysql:3306`,
+`automation-service-postgres:5432`. No container uses `--network host`.
 
-- st-gateway publishes `-p 127.0.0.1:3002:3002`, so the three host-network
-  services that call it (navigation-, agent- and fleet-service) reach it at the
-  same `localhost:3002` they always used — no change was needed in any of
-  them. automation-service, the fourth, never calls the gateway at all.
-- Caddy, being on the bridge, cannot use `localhost` to reach the four
-  host-network services — inside a bridged container that means the container
-  itself. It uses `host.docker.internal` (via `--add-host
-  host.docker.internal:host-gateway`) for those, and ordinary bridge DNS for
-  its two `authnet` peers.
-- auth-service is firewalled to `authnet` sources only, and publishes no host
-  port — with one change pending, below.
-
-*Note, 2026-09-21 —
-[infrastructure#86](https://github.com/V-M-Pioneer-Trading/infrastructure/pull/86)
-(meta#80 step 3) publishes auth-service's port as `-p 127.0.0.1:3005:3005` —
-loopback only, so it is still on no external interface — and adds one `RETURN`
-to `authnet-out-guard` before its `DROP`, so the four `--network host` services
-can call `POST /auth/v1/introspect` at `http://localhost:3005`. It is the same
-shape st-gateway already uses. `auth-service-authnet-guard` is untouched, and
-no security-group or CloudFront change is involved. **`terraform apply` on that
-stack is manual**, so merging the PR does not change the host: until the apply
-auth-service publishes nothing, afterwards it publishes on loopback only. Check
-the host (`docker port auth-service`, `iptables -S authnet-out-guard`) rather
-than assuming either state.*
-
-*Note, 2026-09-29 — every backend now asks auth-service and verifies nothing
-itself, so only auth-service needs the Clerk public key.
-[infrastructure#92](https://github.com/V-M-Pioneer-Trading/infrastructure/pull/92)
-stops provisioning `CLERK_JWT_KEY` to every other stack, st-gateway's `docker
-run` inside agent-service's included. It is merged and **its apply is
-pending**: until then those containers are still handed a key they verify
-nothing with. After it, `CLERK_JWT_KEY` exists on the host in one container's
-environment, auth-service's.*
+- **Caddy's `-p 443:443` is the only port published on the host.** No service
+  publishes on `127.0.0.1` or on docker0, and the databases publish nothing.
+  `localhost` inside a container means the container itself, so every service
+  URL is set explicitly in the bootstrap document. Several code defaults still
+  say `localhost` (`agent-service/src/config.ts`, `fleet-service/src/config.ts`),
+  and a URL left at its default fails on the bridge.
+- A host shell reaches a service through its stnet IP, which is also how every
+  bootstrap's health gate checks the container it just started:
+  `docker inspect -f '{{(index .NetworkSettings.Networks "stnet").IPAddress}}' <container>`.
+- **`authnet`** (`172.28.0.0/24`) is kept as a second network of auth-service
+  and st-gateway only (both are dual-homed: `docker create` on authnet,
+  `docker network connect stnet`, `docker start`). The auth-design decision-9
+  iptables guards that isolated auth-service on it are deleted. auth-service
+  is now reachable from every container on stnet, and `GET /auth/v1/token`
+  is guarded by `AUTH_SERVICE_SHARED_SECRET` alone (meta#58 scope decision)
+  until the vault moves into st-gateway.
+- The migration ran callees-first in one apply per stack (infrastructure#185
+  to #199). During the mixed period, moved services published temporarily on
+  `127.0.0.1` and `172.17.0.1` for callers still on the host network, and those
+  callers used `host.docker.internal`. The cleanup steps removed all of it.
+  The per-step evidence is on each infrastructure PR.
 
 ai-service is **not deployed anywhere** — see the "Deployment gaps" note
 below.
 
 - **Backend hosting**: `V-M-Pioneer-Trading/infrastructure` — one Terraform
-  stack per service, each SSM-bootstrapped onto the shared EC2 host. Not a
-  strict 1:1: st-gateway has no Terraform stack of its own — it's bootstrapped
-  as a second `docker run` inside **agent-service's** stack
-  (`agent-service/main.tf`), because it was added after agent-service's
-  stack already existed and nothing has moved it since. Its port
-  (`var.gateway_port`, 3002) and image are agent-service variables, not a
-  standalone project.
+  stack per service, each SSM-bootstrapped onto the shared EC2 host.
+  st-gateway has its own stack and document (`st-gateway/`,
+  `st-gateway-bootstrap-<instance>`) since meta#58; until then it was a second
+  `docker run` inside agent-service's document.
 - **Frontend hosting + routing**: `mradomsky/infrastructure` —
   `projects/spacetraders/` stack (S3 + CloudFront + ACM + Route53).
 - **Images**: GHCR, public for all backends — no registry auth needed to pull.
-- **Shared bootstrap docs restart colocated containers.** Redeploying a
+- **A bootstrap document restarts every container it owns.** Redeploying a
   service means re-running its SSM bootstrap document, and the whole
   `docker run` script for every container that document owns executes again
-  — not just the container that changed. Because st-gateway rides
-  agent-service's document, pushing a st-gateway image update also does
-  `docker rm -f agent-service-mysql && docker run ...` for agent-service's
-  MySQL (briefly restarts it). The reverse is already true today: every
-  agent-service deploy already restarts st-gateway as a side effect.
+  — not just the container that changed. agent-service's document owns its
+  MySQL and automation-service's its Postgres, so every deploy of either
+  restarts its database (MySQL gets `docker stop -t 60` first). A caller hits
+  `ENOTFOUND <service>` for the second between `docker rm` and `docker run`;
+  one such log line per deploy is expected. st-gateway no longer rides
+  agent-service's document, so neither restarts the other.
 - **The security group admits port 443 only**, from CloudFront's IP prefix
   list, to Caddy — a single rule, and the only ingress rule in the
   infrastructure repo (`navigation-service/main.tf`). No backend port is
@@ -242,13 +228,12 @@ below.
   gone; the quota is why the replacement is still one rule rather than
   several.
 - **st-gateway has no CloudFront origin** — internal-only by design, it's
-  only ever called server-to-server (navigation-, agent- and fleet-service at
-  `ST_GATEWAY_URL=http://localhost:3002`, auth-service over the bridge at
-  `http://st-gateway:3002`; automation-service never calls it) as "the only door to SpaceTraders."
-  It was browser-reachable in production until the `authnet` move: its port
+  only ever called server-to-server (navigation-, agent-, fleet- and
+  auth-service at `http://st-gateway:3002`; automation-service never calls it)
+  as "the only door to SpaceTraders." Caddy routes only its `/health`. It was
+  browser-reachable in production until the `authnet` move: its port
   fell inside the old 80–8080 range, so nothing at the network layer blocked
-  it. It now publishes on `127.0.0.1` only, and the range that exposed it no
-  longer exists, so the gap is closed twice over.
+  it. Since meta#58 it publishes no host port at all.
 
 ### Deployment gaps
 
@@ -359,10 +344,9 @@ re-runs the production bootstrap documents.
 One exception: **ai-service has no CI workflow at all** — see "Deployment
 gaps" above.
 
-st-gateway's `docker` job triggers **agent-service's** SSM document (it has
-no Terraform stack of its own — see "Backend hosting" above), which means a
-st-gateway deploy also restarts agent-service's MySQL container as a side
-effect (see the shared-bootstrap-doc note above).
+st-gateway's `docker` job sends st-gateway's own SSM document
+(`st-gateway-bootstrap-*`, since meta#58) with the image's `sha-<commit>` tag,
+so a st-gateway deploy restarts st-gateway alone.
 
 ## Testing philosophy
 

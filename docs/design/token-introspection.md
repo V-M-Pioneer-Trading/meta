@@ -399,9 +399,10 @@ it is never allowed to lead it.
 
 **`AUTH_INTROSPECTION_URL` is the full endpoint URL, `/auth/v1/introspect`
 included, and a client POSTs to it verbatim.** In production it is
-`http://localhost:3005/auth/v1/introspect` for the four `--network host`
-services and `http://auth-service:3005/auth/v1/introspect` for st-gateway,
-which is on `authnet`; locally it is the compose equivalent. A client must
+`http://auth-service:3005/auth/v1/introspect` for every service, by container
+name on the `stnet` bridge (meta#58; until then the host-network services used
+`http://localhost:3005/auth/v1/introspect`); locally it is the compose
+equivalent. A client must
 never append a path, join a suffix, or otherwise take it apart — RFC 7662 calls
 this the *introspection endpoint*, and an endpoint URL is a whole address. The
 fixture's `contract.endpoint.path` is there to pin **the route auth-service

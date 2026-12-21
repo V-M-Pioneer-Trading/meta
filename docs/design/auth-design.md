@@ -643,6 +643,19 @@ check the live host rather than infer the state from this file. Dated
 2026-09-29: applied 2026-09-20 23:35 UTC, and introspection has been live over
 that loopback port since.*
 
+*Note, 2026-12-21: the structural fix is applied, and the firewall leg of this
+decision is gone.
+[meta#58](https://github.com/V-M-Pioneer-Trading/meta/issues/58)
+(infrastructure#185 to #199) moved every container onto the user-defined
+`stnet` bridge, and no container runs `--network host` any more. Step E1 deleted
+both guard chains (`auth-service-authnet-guard`, `authnet-out-guard`) from the
+host, and auth-service publishes no host port. auth-service and st-gateway keep
+`authnet` as a second network, but every container on `stnet` can now reach
+auth-service. `GET /auth/v1/token` is therefore guarded by
+`AUTH_SERVICE_SHARED_SECRET` alone: the 2026-09-20 downgrade above, now with no
+network leg at all. That is meta#58's scope decision, accepted by product. It
+ends, as before, when the vault moves into st-gateway.*
+
 ### 10. Verification is networkless, and local development uses its own keypair
 
 Every service verifies with Clerk's **PEM public key** (`CLERK_JWT_KEY`) rather
