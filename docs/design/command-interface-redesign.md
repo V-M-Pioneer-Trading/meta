@@ -17,7 +17,7 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 | name | section | menu entry |
 |---|---|---|
 | `overview`, `overview-pick`, `overview-galaxy` | Overview, the start screen: one map on three levels (the same mock in three starting states) | 01 |
-| `fleet` | Fleet | 02 |
+| `fleet` (mock and picture), `fleet-ticked` (picture) | Fleet: the table and the card of the picked ship, or of the ticked ships | 02 |
 | `autopilot-status`, `autopilot-knobs`, `autopilot-model`, `autopilot-log` | Autopilot, four tabs | 03 |
 | `routes` | Routes | 04 |
 | `trading` | Trading | 05 |
@@ -83,14 +83,15 @@ For a glance and for work on the map: is the autopilot earning, is anything wron
 
 ### Fleet
 
-The list of every ship, made for many.
+The list of every ship, made for many. Decided 2026-12-21 as a first version (the operator expects to change it again): **the table is only as wide as its columns, and the card of the picked ship sits beside it**. Mock `mock/fleet.html` (clickable), pictures `screens/fleet.png`, `screens/fleet-ticked.png`.
 
-- A thin bar of shares and the count per kind of work, read only.
-- Joined filters by kind of work and by system; a filter with no ships is not shown.
-- Rows: tick box, ship (opens the ship), where, status, task and phase, fuel, cargo, earned, flag. Ships that need a look come first.
-- Ticking ships opens the action bar. Actions appear only when they apply to a ticked ship: Take manual control, Back to autopilot, Set course… (manual ships only), Replan these… (evaluate, or move to another kind of work).
-- Data today: ships, per-ship task.
-- Waits: every group action (meta#191, meta#192); "earned" per ship (`GET /api/agent/v1/transactions` may be enough: to be checked when built); the idle pool as a kind (meta#198).
+- **Filters** in one row above the table: the kinds of work as a joined group, each block with its colour and its count (they are the legend; there is no separate bar of shares), and the systems as one drop-down ("All systems ▾", each system with its count). A filter with no ships is not shown.
+- **Rows**: tick box, ship, where (the status word and the place in one column: "Docked · X1-SV21 · C3", "Transit · X1-SV21 → X1-FH26"), work (the kind's colour, the kind, its phase), fuel, cargo, earned. There is no flag column: what needs a look stands in the work column in red ("failed 3× in a row"), a pin as "pinned". Ships that need a look come first.
+- **A click on a row picks the ship** and shows it in the card: where it is as a sentence, its work, what is wrong when something is, its pin, fuel, cargo, earned, and two joined buttons, **Open ship ›** and **Show on map ›** (the Overview map on the ship's system, with the ship picked). The card has no control of the ship: manual control and Release are on the ship's screen. The first row is picked when the screen opens.
+- **Ticking ships** turns the card into the group: "n ships ticked", their names, and the actions that apply, each with the number of ticked ships it applies to: Take manual control, Back to autopilot, Set course…, Replan these…; and Clear. There is no action bar above the table. Ticking sends nothing; Set course and Replan open their dialogs as built.
+- Every rule of the group actions stays as built (meta#295, meta#192): which ships an action counts, the gates and reasons, one batch at a time, what is read again.
+- Data today: ships, the all-ships task read.
+- Waits: "earned" per ship (`GET /api/agent/v1/transactions` may be enough: to be checked when built); the idle pool as a kind (meta#198).
 
 ### The map inside a system (a level of Overview; was the System map section)
 
