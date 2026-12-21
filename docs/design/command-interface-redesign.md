@@ -23,7 +23,7 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 | `trading` | Trading | 05 |
 | `contracts` | Contracts | 06 |
 | `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship and waypoint panels | none |
-| `ship` | one ship, opened from Fleet or a map | none |
+| `ship` (mock), `ship-fly`, `ship-fly-other-systems`, `ship-work`, `ship-cargo`, `ship-parts` (pictures) | one ship, opened from Fleet or a map: the panel stays, the middle is the tool | none |
 | `shipyard` | superseded 2026-12-16: a waypoint's shipyard is the Shipyard tab of the map's waypoint panel (see Shipyard below), not a screen | none |
 | `frame-states` | states of the frame: autopilot button, arming, services, operator, panel states | |
 | `waypoint-panel` | what the system map says about a waypoint | |
@@ -113,11 +113,22 @@ The list of every ship, made for many.
 
 ### Ship
 
-Three columns: **Helm** (destinations with joined type filters and real distances, flight mode as a four-step slider Drift, Stealth, Cruise, Burn with Cruise as default, Navigate, and, only while the ship is in orbit at a jump gate or with a warp drive fitted, "Jump…" and "Warp…", each opening a dialog with one Confirm; the map's ship panel draws the same two buttons, disabled with the reason when the ship cannot use them now), **the ship at the waypoint** (Docked / Orbit switch; tabs Market, Cargo, Systems), **autopilot for this ship** (its task, phase and why; a small system map).
+Decided 2026-12-21, replacing the three-column screen. **The right panel stays; the middle is one tool at a time.** Mock `mock/ship.html` (clickable), pictures `screens/ship-*.png`.
 
-- **Systems tab**: a blueprint. Module slots as a grid, a module covering as many cells as `requirements.slots`; mounting points around the hull; reactor and engine. A click on a slot shows what the part is. Read only until meta#196.
-- Data today: ship, cargo, cooldown, market, per-ship task, and every existing fleet-service action.
-- Waits: remove and install parts (meta#196); the manual gate (meta#191).
+Why: three columns of equal weight showed every control at once, while the operator needs one thing at a time. Two rules came out of it and hold for every screen that is reworked after this one:
+
+1. **The action sits next to the thing it acts on.** No row that puts a name at the left edge and its button at the right edge of a wide area. A list is only as wide as its content; what is done with the picked row lives in a card beside the list.
+2. **What is picked on a map is explained where it is.** If no side panel shows the picked thing, a small card opens next to it.
+
+- **Strip**: Back, the ship's name and type, "Manual control · you" with "Back to autopilot" (or "Take manual control").
+- **Right panel** (always there): the ship's state as one sentence ("Docked at A1", "In orbit of A1", "Under way to B6") with the one switch that applies (Go to orbit / Dock); fuel with Refuel; hold. Below it four rows, **Fly, Work, Cargo, Parts**. A row chooses what the middle shows and carries the current state of its tool as a subtitle ("To C40 · 270 units · not sent yet", "1 possible here: negotiate a contract", "22 of 40 in the hold · market at A1"). A row that cannot be used now is dim and says why.
+- **Fly** (`ship-fly`): the system map is the destination picker; there is no destination list beside it (a "List of places" button opens one over the map for a crowded system). A click on a place draws the course; only then a bar at the bottom shows the distance, the flight mode (Drift, Cruise, Burn, Stealth) and "Fly there". Nothing is sent before "Fly there"; a docked ship leaves the dock first. Under way the bar says where to, and the line from the ship to its destination gets shorter.
+  - **What is at a place**: a click on any place opens a card next to it: its symbol, type and distance, tags for what it has (market, sells fuel, shipyard, faction base, jump gate and where it leads, mining and what is known of the deposits, and what it lacks: no market), and one line of what we know. The click on the place the ship is at shows the card only. Tags come from stored data; what is not known is said as not known, never guessed. The card takes no pointer events and opens on the side with more room.
+  - **Other systems** (`ship-fly-other-systems`): a switch above the map, "This system / Other systems". The second shows the known systems and gates; a click on a system opens the same kind of card (markets, shipyard, ships of ours) and the bar: Jump or Warp, the reason when it is not possible, and one button that is the next useful step ("Fly to the gate I52" when the ship is not at the gate, "Jump" when it is).
+- **Work** (`ship-work`): everything the ship does with its own equipment: mine, survey, siphon, refine, scan, chart, negotiate a contract. A short list with what is possible now ("Ready", or the first thing missing), and beside it the card of the picked job: one sentence, its conditions as met or not met, and next to each unmet condition the button that fixes it (Go to orbit, Dock, Set course to the nearest fitting place, Open Parts). One button does the job; its result is said under it. Jobs that are not possible stay in the list with their reason.
+- **Cargo** (`ship-cargo`): one list, the hold first ("In the hold · 22 of 40", then the free space), then "Also on this market" when the ship is docked at one. Columns: you pay, you get, in hold. Beside it the ticket of the picked good: Buy or Sell, the amount (stepper, 1, 10, Max), price, total, credits and hold after, one button with the total; Deliver for a good a running contract wants, Jettison; and a line of prices at other markets we have stored. Away from a market the hold part stays, with Deliver and Jettison.
+- **Parts** (`ship-parts`): the blueprint (module bay, mounting points, reactor, engine) and beside it the card of the picked part with Remove to hold or the fitting parts in the hold; under it "The ship as a whole": condition, Repair with its price, Scrap behind a second question.
+- Every rule of today's screen stays: the hand-control lock (meta#191), the gates and reasons, one action in flight per ship, what each action invalidates, the fee and requirement rules of outfitting (meta#196).
 
 ### Autopilot
 
