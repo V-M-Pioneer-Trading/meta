@@ -21,12 +21,11 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 | `autopilot-status`, `autopilot-knobs`, `autopilot-model`, `autopilot-log` | Autopilot, four tabs | 03 |
 | `routes` | Routes | 04 |
 | `trading` | Trading | 05 |
-| `contracts` | Contracts | 06 |
-| `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship and waypoint panels | none |
+| `contracts` (mock and picture), `contracts-history` (picture) | Contracts: a short list and the card of the picked contract | 06 |
+| `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship panel | none |
+| `overview-place` (mock and picture), `overview-place-market`, `overview-place-shipyard` (pictures) | Overview with a place picked: the panel stays, the middle is the map, the market or the shipyard | 01 |
 | `ship` (mock), `ship-fly`, `ship-fly-other-systems`, `ship-work`, `ship-cargo`, `ship-parts` (pictures) | one ship, opened from Fleet or a map: the panel stays, the middle is the tool | none |
-| `shipyard` | superseded 2026-12-16: a waypoint's shipyard is the Shipyard tab of the map's waypoint panel (see Shipyard below), not a screen | none |
 | `frame-states` | states of the frame: autopilot button, arming, services, operator, panel states | |
-| `waypoint-panel` | what the system map says about a waypoint | |
 
 Numbers in the mocks that describe a fleet of 64 ships, routes between systems, trade goods and price history are invented to show scale. Bracketed text like `[price]` marks a value nobody had when the mock was drawn. Real at the time: the home system X1-PZ26 (83 waypoints, their types and positions), two ships, 175,000 credits, the knob list.
 
@@ -56,7 +55,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 
 ### Behaviour
 
-- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/ship/<shipSymbol>/<tab>` with the tab one of market, cargo, systems). Static S3 hosting needs no rewrite rule for hashes. `#/system/<systemSymbol>` is the Overview map opened on that system, not a section of its own; `#/overview` opens it on the system with the most ships. An unknown hash shows Overview, and so does the retired `#/shipyard/<waypointSymbol>`: a ship is bought in the Shipyard tab of the waypoint panel on the map, which has no hash of its own.
+- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/ship/<shipSymbol>/<tool>` with the tool one of fly, work, cargo, parts; the older market and cargo open Cargo, systems opens Parts). Static S3 hosting needs no rewrite rule for hashes. `#/system/<systemSymbol>` is the Overview map opened on that system, not a section of its own; `#/overview` opens it on the system with the most ships. An unknown hash shows Overview, and so does the retired `#/shipyard/<waypointSymbol>`: a ship is bought in the Shipyard tool of a picked place on the map, which has no hash of its own.
 - **Signed out**: a visitor sees every screen and every number. Nothing is hidden. The operator block reads "Log in". Controls that change something follow the existing rule: rendered disabled with the reason in `title`, never hidden. (An earlier mock sheet says "not drawn"; the existing rule wins.) The backend refuses every POST, PUT, PATCH and DELETE without a session: V-M-Pioneer-Trading/meta#199.
 - **Autopilot button** (see `frame-states`): one button, its colour and label are the state: grey "off" (disarmed), blue "shadow" (armed, shadow), green "armed" (armed, live), yellow "paused", red "aborted". A click opens a small menu: the state in words, earnings per hour, open problems, the actions that apply (Arm…, Go live…, Pause, Resume, Abort) and a link to the Autopilot section. Arm… and Go live… open the dialog with the shadow / live choice and the warnings.
 - **Pause** means: ships finish the step they are on and start no new one (V-M-Pioneer-Trading/meta#197).
@@ -97,7 +96,13 @@ The list of every ship, made for many.
 
 - Nothing picked: the right panel lists Ships and Waypoints (two tabs). A click on a row or on the map picks.
 - Ship picked: the panel shows the ship (picture, kind of work, where, fuel, cargo), quick actions, and "Ship details". A click on a waypoint then draws a course; nothing moves until "Fly there" is confirmed.
-- Waypoint picked, no ship: the panel shows type, a one-line description, who is there, what the waypoint offers, and "send a ship here". A waypoint with a market and a shipyard has two tabs, Market (first) and Shipyard; with only one of them it shows that one and no tab row. The Shipyard tab is where a ship is bought. At a waypoint with a shipyard, each of the operator's ships there (docked or in orbit) has a "Fit ›" link in "Ships here" that opens its screen on the Systems tab (`#/ship/<symbol>/systems`), where parts are installed.
+- Place picked, no ship (decided 2026-12-21; mock `mock/overview-place.html`, pictures `screens/overview-place*.png`): **the panel stays, the middle is one tool at a time**, as on the Ship screen.
+  - **The panel**: symbol and type; tags for what the place has and lacks (the same tags as the place card of the Ship screen's Fly tool, one rule for both); one line of what we know, with the age of the prices; "Our ships here", each row opening that ship (at a place with a shipyard the row keeps its "Fit ›" link to the ship's Parts, `#/ship/<symbol>/parts`); then three rows, **Map, Market, Shipyard**. A row chooses what the middle shows and says the state of its tool ("5 goods · prices read 4 min ago", "3 ships for sale · prices need a ship docked here"). A place without a market or without a shipyard keeps that row, dim, with "No market here" / "No shipyard here". Under the rows: "Send a ship here…".
+  - **Map**: the system map as it is. Every new pick starts here.
+  - **Market** (`overview-place-market`): a list only as wide as its content (good, a ship pays, a ship gets) and beside it the card of the picked good: both prices, the prices of that good at the other markets we have stored, and, when one of our ships docked here has the good aboard, "Open its cargo ›" to that ship's Cargo tool. **Nothing is bought or sold on this screen**: trading is done from a ship, in its Cargo tool. The mock's "Where to go" line (the best market for a good) waits for meta#124.
+  - **Shipyard** (`overview-place-shipyard`): see Shipyard below.
+  - The chosen tool is local state like the pick, not in the hash. Deselect or a click on empty map returns to the nothing-picked panel and the map.
+  - With the right panel hidden, a picked place gets the place card of the Fly tool next to it (rule 2 under Ship), so a pick is never unexplained.
 - A click on empty map, or Deselect, clears the pick.
 - The picked thing gets a ring and a glow.
 - Ships are drawn as their sprite with a small name chip, as long as a place holds at most three ships.
@@ -147,13 +152,21 @@ What the autopilot flies between systems and why (Routes, mining included), and 
 
 ### Contracts
 
-- **Now**: what runs, what is offered, what the autopilot passed over and why. "Accept anyway" on a passed-over contract waits for meta#193.
-- **History**: finished contracts with paid, profit and expected.
-- Data today: `GET /api/agent/v1/contracts`, accept, fulfill.
+Decided 2026-12-21, replacing the three panels: **a short list and the card of the picked contract beside it**; Now and History share the layout. Mock `mock/contracts.html` (clickable), pictures `screens/contracts.png`, `screens/contracts-history.png`.
+
+- **Strip**: the title, "Running n · Offered n", the Now / History switch.
+- **The list**, only as wide as its content. Now: Running first, then Offered. A row says what is to deliver, where to, the one deadline that matters (due, or accept within) and its state as a word: Delivering, Waiting, Offered, Passed over. History: finished contracts, newest first, with Fulfilled or Ran out. The first row is picked when the view opens.
+- **The card** of the picked contract: what and where, the deadline; for a running one how much is delivered and the ship that flies it (a link to that ship), or why no ship works it yet; then the money: paid on accept, paid on fulfil, expected cost, expected profit ("not evaluated yet" for an offer the autopilot has not looked at). For a passed-over offer the reason in words, and directly under it the one button: Fulfill, Accept, or Accept anyway. Why a button is disabled stands under it.
+- **What the autopilot accepts** (minimum profit, weight against mining, the link to Knobs) is a small block under the list, not a panel of its own.
+- No row of steps (get the goods, fly, deliver, fulfill): drawn once, dropped by the operator as too much.
+- A History card says what was paid, what was delivered and the expected profit where one is stored. The profit a contract really made is not shown: nothing stores a contract's cost today.
+- The game allows one open contract at a time today, so Now mostly holds one row; the list is built for more.
+- Every rule stays as built: where a contract belongs (`contractGroups`) and the clock, the gates and reasons of Accept, Fulfill and Accept anyway (meta#193), what each press reads again.
+- Data today: the stored contracts (`GET /api/agent/v1/copy/contracts`), accept, fulfill; the autopilot's decisions (`GET /api/automation/v1/autopilot/contracts`) for cost, profit, reasons and waiting; the ship tasks for who flies a contract (`contractId`).
 
 ### Shipyard
 
-The Shipyard tab of the waypoint panel (one column, in the panel's width; no screen or hash of its own). Ships for sale at that yard, the chosen one with its fit (frame, reactor, engine, modules, mounts, cargo, fuel, crew), price, and credits after the purchase. Buy opens an inline Confirm that names the price; nothing is sent before Confirm. The yard is read only for a waypoint with the SHIPYARD trait, and for a waypoint that also has a market, only once the Shipyard tab is opened.
+The Shipyard tool of a picked place on the Overview map (in the middle; no screen or hash of its own; `screens/overview-place-shipyard.png`). A list only as wide as its content (ship type, price) and beside it the card of the chosen type: its description from the yard read, its fit (frame, reactor, engine, modules, mounts, cargo, fuel, crew), price, credits after the purchase, and Buy. Buy opens an inline Confirm in the card that names the price; nothing is sent before Confirm. The yard is read only for a waypoint with the SHIPYARD trait, and only once the Shipyard row is opened. Every rule of the purchase stays as built (the gates and their order, a purchase under way blocks Buy everywhere, a purchase outlives the pick).
 
 - A purchase that would leave credits below the knob `credit.reserveFloor` is not possible: Buy is disabled and the screen says "Below the cash floor".
 - A new ship joins the idle pool (meta#198); the screen only says so.
