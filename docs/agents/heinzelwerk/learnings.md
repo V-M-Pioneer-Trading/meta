@@ -27,7 +27,7 @@ Curated by tech-lead at the end of each team run, merged by a human. Max 80 line
 - **codebase** (adopted: auth-service/contract/README.md): `/introspect` parse errors in the URL query (`?%zz`, `;`) or body make the whole request `{active:false}` even with a valid token, see ../auth-service/src/introspection.ts:87
 - **codebase** (adopted: auth-service/contract/README.md): the 10 s forced-poll cooldown is one global window armed before the poll runs, so a failing forced poll still consumes it, see ../auth-service/src/poller.ts:128
 - **warning** (adopted: auth-service/contract/README.md): a SpaceTraders root lacking `resetDate` overwrites stored dates with null, and a null stored date hides the next wipe, see ../auth-service/src/poller.ts:172
-- **codebase** (adopted: auth-service/contract/fixtures/SOURCE.txt): in the fixture only the `contract` block and each case's `center` object are normative; client `cases`/`gatewayCases` are not implemented here, see ../auth-service/contract/fixtures/SOURCE.txt:19
+- **codebase** (adopted: auth-service/contract/fixtures/SOURCE.txt): in the fixture only the `contract` block and each case's `center` object are normative; client `cases`/`gatewayCases` are not implemented here, see ../auth-service/contract/fixtures/SOURCE.txt:20
 - **warning** (adopted: meta/docs/design/auth-design.md): disabling a caller or dropping a scope does not revoke minted M2M tokens; they live to `exp` (24 h); only rotating the Clerk instance key kills them, see ../auth-service/src/m2m/clerk.ts:23
 - **codebase** (adopted: meta/docs/design/auth-design.md): re-registration reuses the stored call sign and email; never drop `email` from the register call, see ../auth-service/src/poller.ts:186
 
