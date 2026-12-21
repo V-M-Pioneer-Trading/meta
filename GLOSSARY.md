@@ -211,10 +211,16 @@ but auth-service verifies a token.*
 - **Market intel** — the fleet's cached knowledge of market prices, kept
   current by scouting.
 - **Kind of work** — what a ship's task does: mining, contract or scout. A ship
-  the autopilot holds no task for has **no task**; the planner calls it idle
-  and may give it one on the next replan. A ship in manual control shows as
-  **Manual**, whatever its task row still says. _Avoid_: "idle pool" for it: the pool
-  new and unused ships wait in is not built yet (meta#198).
+  the autopilot holds no task for has **no task** and is in the idle pool. A ship
+  in manual control shows as **Manual**, whatever its task row still says.
+- **Idle pool** — every ship of the stored copy that is not in manual control and
+  has no task (no asteroid, no contract), including a ship with no task row yet:
+  a ship just bought, or one whose task ended with no worthwhile work next. The
+  autopilot looks at every pool ship on each tick and gives it a kind of work the
+  ship can do, or leaves it in the pool. A pinned ship with no task is in the pool;
+  its pin only limits what it can be given. Derived, never stored, and nothing to
+  set: no counts, ceilings or shares per kind. The Fleet screen shows it as
+  "Idle pool". _Avoid_: reserve, standby, parked ships, "no task" as a block name.
 - **Pin** — the operator's hard tie of one ship to one kind of work (mining, contract or scout): the autopilot gives it tasks of that kind or none, until the operator releases it. It survives restart, pause and abort, and a task of another kind already running finishes first. A ship in manual control keeps its pin, which takes effect when it is back on autopilot. _Avoid_: preference, weight, lock.
 - **Evaluation** — what each kind of work is worth to named ships now: per ship its current work and up to three options (one per kind that has work, best first) in credits per hour, with the difference to the best in percent. A read that changes nothing and costs no game request. _Avoid_: simulation, dry run.
 - **Running** / **offered** / **expired** contract — where a contract stands

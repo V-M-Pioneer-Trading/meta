@@ -11,6 +11,6 @@ An operator can pin a ship to one kind of work (meta#192). The pin is a hard con
 
 ## Consequences
 
-Contract discovery accepts contracts for a ship and is a spend path, so it is skipped for a ship pinned away from contracts and re-reads the pin right before it; a pin committing during the accept itself still lets that accept finish. The scheduler dispatches one ship today, so a pin on any other ship is stored and shown, and takes effect when the fleet-mix work (meta#198) dispatches more ships.
+Contract discovery accepts contracts for a ship and is a spend path, so it is skipped for a ship pinned away from contracts and re-reads the pin right before it; a pin committing during the accept itself still lets that accept finish. Since meta#198 the autopilot drives every ship of the stored copy, so a pin takes effect on any ship; the planner also drops every kind the stored ship cannot do (`cannotDo`), so a ship pinned to a kind it can no longer do gets no task rather than that kind (the pin itself stays, meta#362).
 
 Source: meta#192, operator decisions of 2026-12-09 and 2026-12-13.

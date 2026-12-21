@@ -139,6 +139,21 @@ Rejected:
 - **(A) Keep disarming.** It is the status quo, and it costs a re-arm after every deploy.
 - **(B) Resume exactly as persisted, live included.** It trades through a deploy nobody confirmed.
 
+### 14. The autopilot drives the whole fleet
+
+*Owner decision, 2026-12-20 (meta#44); built in meta#198.*
+
+The autopilot drives every ship of agent-service's stored copy that is not in manual control, not one configured ship (`MINING_SHIP_SYMBOL` is gone from the code). A ship with no task is in the **idle pool**; on each tick the planner gives every pool ship a kind of work the stored ship can do, or leaves it in the pool. There are no targets, ceilings or shares per kind of work, no ship cap and no rate knob: when the gateway's budget is short, ships wait in its queue (decision 3), and manual control keeps its higher lane.
+
+- **One loop, ships in turn.** One tick walks the ships ordered by symbol, at most one action per ship; abort, a switch to shadow or a stop ends the walk before the next ship, and a paused ship only finishes the step it has under way.
+- **No game call for any of it.** The ship list and each ship's state come from the stored copy (ADR 0005); a ship outside a charted system is not planned (the autopilot never walks a system).
+- **Money across ships.** The reserve floor is judged on the credits minus what assigned contracts still have to buy; a contract is worked by the one ship whose claim won; one fleet-wide lock keeps a second replica out. Fuel of tasks in flight is not reserved.
+- **Known limits.** Which ship takes a contract follows walk order, not the best-placed ship; shadow previews each ship alone, so several may preview the same contract.
+
+Rejected:
+- **(A) One loop per ship.** Turns every cross-ship guard into concurrency inside one process, for no gain: the gateway's budget is the bottleneck.
+- **(B) Fleet mix targets per kind of work.** Dropped by the owner on 2026-12-09; to be designed again if the need comes back.
+
 ## New repositories
 
 | Repo | Purpose |
