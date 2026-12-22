@@ -18,7 +18,7 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 |---|---|---|
 | `overview`, `overview-pick`, `overview-galaxy` | Overview, the start screen: one map on three levels (the same mock in three starting states) | 01 |
 | `fleet` (mock and picture), `fleet-ticked` (picture) | Fleet: the table and the card of the picked ship, or of the ticked ships | 02 |
-| `autopilot-status`, `autopilot-knobs`, `autopilot-model`, `autopilot-log` | Autopilot, four tabs | 03 |
+| `autopilot-status`, `autopilot-knobs`, `autopilot-log` (mocks and pictures), `autopilot-knobs-model` (picture) | Autopilot, three tabs | 03 |
 | `routes` | Routes | 04 |
 | `trading` | Trading | 05 |
 | `contracts` (mock and picture), `contracts-history` (picture) | Contracts: a short list and the card of the picked contract | 06 |
@@ -128,7 +128,7 @@ Why: three columns of equal weight showed every control at once, while the opera
 
 - **Strip**: Back, the ship's name and type, "Manual control · you" with "Back to autopilot" (or "Take manual control").
 - **Right panel** (always there): the ship's state as one sentence ("Docked at A1", "In orbit of A1", "Under way to B6") with the one switch that applies (Go to orbit / Dock); fuel with Refuel; hold. Below it four rows, **Fly, Work, Cargo, Parts**. A row chooses what the middle shows and carries the current state of its tool as a subtitle ("To C40 · 270 units · not sent yet", "1 possible here: negotiate a contract", "22 of 40 in the hold · market at A1"). A row that cannot be used now is dim and says why.
-- **Fly** (`ship-fly`): the system map is the destination picker; there is no destination list beside it (a "List of places" button opens one over the map for a crowded system). A click on a place draws the course; only then a bar at the bottom shows the distance, the flight mode (Drift, Cruise, Burn, Stealth) and "Fly there". Nothing is sent before "Fly there"; a docked ship leaves the dock first. Under way the bar says where to, and the line from the ship to its destination gets shorter.
+- **Fly** (`ship-fly`): the system map is the destination picker, the standard map of Overview drawing **only this ship** (decided 2026-12-22; the mock draws marks in place of sprites, which is not built: a schematic look may follow later as its own ticket); there is no destination list beside it (a "List of places" button opens one over the map for a crowded system). A click on a place draws the course; only then a bar at the bottom shows the distance, the flight mode (Drift, Cruise, Burn, Stealth) and "Fly there". Nothing is sent before "Fly there"; a docked ship leaves the dock first. Under way the bar says where to, and the line from the ship to its destination gets shorter.
   - **What is at a place**: a click on any place opens a card next to it: its symbol, type and distance, tags for what it has (market, sells fuel, shipyard, faction base, jump gate and where it leads, mining and what is known of the deposits, and what it lacks: no market), and one line of what we know. The click on the place the ship is at shows the card only. Tags come from stored data; what is not known is said as not known, never guessed. The card takes no pointer events and opens on the side with more room.
   - **Other systems** (`ship-fly-other-systems`): a switch above the map, "This system / Other systems". The second shows the known systems and gates; a click on a system opens the same kind of card (markets, shipyard, ships of ours) and the bar: Jump or Warp, the reason when it is not possible, and one button that is the next useful step ("Fly to the gate I52" when the ship is not at the gate, "Jump" when it is).
 - **Work** (`ship-work`): everything the ship does with its own equipment: mine, survey, siphon, refine, scan, chart, negotiate a contract. A short list with what is possible now ("Ready", or the first thing missing), and beside it the card of the picked job: one sentence, its conditions as met or not met, and next to each unmet condition the button that fixes it (Go to orbit, Dock, Set course to the nearest fitting place, Open Parts). One button does the job; its result is said under it. Jobs that are not possible stay in the list with their reason.
@@ -138,14 +138,23 @@ Why: three columns of equal weight showed every control at once, while the opera
 
 ### Autopilot
 
-One section, four tabs.
+One section, three tabs: **Status, Knobs, Log** (decided 2026-12-22; the Model tab is gone, what it showed is part of Knobs). Status and Knobs follow the rule of the other screens: a list only as wide as its content, and the card of the picked row beside it. `#/autopilot/model` is no tab any more: it opens Knobs on the Model class.
 
-- **Status**: open problems (grouped, with delivery state), plan by ship (task, phase, the options it weighed), plan changes, how good its decisions are.
-- **Knobs**: grouped by purpose: Balance of work (the task weights side by side), Thresholds, Safety, Timing. The three classes (policy, alerts, model priors) stay as the left-hand switch with one line each: "Fleet preferences. You and the supervisor may change them." / "What counts as something being wrong. Only you may change them." / "Assumptions used until the fleet has measured the real value. Only you may change them." Changed knobs are listed on the right with their recent changes.
-- **Model**: every belief, measured or still assumed.
-- **Log**: the events.
-- Data today: status, anomalies digest, events, knobs, model, metrics context, replan.
-- Waits: groups from the API (meta#194; until then the frontend maps knob names to groups); expected against actual per cycle; the supervisor's answer per problem.
+- **Status** (`autopilot-status`):
+  - One line on top: credits per hour of the last hour, the average, and the chart in a compact form (its table of values stays behind its disclosure, as built).
+  - **One list**: the open problems first (one row per problem, as grouped today), then the plan by ship (one row per ship: where it is, its kind of work and phase). The first row is picked when the tab opens.
+  - **The card of a problem**: its title in words, where it is, one sentence, since when and how often, who has it (the delivery state in words), Details; when it names a ship, the joined buttons "Open ship ›" and "Show on map ›".
+  - **The card of a ship**: where it is, its task (kind, phase, target, pin), and "Why this and not something else?": one evaluation read for this ship, only on the press, showing what it does now and the best options with their credits per hour and difference, as in the Fleet's Replan dialog. Then "Open ship ›" and "Show on map ›".
+  - Gone: the right column "How good are its decisions" and the plan-changes list (both waited for data that does not exist), and every example row with placeholders.
+- **Knobs** (`autopilot-knobs`, `autopilot-knobs-model`):
+  - Above the list: the three classes as a joined group (Policy, Alerts, Model), each with its count, and "Changed · n" as a filter of its own (the knobs not at their default, all classes).
+  - **The list**: the knobs in their groups (Balance of work, Thresholds, Safety, Timing, Other); a row is the knob's description as its main line, its name small under it, its value, and a mark: "changed" (not at default) or "not saved" (a draft is open).
+  - **The card** of the picked knob: description, the editor (the value with − and +, or typed), in use now, default, allowed range, who changed it last when known, Save and "Back to <default>". Why Save is disabled stands under it. A draft is kept while other knobs or classes are looked at, and is never overwritten by a poll.
+  - **The Model class is what the planner believes**: each belief is the knob that holds its assumption. Its row says "assumed" or "measured" and shows the value the planner really uses; its card says what the planner uses, from how many observations it was measured, and the assumption (the knob's own value, which is what the editor changes). The class button says how many are measured. "Credits per cycle, field by field" is a block in the card of that belief.
+  - Changes of the picked knob (who, when, from, to) with Revert, where the event log has them.
+- **Log**: the events, as built: the list and the card of the picked event.
+- Data today: status, anomalies digest, events, knobs, model, metrics context, replan, the evaluation read.
+- Waits: groups from the API (meta#194; until then the frontend maps knob names to groups); expected against actual per cycle; the supervisor's answer per problem; what a ship earned.
 
 ### Routes, Trading
 
