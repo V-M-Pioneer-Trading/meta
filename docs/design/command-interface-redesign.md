@@ -60,7 +60,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 - **Autopilot button** (see `frame-states`): one button, its colour and label are the state: grey "off" (disarmed), blue "shadow" (armed, shadow), green "armed" (armed, live), yellow "paused", red "aborted". A click opens a small menu: the state in words, earnings per hour, open problems, the actions that apply (Arm…, Go live…, Pause, Resume, Abort) and a link to the Autopilot section. Arm… and Go live… open the dialog with the shadow / live choice and the warnings.
 - **Pause** means: ships finish the step they are on and start no new one (V-M-Pioneer-Trading/meta#197).
 - **A ship on autopilot is not flown by hand.** Set course, dock, orbit, refuel, buy, sell and fitting parts are available only for a ship in manual control; otherwise the screen offers one "Take manual control" button. Needs V-M-Pioneer-Trading/meta#191; until it exists there is no manual control and today's scope gating is the only gate.
-- **Spending credits** keeps today's two-step confirmation (design.md "Spend confirmation").
+- **Spending credits** keeps today's two-step confirmation (design.md "Spend confirmation"), except Buy and Sell in a ship's Cargo tool: there the ticket's one button names the action, the amount and the total, and one click sends it (V-M-Pioneer-Trading/meta#397; product ruling on the ticket, listed as spec drift for the owner to confirm).
 - No-data states go through `QueryState` as today.
 
 ## Screens
