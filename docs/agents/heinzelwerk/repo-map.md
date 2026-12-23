@@ -19,7 +19,7 @@ Verified against cd0b1eb 2026-10-29.
 ## Fixtures (provided)
 - `fixtures/introspection.json` v7, sha256 `95cb78d8…cda2b`, 56 calling-service + 19 gateway cases (`fixtures/introspection.json:3`, `../st-gateway/src/__tests__/fixtures/SOURCE.txt:7-10`) (verified 2026-10-29 @ cd0b1eb: `sha256sum`)
 - Only file marked `-text`; CRLF would break every consumer's sha pin (`fixtures/introspection.json`, `.gitattributes:10`)
-- Vendored with pin at meta f226e5f: auth-service `../auth-service/contract/fixtures/SOURCE.txt:5-6`, navigation-service `../navigation-service/src/test/resources/introspection/SOURCE.txt:5-6`, st-gateway `../st-gateway/src/__tests__/fixtures/SOURCE.txt:4,10`, clerk-client `../ts-introspection-client/test/fixtures/SOURCE:4,10`
+- Vendored with pin at meta f226e5f: auth-service `../auth-service/contract/fixtures/SOURCE.txt:5-7`, navigation-service `../navigation-service/src/test/resources/introspection/SOURCE.txt:5-7`, st-gateway `../st-gateway/src/__tests__/fixtures/SOURCE.txt:4-5,10`, clerk-client `../ts-introspection-client/test/fixtures/SOURCE:4-5,10`
 - Second pins in code: `../navigation-service/src/test/java/de/vnm/navigation/introspection/web/IntrospectionConformanceTest.java:72`, `../st-gateway/src/__tests__/lane.conformance.test.ts:30`, `../ts-introspection-client/test/conformance.test.ts:69-71`
 - agent-, fleet-, automation-service, st-gateway get it via clerk-client 2.0.1 tarball, no copy (`../agent-service/package.json:24`, `../fleet-service/package.json:20`, `../automation-service/package.json:19`, `../st-gateway/package.json:18`)
 - `$comment` still says "NOT SHIPPED" and calls agent-service Go: stale (`fixtures/introspection.json:2`)
@@ -70,7 +70,7 @@ Verified against cd0b1eb 2026-10-29.
 
 ## Traps
 - `dev-keys/dev-only-do-not-use.key.pem` committed on purpose; prod never trusts it; no "auth off" mode (`dev-keys/README.md:3-4,17-18`, `.env.example:14`)
-- Fixture change: meta first, re-copy, update SOURCE commit + sha and code literals (`../navigation-service/src/test/resources/introspection/SOURCE.txt:16`)
+- Fixture change: meta first and merge it, then re-copy and update the SOURCE commit (on origin/main after the merge), blob and sha256 and the code literals (`../navigation-service/src/test/resources/introspection/SOURCE.txt:17`)
 - openapi-sync.yml called `@main` by every backend; breaking it breaks their main runs (`.github/workflows/validate.yml:48-51`)
 - Sync PRs may touch only their own spec (`openapi/README.md:27-31`)
 
