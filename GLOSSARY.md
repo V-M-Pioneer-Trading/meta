@@ -186,6 +186,13 @@ but auth-service verifies a token.*
 - **Field** — an asteroid field: a mining target.
 - **Cycle** — one round of a task, travel and work included; the planner
   prices every task as credits per cycle over cycle hours.
+- **Routine** — the list of named steps that says how one kind of work goes.
+  A scout's routine is: go to the market, then read it. A **routine step** is
+  one entry of that list. Its name is the phase stored for the ship, and it can
+  take several ticks and actions: docking, refuelling and reading the prices are
+  one step. The step that Pause finishes is smaller, a single action (see
+  **Pause state**). _Avoid_: workflow, script, state machine; cycle (one round of
+  a task, not its description).
 - **Observation** — a measurement taken from completed work (earnings per
   cycle, flight speed, overhead, fuel) that calibrates the planner's model.
   Observations decay with a half-life; a target never measured falls back to
