@@ -162,11 +162,11 @@ Decided 2026-12-29 (mock `mock/trading.html`, pictures `screens/trading.png`, `s
 
 - **Opportunities**: where a good is cheap and where it is dear.
   - The list, best first: good, from which market to which, the difference per unit and per batch, and a state: "free" (no ship flies it), "flown" (a ship does), "old price" (a price is older than the planner trades on; the row is dim).
-  - The card: the price to buy and the price to sell, each with its age and its history as a small line; the batch size, what a batch costs, the distance; then the ship that flies it (a link to the ship), or why none does (a price is too old, or trading is switched off by its weight). Two joined buttons: "Prices of this good ›" (the other view, on this good) and "Show on map ›".
+  - The card: the price to buy and the price to sell, each with its age; then **one chart with both prices on one scale** since the last reset, so the gap between the two lines is the profit per unit and can be seen (the scale runs from just under the lowest to just over the highest of the two, never from zero, and says its two ends; the time axis is labelled; each line ends in its current price); the batch size, what a batch costs, the distance; then the ship that flies it (a link to the ship), or why none does (a price is too old, or trading is switched off by its weight). Two joined buttons: "Prices of this good ›" (the other view, on this good) and "Show on map ›".
   - A row is a fact about prices, not a plan. **Nothing is bought or started here**: what a ship would earn depends on the ship, and a proposal is confirmed for a ship, on Status or on the ship's screen (meta#484).
 - **Prices**: one good across the markets of the system.
   - The list of goods, each with the number of markets that trade it.
-  - The card: one row per market with "Sells at" (what a ship pays there), "Buys at" (what a ship gets there) and the age of the read; the best price of each column is marked, and one line on top says where it is cheapest and where it is best paid. Under the table the price history of the picked market's good since the last reset, a point where the price changed. "Show this market on the map ›".
+  - The card: one row per market with "Sells at" (what a ship pays there), "Buys at" (what a ship gets there) and the age of the read; the best price of each column is marked, and one line on top says where it is cheapest and where it is best paid. Under the table the price history of the picked market's good since the last reset, a point where the price changed, with a labelled time axis and its low and high. "Show this market on the map ›".
 - "Sells at" and "Buys at" are the market's side and are the words for these two prices on this screen.
 
 ### Routes
