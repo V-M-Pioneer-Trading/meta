@@ -20,7 +20,7 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 | `fleet` (mock and picture), `fleet-ticked` (picture) | Fleet: the table and the card of the picked ship, or of the ticked ships | 02 |
 | `autopilot-status`, `autopilot-knobs`, `autopilot-log` (mocks and pictures), `autopilot-knobs-model` (picture) | Autopilot, three tabs | 03 |
 | `routes` | Routes | 04 |
-| `trading` | Trading | 05 |
+| `trading` (mock and picture), `trading-prices` (picture) | Trading: opportunities and prices, each a list with the card of the picked row | 05 |
 | `contracts` (mock and picture), `contracts-history` (picture) | Contracts: a short list and the card of the picked contract | 06 |
 | `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship panel | none |
 | `overview-place` (mock and picture), `overview-place-market`, `overview-place-shipyard` (pictures) | Overview with a place picked: the panel stays, the middle is the map, the market or the shipyard | 01 |
@@ -156,9 +156,22 @@ One section, three tabs: **Status, Knobs, Log** (decided 2026-12-22; the Model t
 - Data today: status, anomalies digest, events, knobs, model, metrics context, replan, the evaluation read.
 - Waits: groups from the API (meta#194; until then the frontend maps knob names to groups); expected against actual per cycle; the supervisor's answer per problem; what a ship earned.
 
-### Routes, Trading
+### Trading
 
-What the autopilot flies between systems and why (Routes, mining included), and goods, prices and trade routes in one place (Trading). Both wait for meta#124. Menu entries disabled until then.
+Decided 2026-12-29 (mock `mock/trading.html`, pictures `screens/trading.png`, `screens/trading-prices.png`). Everything on it is read from market-service (meta#480, meta#481, meta#482); the menu entry stays disabled until those reads exist. One system at a time, chosen in the strip; the strip also says how many of the system's markets were read in the last 30 minutes. Two views, switched in the strip, each a list with the card of the picked row:
+
+- **Opportunities**: where a good is cheap and where it is dear.
+  - The list, best first: good, from which market to which, the difference per unit and per batch, and a state: "free" (no ship flies it), "flown" (a ship does), "old price" (a price is older than the planner trades on; the row is dim).
+  - The card: the price to buy and the price to sell, each with its age and its history as a small line; the batch size, what a batch costs, the distance; then the ship that flies it (a link to the ship), or why none does (a price is too old, or trading is switched off by its weight). Two joined buttons: "Prices of this good ›" (the other view, on this good) and "Show on map ›".
+  - A row is a fact about prices, not a plan. **Nothing is bought or started here**: what a ship would earn depends on the ship, and a proposal is confirmed for a ship, on Status or on the ship's screen (meta#484).
+- **Prices**: one good across the markets of the system.
+  - The list of goods, each with the number of markets that trade it.
+  - The card: one row per market with "Sells at" (what a ship pays there), "Buys at" (what a ship gets there) and the age of the read; the best price of each column is marked, and one line on top says where it is cheapest and where it is best paid. Under the table the price history of the picked market's good since the last reset, a point where the price changed. "Show this market on the map ›".
+- "Sells at" and "Buys at" are the market's side and are the words for these two prices on this screen.
+
+### Routes
+
+What the autopilot flies and what it earns: routes with their ships and net earnings, mining runs included. Not designed again yet; waits for trading as a kind of work (meta#483) and the earnings per kind and cycle (meta#475). Menu entry disabled until then.
 
 ### Contracts
 
