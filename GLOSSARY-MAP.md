@@ -1,6 +1,6 @@
 # Glossary map
 
-One context per repo. The workspace glossary is `GLOSSARY.md` here in meta; command-interface has its own (meta#222), no other repo yet. A repo-local `GLOSSARY.md` is created lazily at that repo's root when it coins a term the workspace glossary should not hold. Verified against meta cd0b1eb 2026-10-29.
+One context per repo. The workspace glossary is `GLOSSARY.md` here in meta; command-interface (meta#222) and automation-service have their own, no other repo yet. A repo-local `GLOSSARY.md` is created lazily at that repo's root when it coins a term the workspace glossary should not hold. Verified against meta cd0b1eb 2026-10-29.
 
 ## Contexts
 
@@ -12,7 +12,7 @@ One context per repo. The workspace glossary is `GLOSSARY.md` here in meta; comm
 | agent-service | agent, ships, contracts, trade/delivery history, the stored copy and its reconcile (`../agent-service/src/auth.ts:22-53`, `../agent-service/src/copy/index.ts`) | none yet, created lazily |
 | fleet-service | ship actions (`../fleet-service/src/auth.ts:15`) | none yet, created lazily |
 | navigation-service | cached waypoints, markets, shipyards; live fetch (`../navigation-service/src/main/java/de/vnm/navigation/service/LiveFetch.java:20-25`) | none yet, created lazily |
-| automation-service | autopilot: planner, task loops, knobs, anomalies (`../automation-service/src/auth.ts:22,28,34`) | none yet, created lazily |
+| automation-service | autopilot: planner, task loops, knobs, anomalies (`../automation-service/src/auth.ts:22,28,34`) | `../automation-service/GLOSSARY.md` (refuel point, meta#394; dock time, meta#132) |
 | command-interface | operator dashboard (`../command-interface/src/context/OperatorContext.ts:26-27`) | `../command-interface/GLOSSARY.md` (place, crowd, kind of work; meta#222; event group, meta#267; purchase hold, meta#238) |
 | ts-introspection-client (clerk-client) | client side of introspection, lane derivation, M2M token source (`../ts-introspection-client/src/gateway.ts:36`) | none yet, created lazily |
 | eslint-config | shared lint rules; no domain terms (`../eslint-config/package.json:4`) | none yet, created lazily |
