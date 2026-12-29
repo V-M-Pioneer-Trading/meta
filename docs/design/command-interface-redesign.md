@@ -1,4 +1,4 @@
-# command-interface redesign (LCARS frame, six sections)
+# command-interface redesign (LCARS frame, five sections)
 
 Status: decided by the operator, 2026-12-09. Parent ticket: V-M-Pioneer-Trading/meta#200.
 This file is the source of truth for the redesign. Where it and a mock disagree, this file wins. Where it and `command-interface/docs/agents/heinzelwerk/design.md` or `command-interface/CLAUDE.md` disagree, **those win** unless a section below says "changes the rule".
@@ -19,7 +19,7 @@ The fleet is meant to run on autopilot. The operator comes in to see what is hap
 | `overview`, `overview-pick`, `overview-galaxy` | Overview, the start screen: one map on three levels (the same mock in three starting states) | 01 |
 | `fleet` (mock and picture), `fleet-ticked` (picture) | Fleet: the table and the card of the picked ship, or of the ticked ships | 02 |
 | `autopilot-status`, `autopilot-knobs`, `autopilot-log` (mocks and pictures), `autopilot-knobs-model` (picture) | Autopilot, three tabs | 03 |
-| `routes` | Routes | 04 |
+| `fleet-routes` (mock and picture) | Fleet, the Routes view: what the fleet flies and what it earns | 02 |
 | `trading` (mock and picture), `trading-prices` (picture) | Trading: opportunities and prices, each a list with the card of the picked row | 05 |
 | `contracts` (mock and picture), `contracts-history` (picture) | Contracts: a short list and the card of the picked contract | 06 |
 | `system-map` | superseded 2026-12-11: a system is a level of the Overview map. Kept for the details of the ship panel | none |
@@ -34,7 +34,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 ### The frame
 
 - An L-shaped frame: an elbow top left, a band along the top, a menu down the left. Sizes in the mock: menu 128 px wide, band 30 px high, elbow outer radius 44 px, 4 px black gaps between blocks, a peach block fills the rest of the menu column and ends in a rounded bottom-left corner.
-- **Menu**, top to bottom: Overview, Fleet, Autopilot, Routes, Trading, Contracts (Galaxy was a section until 2026-12-11; it is now a level of the Overview map). Each block shows a two-digit number and the name. The current section is the light block. There is no menu entry for a ship, a system or a shipyard.
+- **Menu**, top to bottom: Overview, Fleet, Autopilot, Trading, Contracts (Galaxy was a section until 2026-12-11; it is now a level of the Overview map. Routes was one until 2026-12-29; it is now a view of Fleet). Each block shows a two-digit number and the name. The current section is the light block. There is no menu entry for a ship, a system or a shipyard.
 - **Band**, left to right: a filler that joins the elbow, two short decorative blocks, the services button, the autopilot button, the operator block (initials, or "Log in").
 - Under the band: agent name, credits, faction, ship count (today's `AgentBar` stats).
 - The frame is the same on every section. Only the area right of the menu changes.
@@ -55,7 +55,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 
 ### Behaviour
 
-- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/fleet`, `#/autopilot/<tab>`, `#/routes`, `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/ship/<shipSymbol>/<tool>` with the tool one of fly, work, cargo, parts; the older market and cargo open Cargo, systems opens Parts). Static S3 hosting needs no rewrite rule for hashes. `#/system/<systemSymbol>` is the Overview map opened on that system, not a section of its own; `#/overview` opens it on the system with the most ships. An unknown hash shows Overview, and so does the retired `#/shipyard/<waypointSymbol>`: a ship is bought in the Shipyard tool of a picked place on the map, which has no hash of its own.
+- **Routes, no router library.** The app has no router today and gets no new dependency for one: sections are hash routes (`#/overview`, `#/fleet`, `#/autopilot/<tab>`, `#/fleet/routes` (the Routes view of Fleet; the older `#/routes` opens it too), `#/trading`, `#/contracts`, `#/system/<systemSymbol>`, `#/ship/<shipSymbol>`, `#/ship/<shipSymbol>/<tool>` with the tool one of fly, work, cargo, parts; the older market and cargo open Cargo, systems opens Parts). Static S3 hosting needs no rewrite rule for hashes. `#/system/<systemSymbol>` is the Overview map opened on that system, not a section of its own; `#/overview` opens it on the system with the most ships. An unknown hash shows Overview, and so does the retired `#/shipyard/<waypointSymbol>`: a ship is bought in the Shipyard tool of a picked place on the map, which has no hash of its own.
 - **Signed out**: a visitor sees every screen and every number. Nothing is hidden. The operator block reads "Log in". Controls that change something follow the existing rule: rendered disabled with the reason in `title`, never hidden. (An earlier mock sheet says "not drawn"; the existing rule wins.) The backend refuses every POST, PUT, PATCH and DELETE without a session: V-M-Pioneer-Trading/meta#199.
 - **Autopilot button** (see `frame-states`): one button, its colour and label are the state: grey "off" (disarmed), blue "shadow" (armed, shadow), green "armed" (armed, live), yellow "paused", red "aborted". A click opens a small menu: the state in words, earnings per hour, open problems, the actions that apply (Arm…, Go live…, Pause, Resume, Abort) and a link to the Autopilot section. Arm… and Go live… open the dialog with the shadow / live choice and the warnings.
 - **Pause** means: ships finish the step they are on and start no new one (V-M-Pioneer-Trading/meta#197).
@@ -90,6 +90,12 @@ The list of every ship, made for many. Decided 2026-12-21 as a first version (th
 - **A click on a row picks the ship** and shows it in the card: where it is as a sentence, its work, what is wrong when something is, its pin, fuel, cargo, earned, and two joined buttons, **Open ship ›** and **Show on map ›** (the Overview map on the ship's system, with the ship picked). The card has no control of the ship: manual control and Release are on the ship's screen. The first row is picked when the screen opens.
 - **Ticking ships** turns the card into the group: "n ships ticked", their names, and the actions that apply, each with the number of ticked ships it applies to: Take manual control, Back to autopilot, Set course…, Replan these…; and Clear. There is no action bar above the table. Ticking sends nothing; Set course and Replan open their dialogs as built.
 - Every rule of the group actions stays as built (meta#295, meta#192): which ships an action counts, the gates and reasons, one batch at a time, what is read again.
+- **Two views**, switched in the strip: **Ships** (all of the above) and **Routes**.
+- **Routes** (decided 2026-12-29; mock `mock/fleet-routes.html`, picture `screens/fleet-routes.png`): what the fleet flies and what it earns. Not a menu entry.
+  - The strip says how many routes and the fleet's net credits per hour, and switches the window: the last hour, 6 h, since the reset.
+  - The list, best first: the kind of work with its colour, from where to where, what is carried, how many ships, net credits per hour and per ship; a loss in red. Every kind of work is a row: mining (field to market), contract (where it buys to where it delivers), trade, scouting (which only costs). One more row, **By hand**, holds what the operator bought and sold himself, so the rows add up to the fleet's number.
+  - The card of the picked route: net per hour over the window as a chart with a labelled axis and a zero line; what came in and what went out; per ship; cycles finished and how long one takes; the ships on it as links; "Show on map ›", and for a trade "Prices of this good ›". A route that lost money says why in one line.
+  - Data: earnings per route from agent-service's ledger (the work label names the route), the ships from the task read.
 - Data today: ships, the all-ships task read.
 - Waits: "earned" per ship (`GET /api/agent/v1/transactions` may be enough: to be checked when built); the idle pool as a kind (meta#198).
 
@@ -163,15 +169,11 @@ Decided 2026-12-29 (mock `mock/trading.html`, pictures `screens/trading.png`, `s
 - **Opportunities**: where a good is cheap and where it is dear.
   - The list, best first: good, from which market to which, the difference per unit and per batch, and a state: "free" (no ship flies it), "flown" (a ship does), "old price" (a price is older than the planner trades on; the row is dim).
   - The card: the price to buy and the price to sell, each with its age; then **one chart with both prices on one scale** since the last reset, so the gap between the two lines is the profit per unit and can be seen (the scale runs from just under the lowest to just over the highest of the two, never from zero, and says its two ends; the time axis is labelled; each line ends in its current price); the batch size, what a batch costs, the distance; then the ship that flies it (a link to the ship), or why none does (a price is too old, or trading is switched off by its weight). Two joined buttons: "Prices of this good ›" (the other view, on this good) and "Show on map ›".
-  - A row is a fact about prices, not a plan. **Nothing is bought or started here**: what a ship would earn depends on the ship, and a proposal is confirmed for a ship, on Status or on the ship's screen (meta#484).
+  - **"Send a ship…"** (decided 2026-12-29, picture `screens/trading-send.png`): opens, inside the card, the ships that can fly this opportunity, each with what it does now, what one run would earn it and how long it takes; a ship that cannot (no hold, busy for the autopilot) is listed dim with the reason. Picking one and pressing "Send <ship> for one run" starts exactly one buy-and-sell; then the ship is free again. It is the confirmation of meta#484 from the other side, so the same rules hold: in Shadow for any free ship, in Live only for a ship under manual control, operator only. A row is otherwise a fact about prices, not a plan.
 - **Prices**: one good across the markets of the system.
   - The list of goods, each with the number of markets that trade it.
   - The card: one row per market with "Sells at" (what a ship pays there), "Buys at" (what a ship gets there) and the age of the read; the best price of each column is marked, and one line on top says where it is cheapest and where it is best paid. Under the table the price history of the picked market's good since the last reset, a point where the price changed, with a labelled time axis and its low and high. "Show this market on the map ›".
 - "Sells at" and "Buys at" are the market's side and are the words for these two prices on this screen.
-
-### Routes
-
-What the autopilot flies and what it earns: routes with their ships and net earnings, mining runs included. Not designed again yet; waits for trading as a kind of work (meta#483) and the earnings per kind and cycle (meta#475). Menu entry disabled until then.
 
 ### Contracts
 
