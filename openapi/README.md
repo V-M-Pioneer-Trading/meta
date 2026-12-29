@@ -16,6 +16,7 @@ every service publishes OpenAPI 3.x already.
 | `navigation-service.json` | `openapi.json` | see navigation-service's README |
 | `auth-service.json` | `openapi.json` | `npm run openapi` |
 | `automation-service.json` | `openapi.json` | `npm run openapi` |
+| `market-service.json` | `openapi.json` | see market-service's README |
 
 st-gateway publishes none on purpose: `/proxy` is an opaque passthrough whose
 contract is `fixtures/gateway-errors.json`, and `/health` and `/metrics` have no
@@ -38,4 +39,4 @@ token.
 The sync authenticates as an org-owned GitHub App installed on this repository
 only, with Contents and Pull requests write; its Client ID and private key are
 the org secrets `OPENAPI_SYNC_CLIENT_ID` and `OPENAPI_SYNC_PRIVATE_KEY`,
-granted to the five calling repositories only.
+granted to the calling repositories only.
