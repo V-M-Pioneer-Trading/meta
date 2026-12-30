@@ -13,4 +13,6 @@ An operator who accepts a passed-over contract (meta#193) bypasses `contract.min
 
 The operator's per-contract choice beats the weights, but not the knobs that express a prohibition: `contract.taskWeight` 0 refuses the press, the reserve floor gates the assignment, and a pin or manual control still outranks it. The floor gate is assignment-time on the estimate frozen at evaluation (`totalPayment - expectedProfit`); `contractTask.ts` buys with no floor check, for hand-accepted and autopilot contracts alike. An offer the planner cannot work (no market sells the good, no route) is not acceptable by hand.
 
+A confirmed cycle (meta#484) may work an accepted contract at `contract.taskWeight` 0, because the operator chose it for that one cycle. The hand-accept press still answers `contracts-off`.
+
 Source: meta#193, operator decisions of 2026-12-13 and tech-lead plan rulings confirmed by product.
