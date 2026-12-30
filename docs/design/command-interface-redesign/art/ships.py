@@ -1,4 +1,5 @@
 import math, zlib, json
+import os as _os; _os.chdir(_os.path.dirname(_os.path.abspath(__file__))); _os.makedirs('ships', exist_ok=True)  # writes its SVG sheets into ships/ next to this file
 HULLS=[["#1c2128","#39424c","#5f6b78","#8996a4","#b9c4cf"],["#231f1c","#453d36","#6e6257","#978979","#c4b6a4"],["#15181f","#2b3140","#47506a","#6a7590","#99a3bb"]]
 ACC=["#ff9900","#ffbb88","#cc88ff","#7788ff","#33cc99","#ffcc33","#ff9966","#dd4444"]
 FR={ # L, W, nose, tail, wings(span,pos,chord) or None, engines, extra
