@@ -128,6 +128,7 @@ Decision 4's disarm-on-restart came from holding the pasted token in memory. Wit
 automation-service now persists the autopilot's status and mode on every arm, pause and abort. On restart:
 
 - **Armed or paused comes back armed or paused, always in shadow.** Armed shadow keeps planning and logging and dispatches nothing; paused shadow does neither. Live never resumes without the owner. A deploy is not the owner saying "keep trading".
+- **A confirmed cycle (meta#484) comes back interrupted.** The task stays, and nothing is sent for it until the operator confirms again.
 - **If the stored mode was not shadow** (live, or anything unreadable), the restart raises one `autopilot_resumed_in_shadow` alert through the anomaly table and webhook: *"autopilot resumed in shadow after restart; was live; re-arm live to continue trading"*. The alert also names who last wrote the state and when. The downgrade is written back, so a crash loop alerts once.
 - **Shadow, aborted and never-armed come back as they were, with no alert.** Nothing was lost, so there is nothing to ask the owner.
 - **A status the code does not recognise comes back disarmed.**

@@ -168,10 +168,11 @@ but auth-service verifies a token.*
 - **Hand action** — an operator's call that acts on one ship (fly, jump,
   warp, dock, orbit, refuel, buy, sell, deliver, transfer, jettison, negotiate a contract, extract, survey). Allowed when
   the ship is in manual control or the autopilot sends no orders (disarmed,
-  aborted, or shadow); refused by the server otherwise. The autopilot's own
+  aborted, or shadow with no **confirmed cycle** of that ship running); refused by the server otherwise. The autopilot's own
   calls are never hand actions.
 - **Shadow mode** — the planner scores and logs every would-be decision on the
-  live schedule, but never writes task state and never dispatches.
+  live schedule, but never writes task state and never dispatches, except for a ship in a
+  **confirmed cycle**.
 - **Knob** — a bounded tunable (value, default, min, max) the planner or the
   anomaly checks read. Every knob has a class:
   - `model` — a claim about how the universe behaves; measured.
@@ -186,6 +187,18 @@ but auth-service verifies a token.*
 - **Field** — an asteroid field: a mining target.
 - **Cycle** — one round of a task, travel and work included; the planner
   prices every task as credits per cycle over cycle hours.
+- **Cycle identity** — the id automation-service keeps on a ship's task and
+  sends with its actions (`X-Work-Cycle`), so agent-service's ledger can count
+  their money together: one mining cycle, one contract trip with its delivery
+  (the last one includes the fulfil) or one scout assignment. A restart or an
+  abort keeps it. Accepting a contract has its own, `accept-<contractId>`. It is
+  not the planner's **Cycle**: a contract there is one task of several trips.
+- **Confirmed cycle** — one cycle of one ship that the operator confirms in
+  armed shadow; the dashboard says Assign. The autopilot sends that ship's
+  actions until the cycle ends, and buys at most once in it; every other ship
+  stays in shadow. Running is held in memory only: a restart or an abort
+  interrupts it, and only a new press continues it. Pause holds it.
+  _Avoid_: live for one ship.
 - **Routine** — the list of named steps that says how one kind of work goes.
   A scout's routine is: go to the market, then read it. A **routine step** is
   one entry of that list. Its name is the phase stored for the ship, and it can
