@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · Fleet · Routes · a route with roles (proposal)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;box-sizing:border-box;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">SY-PZ26</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<button style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button><div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>41,200 cr/h</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>3 · 2 supervisor · 1 nobody</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="ZI1-Autopilot-Status.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span>
+<span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">175,000</span></span>
+<span style="color:#9a9aa5">Faction <span style="color:#f5f6fa;font-weight:600">Cosmic</span></span>
+<span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">2</span></span>
+</div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffcc99;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="ZH1-Fleet-Table-Card.dc.html" aria-current="page" style="height:44px;flex:none;background:#f5f6fa;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Fleet</span></a><a href="ZI1-Autopilot-Status.dc.html" aria-current="false" style="height:44px;flex:none;background:#ff9966;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Autopilot</span></a><a href="ZJ1-Trading.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Trading</span></a><a href="ZG1-Contracts-List-Card.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">FL-0064</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+
+<div style="display:flex;align-items:center;height:44px;gap:16px;background:#15151c;border-radius:22px;padding:0 6px 0 18px;flex:none;white-space:nowrap"><span style="font-size:19px;font-weight:700;color:#ff9900">Fleet · routes</span><span style="font-size:13px;color:#9a9aa5">Proposal · a route with roles</span><span style="background:#ffcc33;color:#000;font-size:11px;font-weight:700;padding:1px 8px">Example · numbers invented</span><span style="flex:1"></span><span style="font-size:12px;color:#9a9aa5">Show the example as</span><div style="display:flex;gap:3px;border-radius:16px;overflow:hidden"><sc-for list="{{demos}}" as="v" hint-placeholder-count="2"><button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="height:32px;padding:0 16px;background:{{v.bg}};color:{{v.col}};font-weight:700">{{v.label}}</button></sc-for></div></div>
+<div style="flex:1;min-height:0;display:flex;gap:16px">
+<div style="width:580px;flex:none;display:flex;flex-direction:column">
+<section style="position:relative;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:8px;min-height:0;"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:15px;line-height:20px;font-weight:700;color:#ffbb88;white-space:nowrap">What the fleet flies</span><div style="display:flex;flex-direction:column;gap:3px"><div style="display:grid;grid-template-columns:86px minmax(0,1.4fr) 60px 92px 88px;gap:12px;align-items:center;font-size:12px;color:#9a9aa5;padding:0 12px 0 16px"><span>Work</span><span>From → to</span><span style="text-align:right">Ships</span><span>Run by</span><span style="text-align:right">Net cr/h</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="display:grid;grid-template-columns:86px minmax(0,1.4fr) 60px 92px 88px;gap:12px;align-items:center;min-height:46px;flex:none;padding:0 12px;font-size:14px;background:{{r.bg}};border-left:4px solid {{r.edge}};text-align:left;color:#f5f6fa;white-space:nowrap"><span style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:8px;background:{{r.kc}}"></span><b>{{r.k}}</b></span><span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis">{{r.route}}</span><span style="font-size:12px;color:#9a9aa5;overflow:hidden;text-overflow:ellipsis">{{r.g}}</span></span><span style="text-align:right">{{r.n}}</span><span style="font-size:12px;font-weight:700;color:{{r.oc}}">{{r.own}}</span><b style="text-align:right;color:{{r.nc}}">{{r.net}}</b></button></sc-for>
+<span style="font-size:12px;line-height:17px;color:#9a9aa5;text-transform:none;letter-spacing:.02em;padding:8px 14px 0">"3 + 1" is three ships that extract and one that hauls. A route without roles has no "Run by": each ship is planned on its own. The card on the right is the first row's.</span></div></section>
+<div style="margin:14px 0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:13px;line-height:19px;color:#c9c9d2;text-transform:none;letter-spacing:.02em">
+<b style="color:#ffbb88;font-size:14px;grid-column:1 / -1">What is new here</b>
+<span><b style="color:#f5f6fa">Roles.</b> Extracting ships stay at the field or the gas giant. A hauler takes their cargo and sells it. One ship alone does both, as today.</span>
+<span><b style="color:#f5f6fa">Run by.</b> By hand: you set the line-up, the autopilot only reports problems. Autopilot: it adds a hauler, changes the mix, switches refining; in Shadow it proposes and you press Assign.</span>
+<span><b style="color:#f5f6fa">Refining</b> is a switch of the route, done by whichever ship of it has a refinery.</span>
+<span><b style="color:#f5f6fa">Waiting</b> is a problem in two steps: ships wait for a hauler (10 min), the route stands still (30 min).</span></div></div>
+<div style="width:460px;flex:none;margin-top:10px;background:#15151c;padding:16px 18px;display:flex;flex-direction:column;gap:10px;align-self:flex-start;max-height:calc(100% - 10px);overflow-y:auto">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="width:10px;height:10px;background:#ff9900;align-self:center"></span><span style="flex:1;font-size:22px;font-weight:700">B12 → H51</span><b style="font-size:18px;color:#33cc99">14,200 cr/h</b></div>
+<span style="font-size:14px;color:#c9c9d2">Mining · iron ore, copper ore · 3,550 cr/h per ship</span>
+<div style="display:flex;flex-direction:column;gap:4px;background:#0c0c10;padding:8px 10px"><div style="display:flex;align-items:center;gap:10px;min-height:28px"><span style="font-size:12px;color:#9a9aa5">Run by</span><b style="color:{{ownC}}">{{ownLabel}}</b><span style="flex:1"></span><sc-if value="{{isHand}}" hint-placeholder-val="{{ true }}"><button onClick="{{giveBack}}" style="height:28px;padding:0 12px;border-radius:14px;background:#7788ff;color:#000;font-weight:700;font-size:12px;white-space:nowrap">Give back to the autopilot</button></sc-if></div><span style="font-size:12px;line-height:16px;color:#9a9aa5;text-transform:none;letter-spacing:.02em">{{ownNote}}</span></div>
+<sc-if value="{{late}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px;border-left:4px solid #ff6666;padding-left:10px"><b style="color:#ff8a8a;font-size:14px">The route stands still · 2 ships wait for a hauler, 34 min</b><span style="font-size:12px;line-height:17px;color:#c9c9d2;text-transform:none;letter-spacing:.02em">An extracting ship never flies to the market on a route with roles. {{lateNote}}</span><div style="display:flex;gap:3px;border-radius:15px;overflow:hidden"><button onClick="{{openHaul}}" style="flex:1;height:30px;background:#33cc99;color:#000;font-weight:700;font-size:13px">Assign a hauler…</button><button onClick="{{dissolve}}" style="flex:1;height:30px;background:#ffbb88;color:#000;font-weight:700;font-size:13px">Each ship hauls for itself</button></div></div></sc-if>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#9a9aa5">Extracts · {{nEx}} · stays at B12</span><sc-for list="{{ex}}" as="m" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;padding:0 10px;height:34px;background:#15151c;font-size:14px;white-space:nowrap;height:38px"><a href="ZE1-Ship-Full.dc.html" style="flex:1;display:flex;flex-direction:column;text-decoration:none;min-width:0"><b style="color:#ffbb88">{{m.n}}</b><span style="font-size:11px;color:{{m.c}};overflow:hidden;text-overflow:ellipsis">{{m.s}}</span></a><button onClick="{{m.off}}" style="height:24px;padding:0 10px;border-radius:12px;background:#33333e;color:#f5f6fa;font-weight:700;font-size:11px">Take off</button></div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#9a9aa5">Hauls · {{nHa}} · B12 ↔ H51, sells</span><sc-for list="{{ha}}" as="m" hint-placeholder-count="1"><div style="display:flex;align-items:center;gap:10px;padding:0 10px;height:34px;background:#15151c;font-size:14px;white-space:nowrap;height:38px"><a href="ZE1-Ship-Full.dc.html" style="flex:1;display:flex;flex-direction:column;text-decoration:none;min-width:0"><b style="color:#ffbb88">{{m.n}}</b><span style="font-size:11px;color:{{m.c}};overflow:hidden;text-overflow:ellipsis">{{m.s}}</span></a><button onClick="{{m.off}}" style="height:24px;padding:0 10px;border-radius:12px;background:#33333e;color:#f5f6fa;font-weight:700;font-size:11px">Take off</button></div></sc-for><sc-if value="{{noHa}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#9a9aa5;text-transform:none;letter-spacing:.02em;padding:4px 10px">Nobody hauls: every ship flies its own cargo to the market, as on a route without roles.</span></sc-if></div>
+<div style="display:flex;align-items:center;gap:10px;border-top:1px solid #22222c;padding-top:8px"><span style="flex:1;display:flex;flex-direction:column;gap:1px"><b style="font-size:14px">Refine on this route</b><span style="font-size:12px;line-height:16px;color:#9a9aa5;text-transform:none;letter-spacing:.02em">{{refNote}}</span></span><div style="display:flex;gap:3px;border-radius:14px;overflow:hidden"><sc-for list="{{refs}}" as="v" hint-placeholder-count="2"><button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="height:28px;padding:0 14px;background:{{v.bg}};color:{{v.col}};font-weight:700;font-size:13px">{{v.label}}</button></sc-for></div></div>
+<sc-if value="{{sendAsk}}" hint-placeholder-val="{{ true }}"><button onClick="{{sendOpen}}" style="height:38px;border-radius:19px;background:#33cc99;color:#000;font-weight:700;font-size:15px">Assign a ship to this route…</button></sc-if>
+<sc-if value="{{sendList}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:4px;border-left:4px solid #33cc99;padding-left:10px"><div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#9a9aa5"><span>As</span><div style="display:flex;gap:3px;border-radius:14px;overflow:hidden"><sc-for list="{{roles}}" as="v" hint-placeholder-count="2"><button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="height:28px;padding:0 14px;background:{{v.bg}};color:{{v.col}};font-weight:700;font-size:13px">{{v.label}}</button></sc-for></div><span style="flex:1"></span><button onClick="{{sendOpen}}" style="background:transparent;color:#a9b4ff;font-weight:700;font-size:12px">Close</button></div>
+<sc-for list="{{sendShips}}" as="h" hint-placeholder-count="3"><button onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="display:flex;align-items:center;gap:10px;padding:0 10px;height:34px;background:#15151c;font-size:14px;white-space:nowrap;height:38px;font-size:13px;background:{{h.bg}};color:#f5f6fa;text-align:left;opacity:{{h.op}}"><span style="flex:1;display:flex;flex-direction:column"><b style="color:#ffbb88;font-size:14px">{{h.n}}</b><span style="font-size:11px;color:#9a9aa5">{{h.now}}</span></span><b style="color:#33cc99;font-size:12px">{{h.gain}}</b></button></sc-for>
+<button style="height:36px;border-radius:18px;background:#33cc99;color:#000;font-weight:700;font-size:14px">{{sendGo}}</button>
+<span style="font-size:12px;line-height:16px;color:#9a9aa5;text-transform:none;letter-spacing:.02em">The ship stays in this role until you take it off. The route is then run by hand: the autopilot changes nothing on it.</span></div></sc-if>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden"><a href="Z1-LCARS-Fleet.dc.html" style="flex:1;height:34px;background:#7788ff;color:#000;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none">Show on map ›</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = { lcOpen: false, lcMode: 'armed', own: 'hand', late: false, ref: false, send: false, role: 'haul', ship: 0, off: {} };
+renderVals() { return Object.assign(lcVals(this), this.rv()); }
+rv() {
+const self = this, S = this.state, R = [{"k": "Mining", "a": "B12", "b": "H51", "g": "Iron ore, copper ore", "n": "3 + 1", "own": "hand", "net": 14200, "roles": true}, {"k": "Mining", "a": "B19", "b": "A1", "g": "Aluminum ore", "n": "2", "own": "auto", "net": 7400, "roles": false}, {"k": "Siphon", "a": "C40", "b": "B6", "g": "Hydrocarbon", "n": "2 + 1", "own": "auto", "net": 5100, "roles": true}, {"k": "Trade", "a": "B6", "b": "H51", "g": "Fuel", "n": "1", "own": "", "net": 2100, "roles": false}, {"k": "Scout", "a": "A1", "b": "the markets of X1-PZ26", "g": "prices", "n": "2", "own": "", "net": -300, "roles": false}];
+const KC = { Mining: '#ff9900', Trade: '#33cc99', Contract: '#cc88ff', Scout: '#7788ff', Siphon: '#66ddee' };
+const fmt = function (n) { return (n < 0 ? '− ' : '') + Math.abs(n).toLocaleString('en-US'); };
+const segOf = function (opts, cur, set) { return opts.map(function (o) { const on = cur === o[0]; return { label: o[1], on: on, bg: on ? '#ffbb88' : '#3a2d22', col: on ? '#000' : '#ffbb88', pick: function () { set(o[0]); } }; }); };
+const hand = S.own === 'hand';
+const touch = function (patch) { patch.own = 'hand'; self.setState(patch); };
+const EX = [['Radomsky-2', 'Extracting · hold 31 of 40', 'Waits for the hauler · 34 min · hold full'], ['Radomsky-23', 'Waits for the hauler · 6 min · hold full', 'Waits for the hauler · 31 min · hold full'], ['Radomsky-41', 'Extracting · hold 12 of 40', 'Extracting · hold 36 of 40']];
+const HA = [['Radomsky-17', 'Under way to H51 · 80 units aboard', 'Taken into manual control']];
+const member = function (m, lateIdx) { const wait = (S.late ? m[2] : m[1]).indexOf('Waits') === 0 || (S.late && lateIdx); return { n: m[0], s: S.late ? m[2] : m[1], c: wait ? '#ffcc33' : '#9a9aa5', off: function () { const o = Object.assign({}, S.off); o[m[0]] = true; touch({ off: o }); } }; };
+const ex = EX.filter(function (m) { return !S.off[m[0]]; }).map(function (m) { return member(m, false); });
+const ha = HA.filter(function (m) { return !S.off[m[0]]; }).map(function (m) { return member(m, true); });
+const SH = { haul: [['Radomsky-12', 'Idle · in orbit of B6 · hold 80', '+ 2,900 cr/h for the route'], ['Radomsky-30', 'Trade A1 → H51 · losing money', '+ 2,400 cr/h for the route'], ['Radomsky-9', 'Scout · hold 0', 'cannot: no cargo hold']], extract: [['Radomsky-7', 'Mining B19 → A1', '+ 1,100 cr/h for the route'], ['Radomsky-12', 'Idle · no mining laser', 'cannot: no mining laser'], ['Radomsky-9', 'Scout · no mining laser', 'cannot: no mining laser']] }[S.role];
+return {
+  demos: [['run', 'Running'], ['late', 'Hauler late']].map(function (v) { const on = (v[0] === 'late') === S.late; return { label: v[1], on: on, bg: on ? '#ffcc33' : '#3a3520', col: on ? '#000' : '#ffcc33', pick: function () { self.setState({ late: v[0] === 'late' }); } }; }),
+  rows: R.map(function (r, i) { const on = i === 0, own = i === 0 ? (hand ? 'By hand' : 'Autopilot') : r.own === 'auto' ? 'Autopilot' : r.own === 'hand' ? 'By hand' : '—'; return { k: r.k, kc: KC[r.k], route: r.a + ' → ' + r.b, g: r.g, n: r.n, own: own, oc: own === 'By hand' ? '#ffbb88' : own === 'Autopilot' ? '#a9b4ff' : '#9a9aa5', net: fmt(r.net), nc: r.net < 0 ? '#ff8a8a' : '#33cc99', on: on, bg: on ? '#3a2d22' : '#15151c', edge: on ? '#ffbb88' : 'transparent', pick: function () {} }; }),
+  isHand: hand, ownLabel: hand ? 'By hand' : 'Autopilot', ownC: hand ? '#ffbb88' : '#a9b4ff', ownNote: hand ? 'The autopilot changes nothing here. It reports problems.' : 'It adds a hauler, changes the mix and switches refining. A change of yours makes the route By hand.', giveBack: function () { self.setState({ own: 'auto' }); },
+  late: S.late, lateNote: hand ? 'You run this route, so the autopilot does nothing about it.' : 'The autopilot adds a hauler as soon as a free ship pays for it.', openHaul: function () { self.setState({ send: true, role: 'haul', ship: 0 }); }, dissolve: function () { const o = Object.assign({}, S.off); o['Radomsky-17'] = true; touch({ off: o, late: false }); },
+  ex: ex, nEx: ex.length, ha: ha, nHa: ha.length, noHa: ha.length === 0,
+  refs: segOf([[false, 'Off'], [true, 'On']], S.ref, function (v) { touch({ ref: v }); }), refNote: S.ref ? 'Radomsky-23 refines iron ore into iron before it hands over. By stored prices: + 18 % for that cargo.' : 'Radomsky-23 has a refinery. By stored prices refining iron ore would bring + 18 %.',
+  sendAsk: !S.send, sendList: S.send, sendOpen: function () { self.setState({ send: !S.send, ship: 0 }); },
+  roles: segOf([['haul', 'Hauls'], ['extract', 'Extracts']], S.role, function (v) { self.setState({ role: v, ship: 0 }); }),
+  sendShips: SH.map(function (h, i) { const ok = h[2].indexOf('cannot') !== 0, on = S.ship === i; return { n: h[0], now: h[1], gain: h[2], on: on, bg: on ? '#17322b' : '#0c0c10', op: ok ? 1 : .45, pick: function () { if (ok) self.setState({ ship: i }); } }; }),
+  sendGo: 'Assign ' + SH[S.ship][0] + (S.role === 'haul' ? ' to haul' : ' to extract') };
+}
+}
+</script>
+</body>
+</html>
