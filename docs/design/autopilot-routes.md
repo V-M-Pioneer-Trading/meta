@@ -15,7 +15,7 @@ A **route** is where the goods come from, what they are and where they are sold:
 - **Roles.** Two of them.
   - **Extracts**: the ship stays at the source, extracts until its hold is full, hands the cargo to a hauler and goes on. It never flies to the market while the route has a hauler.
   - **Hauls**: the ship goes between the source and the market, takes cargo from the extracting ships and sells it.
-  - A route nobody hauls on is today's route: every ship flies its own cargo to the market.
+  - A route with no hauling role is today's route: every ship flies its own cargo to the market. That is a route that never had a hauler, or one whose roles were ended. A route with roles whose hauler is gone is not that: see "Waiting" below.
 - **Refining is a switch of the route**, "Refine on this route". When it is on, whichever ship of the route has a refinery refines before it hands over or sells. No ship of its own for it in this version.
 - Roles exist for mining and siphoning only. Trade and contract work stay one ship's work.
 - A ship is on one route. Ships at one source that sell at one market are one route.
@@ -39,7 +39,7 @@ An extracting ship with a full hold waits for the hauler. It does not go to the 
   2. *The route stands still* (default 30 minutes): the serious one.
 - **Ways out**, offered on the problem's card: "Assign a hauler…" (the ships that can, with what each would add), "Each ship hauls for itself" (the roles of this route end), and changing the mix on the route's card.
 - On a route the autopilot runs, it takes the first way out by itself when a free ship pays for it, and the problem ends. On a route run by hand it does nothing; the problem stays until the operator acts or acknowledges it (meta#513).
-- A hauler that is taken into manual control, or that fails, leaves the route without a hauler at once: on an autopilot route the ships go back to hauling for themselves at the next replan; on a route run by hand they wait, and the problem says why.
+- A hauler that is taken into manual control, or that fails, is no longer a hauler of the route at once. On an autopilot route the autopilot puts another hauler there or ends the roles at the next replan, so the ships haul for themselves again. On a route run by hand the roles stay, the extracting ships wait, and the problem says why.
 
 ## Money
 
