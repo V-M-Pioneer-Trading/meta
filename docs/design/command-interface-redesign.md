@@ -36,7 +36,7 @@ Numbers in the mocks that describe a fleet of 64 ships, routes between systems, 
 - An L-shaped frame: an elbow top left, a band along the top, a menu down the left. Sizes in the mock: menu 128 px wide, band 30 px high, elbow outer radius 44 px, 4 px black gaps between blocks, a peach block fills the rest of the menu column and ends in a rounded bottom-left corner.
 - **Menu**, top to bottom: Overview, Fleet, Autopilot, Trading, Contracts (Galaxy was a section until 2026-12-11; it is now a level of the Overview map. Routes was one until 2026-12-29; it is now a view of Fleet). Each block shows a two-digit number and the name. The current section is the light block. There is no menu entry for a ship, a system or a shipyard.
 - **Band**, left to right: a filler that joins the elbow, two short decorative blocks, the services button, the autopilot button, the operator block (initials, or "Log in").
-- Under the band: agent name, credits, faction, ship count (today's `AgentBar` stats).
+- Under the band: agent name, credits, rank, time to reset, faction, ship count (V-M-Pioneer-Trading/meta#526). "Rank 37 of 127" and "Reset in 6 d 9 h" (on the last day hours and minutes, counted on the shared clock) come from agent-service's stored rank read, sent when the frame mounts and then every 10 minutes, with no game call. A value the read did not answer is "—", and so is everything from it after a failed refetch. The rank opens a band menu: the first three with their credits, our line with its place unless we are one of the three, and when the rank was worked out.
 - The frame is the same on every section. Only the area right of the menu changes.
 
 ### Panels and buttons
