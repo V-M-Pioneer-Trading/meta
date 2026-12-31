@@ -86,6 +86,9 @@ services:
     ports:
       - "8081:8080"
     environment:
+      # Its database is `navigation`. The SQLite file in nav_data is only read, to
+      # copy it once into an empty store (meta#576; both go with meta#577).
+      MONGODB_URI: mongodb://market-mongo:27017/?directConnection=true
       SQLITE_DB_PATH: /data/nav.db
       CORS_ALLOWED_ORIGIN: http://localhost:3000
       ST_GATEWAY_URL: http://st-gateway:3002
@@ -98,8 +101,12 @@ services:
     volumes:
       - nav_data:/data
     depends_on:
-      - st-gateway
-      - auth-service
+      st-gateway:
+        condition: service_started
+      auth-service:
+        condition: service_started
+      market-mongo:
+        condition: service_started
 
   fleet-service:
     build:
