@@ -16,7 +16,7 @@ Start with [the decision model on one page](docs/algorithms.md#the-decision-mode
   doesn't capture, the work loops, anomaly detection, replay, the AI
   supervisor, the rate-limit gateway
 - **[Architecture](docs/architecture.md)** — system map, the services and
-  their boundaries, why there are nine of them, key design decisions, status
+  their boundaries, why there are ten of them, key design decisions, status
 - **[Operations](docs/operations.md)** — running locally, production
   deployment, CI, testing philosophy
 - **[Original design records](docs/design/)** — the frozen pre-implementation
@@ -39,6 +39,7 @@ Start with [the decision model on one page](docs/algorithms.md#the-decision-mode
 | Repo | Language | Owns |
 |------|----------|------|
 | [navigation-service](https://github.com/V-M-Pioneer-Trading/navigation-service) | Java / Spring Boot | Waypoints, systems, market, shipyard (read + cache) |
+| [market-service](https://github.com/V-M-Pioneer-Trading/market-service) | Java / Spring Boot | Market prices in MongoDB Atlas: stored and served; nothing reads them yet |
 | [agent-service](https://github.com/V-M-Pioneer-Trading/agent-service) | Node/TS | Agent profile, ships, contracts, delivery history |
 | [fleet-service](https://github.com/V-M-Pioneer-Trading/fleet-service) | Node/TS | Ship actions (orbit, dock, navigate, extract, refuel, deliver, …) |
 | [st-gateway](https://github.com/V-M-Pioneer-Trading/st-gateway) | Node/TS | Global SpaceTraders rate budget, priority queueing, retries |

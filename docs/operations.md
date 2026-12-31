@@ -10,6 +10,7 @@ All repos are checked out as siblings:
 ```
 spacetraders/
 ├── navigation-service/
+├── market-service/
 ├── agent-service/
 ├── fleet-service/
 ├── st-gateway/
@@ -41,6 +42,7 @@ Starts:
 | st-gateway | 3002 | none |
 | agent-service | 8080 | MySQL (container) |
 | navigation-service | 8081 | SQLite |
+| market-service | 3006 | MongoDB (`market-mongo` container) |
 | auth-service | 8082 | SQLite |
 | fleet-service | 3001 | none |
 | automation-service | 3003 | Postgres (container) |
@@ -114,6 +116,7 @@ it is safe, and how to narrow the scopes it carries.
 Each backend exposes its own Swagger UI:
 
 - navigation-service: http://localhost:8081/swagger-ui.html
+- market-service: http://localhost:3006/swagger-ui.html
 - agent-service: http://localhost:8080/api/agent/swagger/ (the trailing slash matters; without it the path 404s)
 - fleet-service: http://localhost:3001/api/fleet/swagger
 
@@ -128,6 +131,8 @@ graph TD
     CF["spacetraders.radomskyi.com<br/>(CloudFront, one distribution)"]
     S3["S3<br/>(command-interface Vite build)"]
     NAV["navigation-service<br/>:8080"]
+    MKT["market-service<br/>:3006"]
+    ATLAS[("MongoDB Atlas<br/>(off the host)")]
     AGENT["agent-service<br/>:80"]
     FLEET["fleet-service<br/>:3001"]
     AUTOMATION["automation-service<br/>:3003"]
@@ -140,6 +145,9 @@ graph TD
     CF -- "default (*)" --> S3
     CF -- "/api/*" --> CADDY
     CADDY -- "navigation-service:8080" --> NAV
+    CADDY -- "market-service:3006" --> MKT
+    MKT --> ATLAS
+    MKT -.->|"st-gateway:3002"| GATEWAY
     CADDY -- "agent-service:80" --> AGENT
     CADDY -- "fleet-service:3001" --> FLEET
     CADDY -- "automation-service:3003" --> AUTOMATION
@@ -157,6 +165,7 @@ graph TD
         subgraph STNET["stnet bridge 172.29.0.0/24 — every container"]
             CADDY
             NAV
+            MKT
             AGENT
             FLEET
             AUTOMATION
@@ -208,6 +217,13 @@ below.
 - **Frontend hosting + routing**: `mradomsky/infrastructure` —
   `projects/spacetraders/` stack (S3 + CloudFront + ACM + Route53).
 - **Images**: GHCR, public for all backends — no registry auth needed to pull.
+- **MongoDB Atlas** ([ADR 0009](adr/0009-mongodb-atlas-one-service-at-a-time.md)):
+  market-service keeps its data in the database `market`. There is no password:
+  the host's AWS role is the database user. The stack takes the Atlas host name
+  at apply time (`mongodb_srv_host`, see the infrastructure README, "Atlas
+  host"); it is never committed. The service starts and stays up when Atlas is
+  unreachable, no other service depends on it, and it empties its store after a
+  game reset. Its container is limited to 384 MiB.
 - **A bootstrap document restarts every container it owns.** Redeploying a
   service means re-running its SSM bootstrap document, and the whole
   `docker run` script for every container that document owns executes again
@@ -228,7 +244,7 @@ below.
   gone; the quota is why the replacement is still one rule rather than
   several.
 - **st-gateway has no CloudFront origin** — internal-only by design, it's
-  only ever called server-to-server (navigation-, agent-, fleet- and
+  only ever called server-to-server (navigation-, market-, agent-, fleet- and
   auth-service at `http://st-gateway:3002`; automation-service never calls it)
   as "the only door to SpaceTraders." Caddy routes only its `/health`. It was
   browser-reachable in production until the `authnet` move: its port
@@ -272,10 +288,17 @@ service, unauthenticated, before and after login — see `SERVICE_DEFINITIONS`
 for the exact path per service. CloudFront
 (`mradomsky/infrastructure`, `projects/spacetraders/main.tf`) has a matching
 `ordered_cache_behavior` for `/api/<service>/health` alongside the existing
-`/api/<service>/v1/*` pattern, for each of navigation-service, agent-service,
-fleet-service, automation-service, and st-gateway (`/api/st-gateway/health`
+`/api/<service>/v1/*` pattern, for each of navigation-service, market-service,
+agent-service, fleet-service, automation-service, and st-gateway (`/api/st-gateway/health`
 — note st-gateway itself has no `/v1` pattern, since it isn't versioned the
 way the others are).
+
+market-service's health answer also names its store:
+`{"status":"ok","store":"up"}` or `"down"`, always 200. The dashboard's
+"Market" entry reads only the status code, so it shows up while the store is
+down; read the `store` field to check Atlas. In production its public paths are
+`/api/market/v1/*` and `/api/market/health` (CloudFront, then Caddy's
+`/api/market/*`).
 
 ai-service is in `SERVICE_DEFINITIONS` but has no production URL to point at —
 it isn't deployed (see "Deployment gaps" above). `probeableServices` drops any
