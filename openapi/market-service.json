@@ -37,6 +37,75 @@
         ]
       }
     },
+    "/api/market/v1/systems/{systemSymbol}/goods/{goodSymbol}/history": {
+      "get": {
+        "description": "Stored data only, for everybody: never a game call. For each market: its last point before `from` (the price in force at the start), then its points from `from` to `to`, oldest first. The window holds the newest 2000 points at most over all markets, and `truncated` says whether older ones were left out. Markets are sorted by waypoint symbol; one with no point up to `to` is left out.",
+        "operationId": "systemPriceHistory",
+        "parameters": [
+          {
+            "description": "System symbol, e.g. X1-FQ86",
+            "in": "path",
+            "name": "systemSymbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Trade good symbol, e.g. FUEL",
+            "in": "path",
+            "name": "goodSymbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of the window, ISO-8601 instant; default 24 hours before `to`",
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "End of the window, ISO-8601 instant; default now",
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemPriceHistory"
+                }
+              }
+            },
+            "description": "The history"
+          },
+          "400": {
+            "description": "Malformed system or good symbol, or window"
+          },
+          "401": {
+            "description": "auth-service says a presented token is not active"
+          },
+          "503": {
+            "description": "The store or auth-service is unavailable"
+          }
+        },
+        "summary": "The price history of a good across a system's markets",
+        "tags": [
+          "Market"
+        ]
+      }
+    },
     "/api/market/v1/systems/{systemSymbol}/markets": {
       "get": {
         "description": "Stored data only, for everybody: never a game call. Sorted by waypoint symbol; empty when nothing is stored.",
@@ -74,6 +143,57 @@
           }
         },
         "summary": "Every stored market of a system",
+        "tags": [
+          "Market"
+        ]
+      }
+    },
+    "/api/market/v1/waypoints/{symbol}/goods/{goodSymbol}/history": {
+      "get": {
+        "description": "Stored data only, for everybody: never a game call. A point is written when a price changed, and points are kept until the game resets. Oldest first; the newest 1000 at most, and `truncated` says whether older ones were left out. `lastSeenAt` is when the stored current price was read, absent when none is stored. Empty when nothing is stored.",
+        "operationId": "priceHistory",
+        "parameters": [
+          {
+            "description": "Waypoint symbol, e.g. X1-FQ86-B29",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Trade good symbol, e.g. FUEL",
+            "in": "path",
+            "name": "goodSymbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceHistory"
+                }
+              }
+            },
+            "description": "The history"
+          },
+          "400": {
+            "description": "Malformed waypoint or good symbol"
+          },
+          "401": {
+            "description": "auth-service says a presented token is not active"
+          },
+          "503": {
+            "description": "The store or auth-service is unavailable"
+          }
+        },
+        "summary": "The price history of a good at a market",
         "tags": [
           "Market"
         ]
@@ -256,6 +376,80 @@
           "type"
         ]
       },
+      "PriceHistory": {
+        "type": "object",
+        "properties": {
+          "goodSymbol": {
+            "type": "string"
+          },
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PricePoint"
+            }
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "waypointSymbol": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "goodSymbol",
+          "points",
+          "truncated",
+          "waypointSymbol"
+        ]
+      },
+      "PricePoint": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "purchasePrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellPrice": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "at",
+          "purchasePrice",
+          "sellPrice"
+        ]
+      },
+      "PriceSeries": {
+        "type": "object",
+        "properties": {
+          "lastSeenAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PricePoint"
+            }
+          },
+          "waypointSymbol": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "points",
+          "waypointSymbol"
+        ]
+      },
       "SystemMarkets": {
         "type": "object",
         "properties": {
@@ -272,6 +466,42 @@
         "required": [
           "markets",
           "systemSymbol"
+        ]
+      },
+      "SystemPriceHistory": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "goodSymbol": {
+            "type": "string"
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceSeries"
+            }
+          },
+          "systemSymbol": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "from",
+          "goodSymbol",
+          "markets",
+          "systemSymbol",
+          "to",
+          "truncated"
         ]
       },
       "TradeGood": {
