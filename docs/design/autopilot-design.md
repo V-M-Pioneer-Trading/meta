@@ -144,7 +144,7 @@ Rejected:
 
 *Owner decision, 2026-12-20 (meta#44); built in meta#198.*
 
-The autopilot drives every ship of agent-service's stored copy that is not in manual control, not one configured ship (`MINING_SHIP_SYMBOL` is gone from the code). A ship with no task is in the **idle pool**; on each tick the planner gives every pool ship a kind of work the stored ship can do, or leaves it in the pool. There are no targets, ceilings or shares per kind of work, no ship cap and no rate knob: when the gateway's budget is short, ships wait in its queue (decision 3), and manual control keeps its higher lane.
+The autopilot drives every ship of agent-service's stored copy that is not in manual control, not one configured ship (the single-ship setting is gone from the code). A ship with no task is in the **idle pool**; on each tick the planner gives every pool ship a kind of work the stored ship can do, or leaves it in the pool. There are no targets, ceilings or shares per kind of work, no ship cap and no rate knob: when the gateway's budget is short, ships wait in its queue (decision 3), and manual control keeps its higher lane.
 
 - **One loop, ships in turn.** One tick walks the ships ordered by symbol, at most one action per ship; abort, a switch to shadow or a stop ends the walk before the next ship, and a paused ship only finishes the step it has under way.
 - **No game call for any of it.** The ship list and each ship's state come from the stored copy (ADR 0005); a ship outside a charted system is not planned (the autopilot never walks a system).

@@ -25,9 +25,8 @@ spacetraders/
 ```
 
 Copy `.env.example` to `.env` (same directory as `docker-compose.yml`) and
-fill in `MINING_SHIP_SYMBOL` and `OPENAI_API_KEY` — both are required by
-automation-service/ai-service respectively, with no sensible compose-level
-default. Compose loads `.env` automatically.
+fill in `OPENAI_API_KEY`: ai-service requires it, and it has no sensible
+compose-level default. Compose loads `.env` automatically.
 
 From `meta/`:
 
