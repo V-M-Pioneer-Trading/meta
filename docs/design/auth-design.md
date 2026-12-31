@@ -1038,7 +1038,7 @@ driving the fleet, and one an analyst account could reasonably hold without
 being able to arm the autopilot. It is deliberately **not implied** by
 `fleet:control`: `requireScope` everywhere in the fleet means "carries this
 literal", and a superset rule would be a second place authorization lives.
-The operator account simply carries all three.
+The operator account simply carries all three. *Dated 2026-12-31 (meta#589, the operator's decision of that day): one route is the exception, the construction site refresh (`POST …/waypoints/{symbol}/construction/refresh`). It takes `universe:refresh` or `fleet:control`, so the autopilot can keep the site it has ships on current. The route names both; `fleet:control` still does not imply `universe:refresh`, and no other route changes.*
 
 *Dated 2026-09-30: five, once
 [decision 22](#22-auth-service-mints-every-machine-token) adds `events:write`
@@ -1514,8 +1514,8 @@ and this decision removes it.
   `planner:advise`; a machine caller stays fenced to `policy` knobs by `kind`
   exactly as before. **One literal per route, as decision 20 requires**:
   `fleet:control` does not imply either new scope, there is no "either
-  scope" rule at the route, and `requireScope` in every client keeps taking
-  one string. The operator keeps using the planner routes by carrying the
+  scope" rule at the route (*one exception since 2026-12-31, meta#589, see decision 20*), and `requireScope` in every client keeps taking
+  one string (*since 2026-12-31 the two Java copies take a list, for that one route*). The operator keeps using the planner routes by carrying the
   new scopes in Clerk `public_metadata`, the manual step decision 20 already
   established for `universe:refresh`, and the dev keypair's default token
   gains them so local development needs no change. automation-service's
