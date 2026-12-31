@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · Overview · Construction as a system project</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;box-sizing:border-box;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">SY-PZ26</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<button style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button><div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>41,200 cr/h</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>3 · 2 supervisor · 1 nobody</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="ZI1-Autopilot-Status.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span>
+<span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">175,000</span></span>
+<span style="color:#9a9aa5">Faction <span style="color:#f5f6fa;font-weight:600">Cosmic</span></span>
+<span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">2</span></span>
+</div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#f5f6fa;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="ZH1-Fleet-Table-Card.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Fleet</span></a><a href="ZI1-Autopilot-Status.dc.html" aria-current="false" style="height:44px;flex:none;background:#ff9966;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Autopilot</span></a><a href="ZJ1-Trading.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Trading</span></a><a href="ZG1-Contracts-List-Card.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">OV-0064</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+
+<div style="display:flex;align-items:center;height:44px;gap:14px;background:#15151c;border-radius:22px;padding:0 6px 0 6px;flex:none;white-space:nowrap"><a href="Z1b-LCARS-Overview-Galaxy.dc.html" style="height:32px;padding:0 14px;border-radius:16px;background:#7788ff;color:#000;font-weight:700;display:flex;align-items:center;text-decoration:none">‹ Back to galaxy</a><span style="font-size:19px;font-weight:700;color:#ff9900">X1-BQ73</span><span style="font-size:13px;color:#9a9aa5">27 markets · 2 ships</span><span style="background:#ffcc33;color:#000;font-size:11px;font-weight:700;padding:1px 8px">Example · numbers invented</span><span style="flex:1"></span><button onClick="{{openTab}}" style="height:32px;padding:0 14px;background:#0c0c10;display:flex;align-items:center;gap:10px;color:#f5f6fa"><span style="font-size:12px;color:#9a9aa5">Construction</span><b>Jump gate · {{pct}} %</b><span style="width:90px;height:6px;background:#22222c;display:block"><span style="display:block;height:6px;width:{{pct}}%;background:#ffbb88"></span></span><span style="font-size:12px;color:{{shipsCol}};font-weight:700">{{shipsWord}}</span></button></div>
+<div style="flex:1;min-height:0;display:flex;gap:16px">
+<div style="flex:1;min-width:0;position:relative;background:radial-gradient(circle at 50% 50%,#10121c 0%,#05060a 60%,#000 100%);overflow:hidden">
+<span style="position:absolute;left:12px;top:10px;font-size:12px;color:#9a9aa5">The system map, as on Overview · drawn as marks in this mock</span>
+<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#ffe9a8;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px"></span></div>
+<div style="position:absolute;left:38%;top:40%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#c98a4b;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">A1</span></div><div style="position:absolute;left:44%;top:58%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#8aa0b8;box-shadow:0 0 0 2px #03040a,0 0 0 {{ringA2}}px #33cc99;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">A2</span><span style="display:{{showA2}};font-size:11px;font-weight:700;color:#000;background:#33cc99;padding:0 5px;white-space:nowrap">{{sellWord}}</span></div><div style="position:absolute;left:62%;top:36%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#d9b36a;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">C44</span></div><div style="position:absolute;left:30%;top:62%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#4bb3c9;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">F51</span></div><div style="position:absolute;left:66%;top:62%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#8a8f99;box-shadow:0 0 0 2px #03040a,0 0 0 {{ringH58}}px #33cc99;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">H58</span><span style="display:{{showH58}};font-size:11px;font-weight:700;color:#000;background:#33cc99;padding:0 5px;white-space:nowrap">{{sellWord}}</span></div><div style="position:absolute;left:56%;top:70%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#b5553a;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">K91</span></div><div style="position:absolute;left:24%;top:34%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#77706a;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">B7</span></div>
+<div style="position:absolute;left:72%;top:80%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><span style="width:14px;height:14px;border-radius:50%;background:#55556a;box-shadow:0 0 0 2px #03040a,0 0 0 4px #ffbb88;"></span><span style="font-size:11px;color:#c9c9d2;background:rgba(3,4,10,.7);padding:0 4px">I61 · jump gate</span><span style="font-size:11px;color:#ffbb88;font-weight:700">Under construction · {{pct}} %</span></div>
+<div style="position:absolute;left:12px;bottom:10px;display:flex;gap:3px;border-radius:14px;overflow:hidden"><span style="height:28px;padding:0 12px;background:#7788ff;color:#000;font-weight:700;display:flex;align-items:center">−</span><span style="height:28px;padding:0 12px;background:#22264a;color:#f5f6fa;font-weight:700;display:flex;align-items:center">System</span><span style="height:28px;padding:0 12px;background:#7788ff;color:#000;font-weight:700;display:flex;align-items:center">+</span></div>
+</div>
+<div style="width:450px;flex:none;display:flex;flex-direction:column;gap:8px;min-height:0;margin-right:8px">
+<div style="display:flex;gap:3px;border-radius:14px;overflow:hidden;align-self:flex-start;flex:none"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height:28px;padding:0 9px;background:{{t.bg}};color:{{t.col}};font-weight:700;font-size:11px;white-space:nowrap">{{t.label}}</button></sc-for></div>
+<sc-if value="{{isCon}}" hint-placeholder-val="{{ true }}"><section style="position:relative;border-left:12px solid #ffbb88;border-top:5px solid #ffbb88;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;min-height:0;display:flex;flex-direction:column"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:15px;line-height:20px;font-weight:700;color:#ffbb88;white-space:nowrap">Construction</span><div style="display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="flex:1;font-size:20px;font-weight:700">Jump gate · I61</span><b style="font-size:18px;color:#ffbb88">{{pct}} %</b></div>
+<span style="font-size:13px;line-height:18px;color:#c9c9d2;text-transform:none;letter-spacing:.02em">When it is built, ships leave this system by jump. Until then only a ship with a warp drive gets out.</span>
+<div style="display:flex;flex-direction:column;gap:6px;background:#0c0c10;padding:10px 12px"><div style="display:flex;align-items:center;gap:10px"><span style="flex:1;font-weight:700;font-size:14px">Ships that work on it</span><div style="display:flex;gap:3px;border-radius:14px;overflow:hidden"><sc-for list="{{counts}}" as="v" hint-placeholder-count="5"><button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="width:38px;height:28px;background:{{v.bg}};color:{{v.col}};font-weight:700;font-size:13px">{{v.label}}</button></sc-for></div></div><span style="font-size:12px;line-height:16px;color:#9a9aa5;text-transform:none;letter-spacing:.02em">{{countNote}}</span>
+<sc-for list="{{crew}}" as="c" hint-placeholder-count="2"><a href="ZE1-Ship-Full.dc.html" style="display:flex;gap:10px;align-items:baseline;text-decoration:none;font-size:13px"><b style="color:#ffbb88">{{c.n}}</b><span style="color:#c9c9d2;text-transform:none;letter-spacing:.02em">{{c.s}}</span></a></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:#9a9aa5">What it still needs · click one to see its sellers on the map</span><sc-for list="{{mats}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="display:flex;flex-direction:column;gap:5px;padding:9px 12px;background:{{m.bg}};border-left:4px solid {{m.edge}};text-align:left;color:#f5f6fa"><span style="display:flex;align-items:baseline;gap:10px"><b style="flex:1;font-size:15px">{{m.g}}</b><span style="font-size:13px">{{m.have}} of {{m.need}}</span></span><span style="height:6px;background:#22222c;display:block"><span style="display:block;height:6px;width:{{m.pct}}%;background:#ffbb88"></span></span><span style="font-size:12px;line-height:16px;color:{{m.sc}};text-transform:none;letter-spacing:.02em">{{m.state}}</span><sc-if value="{{m.on}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:16px;color:#9a9aa5;text-transform:none;letter-spacing:.02em">{{m.more}}</span></sc-if></button></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid #22222c;padding-top:8px"><div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#9a9aa5">To finish</span><b>at least 311,000 cr</b></div><span style="font-size:12px;line-height:17px;color:#c9c9d2;text-transform:none;letter-spacing:.02em">For two of the three materials, at the prices stored now; a price rises while we buy, so this is the least it costs. Quantum stabilizers are not in it: no seller is known.</span><div style="display:flex;justify-content:space-between;font-size:14px;margin-top:2px"><span style="color:#9a9aa5">{{etaK}}</span><b style="color:{{etaC}}">{{etaV}}</b></div><span style="font-size:12px;line-height:17px;color:#9a9aa5;text-transform:none;letter-spacing:.02em">{{paceNote}} Reset in 5 d 12 h. Only the reserve floor (50,000 cr) limits what is spent.</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#9a9aa5"><span style="text-transform:none;letter-spacing:.02em">Site read 12 min ago</span><button style="height:26px;padding:0 12px;border-radius:13px;background:#22222c;color:#f5f6fa;font-weight:700;font-size:12px">Read again</button></div>
+</div></section></sc-if>
+<sc-if value="{{isOther}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#9a9aa5;text-transform:none;letter-spacing:.02em;padding:16px">This tab is as on the Overview board. The proposal is the Construction tab.</span></sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = { lcOpen: false, lcMode: 'armed', tab: 'con', n: 2, mat: 0 };
+renderVals() { return Object.assign(lcVals(this), this.rv()); }
+rv() {
+const self = this, S = this.state;
+const M = [['Fab mats', 1600, 4000, 'A2', 'Sold at A2 (moon) · 96 cr · price read 9 min ago · at least 230,000 cr for the rest', 'Made at A2 from iron and quartz sand.', 'ok'], ['Advanced circuitry', 220, 400, 'H58', 'Sold at H58 (moon) · 450 cr · price read 41 min ago · at least 81,000 cr for the rest', 'Made at H58 from electronics and microprocessors.', 'ok'], ['Quantum stabilizers', 0, 1, '', 'No seller found in this system · 4 markets not read yet', 'Made from platinum and advanced circuitry. Nobody brings it until a seller is known: the autopilot leaves it out.', 'none']];
+const pct = Math.round((1600 + 220) / (4000 + 400 + 1) * 100);
+const m = M[S.mat];
+const crewAll = [['Radomsky-12', 'buying fab mats at A2 · 60 of 80 aboard'], ['Radomsky-17', 'under way to I61 · 40 fab mats'], ['Radomsky-23', 'flying to A2'], ['Radomsky-30', 'flying to H58'], ['Radomsky-41', 'waits at A2: the market has no more now']];
+const eta = ['Brought in the last 6 h', '320 fab mats · 40 circuitry'];
+return { pct: pct,
+  shipsWord: S.n === 0 ? 'off' : S.n + (S.n === 1 ? ' ship' : ' ships'), shipsCol: S.n === 0 ? '#9a9aa5' : '#33cc99', openTab: function () { self.setState({ tab: 'con' }); },
+  tabs: [['act', 'Activity'], ['prob', 'Problems · 1'], ['ships', 'Ships 2'], ['wp', 'Waypoints'], ['con', 'Construction']].map(function (t) { const on = S.tab === t[0]; return { label: t[1], on: on, bg: on ? '#ffbb88' : '#3a2d22', col: on ? '#000' : '#ffbb88', pick: function () { self.setState({ tab: t[0] }); } }; }),
+  isCon: S.tab === 'con', isOther: S.tab !== 'con',
+  counts: [0, 1, 2, 3, 5].map(function (v) { const on = S.n === v; return { label: '' + v, on: on, bg: on ? '#ffbb88' : '#3a2d22', col: on ? '#000' : '#ffbb88', pick: function () { self.setState({ n: v }); } }; }),
+  countNote: S.n === 0 ? '0 is off: the autopilot brings nothing. You can still supply by hand: buy in Cargo, fly here, Supply.' : 'The autopilot picks them: free ships first, then the ones that earn least. They buy, fly here and supply, until you lower the number or nothing is left to bring.',
+  crew: crewAll.slice(0, S.n).map(function (c) { return { n: c[0], s: c[1] }; }),
+  mats: M.map(function (x, i) { const on = S.mat === i; return { g: x[0], have: x[1].toLocaleString('en-US'), need: x[2].toLocaleString('en-US'), pct: Math.round(x[1] / x[2] * 100), state: x[4], sc: x[6] === 'ok' ? '#c9c9d2' : '#ffcc33', more: x[5], on: on, bg: on ? '#3a2d22' : '#15151c', edge: on ? '#ffbb88' : 'transparent', pick: function () { self.setState({ mat: i }); } }; }),
+  etaK: eta[0], etaV: eta[1], paceNote: S.n === 0 ? 'No ship works on it now, so nothing more arrives.' : 'At this pace the fab mats take about 1.9 days more: measured, not forecast.', etaC: '#f5f6fa',
+  ringA2: m[3] === 'A2' ? 4 : 2, ringH58: m[3] === 'H58' ? 4 : 2, showA2: m[3] === 'A2' ? 'inline' : 'none', showH58: m[3] === 'H58' ? 'inline' : 'none', sellWord: 'sells ' + m[0].toLowerCase() };
+}
+}
+</script>
+</body>
+</html>
