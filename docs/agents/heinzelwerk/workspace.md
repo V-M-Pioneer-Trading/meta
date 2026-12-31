@@ -4,7 +4,7 @@ This repo is the **tickets repo** of a multi-repo workspace. Mode rules live in 
 
 - **Tickets**: V-M-Pioneer-Trading/meta, the source of truth for the workspace: tickets, this file, `GLOSSARY-MAP.md`, workspace-wide ADRs, learnings
 - **Autonomy**: full (see each repo's `team.md`)
-- **Integration** (validator runs it across all touched repos on the shared branch name): `docker compose up --build` from `meta/` with all siblings checked out (`README.md:53-56`, `docker-compose.yml:1`) (unverified: Docker daemon not running locally, `docker info` fails 2026-10-29). Also builds parked `../ai-service` (`docker-compose.yml:242`); `MINING_SHIP_SYMBOL` and `OPENAI_API_KEY` have no default (`.env.example:6,9`)
+- **Integration** (validator runs it across all touched repos on the shared branch name): `docker compose up --build` from `meta/` with all siblings checked out (`README.md:53-56`, `docker-compose.yml:1`) (unverified: Docker daemon not running locally, `docker info` fails 2026-10-29). Also builds parked `../ai-service` (`docker-compose.yml:244`); `OPENAI_API_KEY` has no default (`.env.example:5`)
 
 ## Repos
 
