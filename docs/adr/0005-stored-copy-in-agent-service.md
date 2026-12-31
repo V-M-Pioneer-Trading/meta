@@ -4,6 +4,8 @@ The agent, the ships and the contracts are kept in a **stored copy** in agent-se
 
 agent-service never calls the game by itself. automation-service's 60 s check is the one thing that starts a reconcile: once after each agent-service start, then every `reconcile.intervalMinutes` (an operator-only `alert` knob, default 5, 0 = off), with backoff after a failure. The operator's button calls `POST /copy/reconcile` directly. This supersedes the row "agent-service reads (agent, ships, contracts) | live" of auth-design decision 3. ADR 0002 still holds for actions and reconciles.
 
+*Amended 2026-12-31 (meta#415):* agent-service now starts one kind of reconcile by itself. It reads the game's reset date from auth-service's status at start and every 60 s once the copy has been loaded. A later date than the one the copy was stored under empties the copy and starts a reconcile at once, which is a first load and records no difference. Every other reconcile is started as described above.
+
 ## Considered Options
 
 1. A store behind st-gateway, in memory. It sees every answer straight from the game, so no answer can get lost on the way to the copy. Lost because the copy would vanish with every gateway restart, a persisted variant needs infra, about 25 SpaceTraders merge rules would sit inside the rate-budget proxy that every `/proxy` caller shares, and the button, the status read and the anomaly pull would need new routes or a new service link.
