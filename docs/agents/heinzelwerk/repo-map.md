@@ -20,6 +20,7 @@ Verified against cd0b1eb 2026-10-29.
 - `fixtures/introspection.json` v7, sha256 `95cb78d8…cda2b`, 56 calling-service + 19 gateway cases (`fixtures/introspection.json:3`, `../st-gateway/src/__tests__/fixtures/SOURCE.txt:7-10`) (verified 2026-10-29 @ cd0b1eb: `sha256sum`)
 - Only file marked `-text`; CRLF would break every consumer's sha pin (`fixtures/introspection.json`, `.gitattributes:10`)
 - Vendored with pin at meta f226e5f: auth-service `../auth-service/contract/fixtures/SOURCE.txt:5-7`, navigation-service `../navigation-service/src/test/resources/introspection/SOURCE.txt:5-7`, st-gateway `../st-gateway/src/__tests__/fixtures/SOURCE.txt:4-5,10`, clerk-client `../ts-introspection-client/test/fixtures/SOURCE:4-5,10`
+- market-service vendors both fixtures: `../market-service/src/test/resources/introspection/SOURCE.txt`, `../market-service/src/test/resources/gateway-errors.json`
 - Second pins in code: `../navigation-service/src/test/java/de/vnm/navigation/introspection/web/IntrospectionConformanceTest.java:72`, `../st-gateway/src/__tests__/lane.conformance.test.ts:30`, `../ts-introspection-client/test/conformance.test.ts:69-71`
 - agent-, fleet-, automation-service, st-gateway get it via clerk-client 2.0.1 tarball, no copy (`../agent-service/package.json:24`, `../fleet-service/package.json:20`, `../automation-service/package.json:19`, `../st-gateway/package.json:18`)
 - `$comment` still says "NOT SHIPPED" and calls agent-service Go: stale (`fixtures/introspection.json:2`)
@@ -28,8 +29,8 @@ Verified against cd0b1eb 2026-10-29.
 - fleet-service and navigation-service copies: no pin file, docs say "verbatim" (`../fleet-service/src/__tests__/gatewayErrorConformance.test.ts:6-7`, `../navigation-service/src/test/java/de/vnm/navigation/client/GatewayErrorConformanceTest.java:33-34`)
 
 ## OpenAPI
-- `openapi/{agent,auth,automation,fleet,navigation}-service.json`; st-gateway publishes none (#102) (`openapi/README.md:12-26`)
-- Callers `uses: …/openapi-sync.yml@main`, spec-path `openapi.json`: `../agent-service/.github/workflows/container.yml:361`, `../auth-service/.github/workflows/container.yml:328`, `../fleet-service/.github/workflows/container.yml:249`, `../navigation-service/.github/workflows/container.yml:256`
+- `openapi/{agent,auth,automation,fleet,market,navigation}-service.json`; st-gateway publishes none (#102) (`openapi/README.md:12-26`)
+- Callers `uses: …/openapi-sync.yml@main`, spec-path `openapi.json`: `../agent-service/.github/workflows/container.yml:361`, `../auth-service/.github/workflows/container.yml:328`, `../fleet-service/.github/workflows/container.yml:249`, `../navigation-service/.github/workflows/container.yml:256`, `../market-service/.github/workflows/container.yml:256`
 - New service = PR there plus PR here adding it to `SERVICES` (`openapi/README.md:23-25`, `scripts/validate-openapi.mjs:27`)
 
 ## openapi-sync.yml (reusable workflow)
@@ -42,7 +43,7 @@ Verified against cd0b1eb 2026-10-29.
 
 ## Local stack (docker-compose.yml)
 - Project `spacetraders` (`docker-compose.yml:1`); up from `meta/` with all siblings checked out: `docker compose up --build` (`README.md:53-56`, `docs/operations.md:30-34`)
-- Host ports: st-gateway 3002 (`docker-compose.yml:9`), mysql 3306 (`:35`), agent-service 8080→80 (`:54`), navigation-service 8081→8080 (`:82`), fleet-service 3001 (`:104`), auth-service 8082→80 (`:126`), automation-postgres 5432 (`:184`), automation-service 3003 (`:202`), ai-service 3004 (`:243`)
+- Host ports: st-gateway 3002 (`docker-compose.yml:9`), mysql 3306 (`:35`), agent-service 8080→80 (`:54`), navigation-service 8081→8080 (`:82`), fleet-service 3001 (`:104`), auth-service 8082→80 (`:126`), automation-postgres 5432 (`:184`), automation-service 3003 (`:202`), ai-service 3004 (`:243`), market-mongo 27017 (shared MongoDB), market-service 3006
 - Builds `../<service>` incl. parked ai-service (`docker-compose.yml:242`); no command-interface: `npm run dev` there (`README.md:59-60`)
 - `MINING_SHIP_SYMBOL`, `OPENAI_API_KEY` have no default (`.env.example:6,9`, `docker-compose.yml:213,255`)
 - auth-service gets dev public key, dev M2M signing key, `./dev-keys` mounted read-only (`docker-compose.yml:139,161,171`)

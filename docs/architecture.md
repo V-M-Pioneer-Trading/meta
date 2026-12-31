@@ -19,14 +19,14 @@ top as a monitor**. Coded algorithms handle routing, pricing, and scheduling. An
 AI supervisor watches health metrics and nudges parameters when things drift —
 but it is never in the hot loop, and the fleet keeps running when it's down.
 
-## Why there are nine services
+## Why there are ten services
 
 Because the split is the exercise, not because the workload needs it.
 
 One ship mining one system at two requests per second is comfortably a single
-process — probably a single file. Nine services — seven backends counting the
+process — probably a single file. Ten services — eight backends counting the
 rate gateway and the credential holder, plus the dashboard and the MCP server —
-and four datastores exist here to work through service boundaries, a shared
+and five datastores exist here to work through service boundaries, a shared
 global rate budget, per-service persistence choices, and an AI component fenced
 off from the deterministic core. Those are the problems worth practising on, and
 they're only real when the boundaries are real.
@@ -50,6 +50,7 @@ graph TD
     AI["ai-service<br/>(OpenAI supervisor)"]
     AUTO["automation-service<br/>(deterministic autopilot engine)"]
     NAV["navigation-service<br/>(waypoints, markets, shipyards)"]
+    MKT["market-service<br/>(market prices)"]
     AGENT["agent-service<br/>(agent, ships, contracts, transactions)"]
     FLEET["fleet-service<br/>(ship actions)"]
     GW["st-gateway<br/>(global rate budget)"]
@@ -58,6 +59,7 @@ graph TD
     MCP["spacetraders-mcp-server<br/>(interactive operator tools)"]
 
     UI --> NAV
+    UI -- "health only" --> MKT
     UI --> AGENT
     UI --> FLEET
     UI --> AUTO
@@ -68,6 +70,7 @@ graph TD
     AI -- "knobs / replan / rationale" --> AUTO
     MCP --> AUTO
     NAV --> GW
+    MKT --> GW
     AGENT --> GW
     FLEET --> GW
     GW -- "agent token" --> AUTH
@@ -84,6 +87,7 @@ token (see [below](#exactly-one-service-stores-the-game-token)).
 | Service | Stack | Role |
 |---|---|---|
 | [navigation-service](https://github.com/V-M-Pioneer-Trading/navigation-service) | Java 21 / Spring Boot / SQLite | Read-and-cache layer for universe data: waypoints, systems, market prices, shipyards |
+| [market-service](https://github.com/V-M-Pioneer-Trading/market-service) | Java 21 / Spring Boot / MongoDB Atlas | Market prices, stored and served under `/api/market/v1`; no service or dashboard view reads them yet. Price history and trade opportunities are not built |
 | [agent-service](https://github.com/V-M-Pioneer-Trading/agent-service) | Node/TypeScript / MySQL | Agent profile, ship list, contracts (read + accept/fulfill), contract delivery history, ship/cargo purchases and cargo sells, transaction history |
 | [fleet-service](https://github.com/V-M-Pioneer-Trading/fleet-service) | Node/TypeScript | All ship *actions*: orbit, dock, navigate, extract, survey, refuel, deliver. Stateless |
 | [st-gateway](https://github.com/V-M-Pioneer-Trading/st-gateway) | Node/TypeScript | The only door to the SpaceTraders API: one global rate budget, priority queueing, centralized retries |
@@ -102,7 +106,9 @@ The split follows the shape of the game itself:
 - **Reads about the universe** (waypoints, markets, shipyards) live in
   navigation-service, because they benefit from caching — a waypoint's position
   never changes, so it's fetched once and kept forever; market prices get a
-  short TTL instead.
+  short TTL instead. Everything about markets that changes is to move to
+  market-service, which never decides where a ship flies; today every reader
+  still asks navigation-service.
 - **Reads about you** (agent, ships, contracts) live in agent-service, which
   also owns the gameplay bookkeeping the game API doesn't provide itself: a
   history of contract deliveries, and — since these are the actions that spend
@@ -129,7 +135,7 @@ The split follows the shape of the game itself:
 auth-service holds the SpaceTraders account and agent tokens (persisted, so the
 fleet recovers unattended across a universe reset), and st-gateway fetches the
 agent token from it and injects it on every upstream call. Nothing else —
-not the browser, not automation-service, not the three domain services — ever
+not the browser, not automation-service, not the domain services — ever
 sees a game credential. Arming the autopilot is a statement of intent
 (`{ mode }`), not a hand-over of a token.
 
@@ -153,13 +159,13 @@ for the mechanics.
 
 ### Clients relay the gateway's verdict rather than re-deciding it
 
-The three services that call SpaceTraders do so through st-gateway, which has
-already decided what went wrong — it is the only one that talked to the game,
+agent-, fleet-, navigation- and market-service call SpaceTraders through
+st-gateway, which has already decided what went wrong — it is the only one that talked to the game,
 and the only one that can see whether a credential exists. A client classifies
 exactly one condition, "the gateway did not answer me", and relays everything
 else with the gateway's own status, message and error code.
 
-They had drifted into three different answers for the same condition. The one
+The first three had drifted into three different answers for the same condition. The one
 that costs real information: navigation-service collapsed every upstream 5xx to
 a 502, discarding the body with it — including the one sentence that says a
 credential is missing and an operator must act rather than wait. The rule and
@@ -224,7 +230,8 @@ debugged deterministically.
 ### Per-service persistence, chosen per job
 
 Each service picks the smallest storage that fits: SQLite for
-navigation-service's cache (single-writer, read-heavy), MySQL for
+navigation-service's cache (single-writer, read-heavy), MongoDB Atlas for
+market-service's prices ([ADR 0009](adr/0009-mongodb-atlas-one-service-at-a-time.md)), MySQL for
 agent-service's delivery and transaction history, Postgres for automation-service's task
 state/event log/knobs, SQLite again for auth-service's handful of credential
 rows, and no database at all for fleet-service, st-gateway,
@@ -257,8 +264,8 @@ Dijkstra rather than BFS).
 
 Where things stand today:
 
-- **Merged, deployed, and working**: the six backends on the production host —
-  navigation, agent, fleet, automation, st-gateway and auth-service — and the
+- **Merged, deployed, and working**: the seven backends on the production host —
+  navigation, market, agent, fleet, automation, st-gateway and auth-service — and the
   dashboard in front of them; the full single-ship autopilot loop (mining,
   contracts, scouting), shadow mode, anomaly detection, metrics, classified
   knobs calibrated from observation, the decision replay tool, and the dashboard

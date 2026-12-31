@@ -1323,8 +1323,9 @@ languages cannot be held to a prose specification.
   Packages demands a token even for public packages, which breaks the Docker
   builds. Built output is never committed: `dist/` is ignored, and `prepack`
   builds it into the tarball.
-- **One Java implementation** (navigation-service). One consumer and nothing
-  to share; a package would be ceremony.
+- **Java: a copy per service, no package** (navigation-service, and
+  market-service since meta#479). Its client is a copy of navigation-service's
+  rather than a shared package, and the fixture binds both.
 - **[`fixtures/introspection.json`](../../fixtures/introspection.json) binds
   both.** Service suites stop signing tokens and stand up a stub center
   instead. Ephemeral keypairs remain only in auth-service's own tests, which is
