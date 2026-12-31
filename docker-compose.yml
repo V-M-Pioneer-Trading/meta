@@ -58,6 +58,8 @@ services:
       MYSQL_USER: user
       MYSQL_PASSWORD: pass
       MYSQL_DATABASE: vnm-agent-db
+      # The history (meta#573); MySQL still holds the stored copy, the ledger and the rank.
+      MONGODB_URI: mongodb://market-mongo:27017/?directConnection=true
       CORS_ALLOWED_ORIGIN: http://localhost:3000
       ST_GATEWAY_URL: http://st-gateway:3002
       AUTOMATION_SERVICE_URL: http://automation-service:3003/api/automation/v1
@@ -70,6 +72,8 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+      market-mongo:
+        condition: service_started
       st-gateway:
         condition: service_started
       auth-service:
@@ -257,14 +261,24 @@ services:
     depends_on:
       - automation-service
 
-  # market-service keeps its data in a MongoDB of its own (production: Atlas).
+  # The one MongoDB of the stack, each service in a database of its own (production: one Atlas cluster, meta#570):
+  # market-service (`market`) and agent-service (`agent`, its history). A one-node replica set, which transactions need.
+  # The healthcheck initiates it once, on a new volume or on one a plain mongod wrote. The name and the volume are from
+  # when only market-service used it; a rename would leave the old container holding port 27017.
+  # From the host: mongodb://localhost:27017/?directConnection=true (the member's name only resolves in compose).
   market-mongo:
     restart: always
     image: mongo:8.0
+    command: ["--replSet", "rs0"]
     ports:
       - "27017:27017"
     volumes:
       - market_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'market-mongo:27017'}]}) }; if (!db.hello().isWritablePrimary) quit(1)"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
 
   # No depends_on in either direction: the service starts and stays up without
   # its store and says so in /health, and no other service calls it.
