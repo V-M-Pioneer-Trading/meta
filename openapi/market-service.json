@@ -37,6 +37,57 @@
         ]
       }
     },
+    "/api/market/v1/goods/{goodSymbol}/supply-chain": {
+      "get": {
+        "description": "Stored data only, for everybody: never a game call. `goods` is the asked good first, then everything it is made from, step by step down to goods nothing is made from, each once; `madeFrom` is empty for such a raw good. `usedFor` is what is made directly from the asked good. While no chain is stored `known` is false, `madeFrom` and `usedFor` are absent: not known yet, which is not raw. With `system`, every good lists the waypoints of that system whose stored market exports and imports it; a market that is not stored (`marketsStored` counts those that are) may trade it too. No prices.",
+        "operationId": "supplyChain",
+        "parameters": [
+          {
+            "description": "Trade good symbol, e.g. FAB_MATS",
+            "in": "path",
+            "name": "goodSymbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "System symbol, e.g. X1-FQ86: adds where each good is traded there",
+            "in": "query",
+            "name": "system",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplyChain"
+                }
+              }
+            },
+            "description": "The chain"
+          },
+          "400": {
+            "description": "Malformed good or system symbol"
+          },
+          "401": {
+            "description": "auth-service says a presented token is not active"
+          },
+          "503": {
+            "description": "The store or auth-service is unavailable"
+          }
+        },
+        "summary": "What a good is made from and what it is used for",
+        "tags": [
+          "Market"
+        ]
+      }
+    },
     "/api/market/v1/systems/{systemSymbol}/goods/{goodSymbol}/history": {
       "get": {
         "description": "Stored data only, for everybody: never a game call. For each market: its last point before `from` (the price in force at the start), then its points from `from` to `to`, oldest first. The window holds the newest 2000 points at most over all markets, and `truncated` says whether older ones were left out; the answer's `from` is then the time of the oldest kept one, and each market's price in force there is given. Markets are sorted by waypoint symbol; one with no point up to `to` is left out.",
@@ -559,6 +610,74 @@
         "required": [
           "points",
           "waypointSymbol"
+        ]
+      },
+      "SupplyChain": {
+        "type": "object",
+        "properties": {
+          "goodSymbol": {
+            "type": "string"
+          },
+          "goods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplyChainGood"
+            }
+          },
+          "known": {
+            "type": "boolean"
+          },
+          "marketsStored": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "systemSymbol": {
+            "type": "string"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "usedFor": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplyChainGood"
+            }
+          }
+        },
+        "required": [
+          "goodSymbol",
+          "goods",
+          "known",
+          "truncated"
+        ]
+      },
+      "SupplyChainGood": {
+        "type": "object",
+        "properties": {
+          "exportedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "importedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "madeFrom": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "symbol"
         ]
       },
       "SystemMarkets": {
