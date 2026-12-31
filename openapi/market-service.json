@@ -39,7 +39,7 @@
     },
     "/api/market/v1/systems/{systemSymbol}/goods/{goodSymbol}/history": {
       "get": {
-        "description": "Stored data only, for everybody: never a game call. For each market: its last point before `from` (the price in force at the start), then its points from `from` to `to`, oldest first. The window holds the newest 2000 points at most over all markets, and `truncated` says whether older ones were left out. Markets are sorted by waypoint symbol; one with no point up to `to` is left out.",
+        "description": "Stored data only, for everybody: never a game call. For each market: its last point before `from` (the price in force at the start), then its points from `from` to `to`, oldest first. The window holds the newest 2000 points at most over all markets, and `truncated` says whether older ones were left out; the answer's `from` is then the time of the oldest kept one, and each market's price in force there is given. Markets are sorted by waypoint symbol; one with no point up to `to` is left out.",
         "operationId": "systemPriceHistory",
         "parameters": [
           {
@@ -143,6 +143,59 @@
           }
         },
         "summary": "Every stored market of a system",
+        "tags": [
+          "Market"
+        ]
+      }
+    },
+    "/api/market/v1/systems/{systemSymbol}/opportunities": {
+      "get": {
+        "description": "Stored data only, for everybody: never a game call. A good bought where it is an `EXPORT` or `EXCHANGE` (at `purchasePrice`) and sold where it is an `IMPORT` or `EXCHANGE` (at `sellPrice`), with `difference` above zero. Largest difference first; `truncated` says whether the limit left some out. `buyReadAt` and `sellReadAt` say when the two prices were read: drop rows too old for you. `distance` is absent while the coordinates are unknown. Rows are recomputed when one of their two markets is read.",
+        "operationId": "opportunities",
+        "parameters": [
+          {
+            "description": "System symbol, e.g. X1-FQ86",
+            "in": "path",
+            "name": "systemSymbol",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Most rows to answer, 1 to 1000",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemOpportunities"
+                }
+              }
+            },
+            "description": "The opportunities"
+          },
+          "400": {
+            "description": "Malformed system symbol or limit"
+          },
+          "401": {
+            "description": "auth-service says a presented token is not active"
+          },
+          "503": {
+            "description": "The store or auth-service is unavailable"
+          }
+        },
+        "summary": "The trade opportunities of a system",
         "tags": [
           "Market"
         ]
@@ -376,6 +429,64 @@
           "type"
         ]
       },
+      "Opportunity": {
+        "type": "object",
+        "properties": {
+          "buyReadAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "buyTradeVolume": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "buyWaypointSymbol": {
+            "type": "string"
+          },
+          "difference": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "distance": {
+            "type": "number",
+            "format": "double"
+          },
+          "good": {
+            "type": "string"
+          },
+          "purchasePrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellPrice": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellReadAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sellTradeVolume": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sellWaypointSymbol": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "buyReadAt",
+          "buyTradeVolume",
+          "buyWaypointSymbol",
+          "difference",
+          "good",
+          "purchasePrice",
+          "sellPrice",
+          "sellReadAt",
+          "sellTradeVolume",
+          "sellWaypointSymbol"
+        ]
+      },
       "PriceHistory": {
         "type": "object",
         "properties": {
@@ -466,6 +577,28 @@
         "required": [
           "markets",
           "systemSymbol"
+        ]
+      },
+      "SystemOpportunities": {
+        "type": "object",
+        "properties": {
+          "opportunities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Opportunity"
+            }
+          },
+          "systemSymbol": {
+            "type": "string"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "opportunities",
+          "systemSymbol",
+          "truncated"
         ]
       },
       "SystemPriceHistory": {
