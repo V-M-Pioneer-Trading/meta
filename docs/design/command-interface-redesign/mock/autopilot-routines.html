@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS · Autopilot · Routines · what a ship does in one cycle, and which ships are on which step</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{scrollbar-width:thin;scrollbar-color:#33333e transparent}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="height:100vh;min-height:720px;box-sizing:border-box;padding:8px;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);row-gap:4px;background:#000;color:#f5f6fa;font-family:Antonio,'Arial Narrow',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase">
+<div style="background:#ff9900;border-radius:44px 0 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 4px;color:#000;font-weight:700;font-size:16px">V&amp;M</div>
+<div style="position:relative;z-index:5;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:4px;height:30px;flex:none">
+<div style="flex:1;min-width:0;background:#ff9900;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#000;font-size:12px;font-weight:700">SY-PZ26</div>
+<div style="width:56px;background:#ffbb88"></div><div style="width:20px;background:#7788ff"></div>
+<button style="background:#15151c;color:#f5f6fa;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#33cc99"></span>6/6 services</button><div style="position:relative;display:flex">
+<button onClick="{{lcToggle}}" aria-expanded="{{lcOpen}}" style="background:{{lcBg}};color:#000;padding:0 16px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px">{{lcLabel}}<span style="font-size:11px">▾</span></button>
+<sc-if value="{{lcOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:36px;width:350px;background:#000;border-left:12px solid {{lcBg}};border-top:5px solid {{lcBg}};border-radius:22px 0 0 0;box-shadow:0 0 0 4px #000,0 12px 30px #000;padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:700;color:{{lcBg}}">{{lcState}}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Earning</span><span>41,200 cr/h</span></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-size:12px;color:#9a9aa5">Open problems</span><span>3 · 2 supervisor · 1 nobody</span></div>
+<div style="display:flex;gap:3px;border-radius:17px;overflow:hidden">
+<sc-if value="{{lcArmed}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcPause}}" style="flex:1;height:34px;background:#ffcc33;color:#000;font-weight:700">Pause</button></sc-if>
+<sc-if value="{{lcNotArmed}}" hint-placeholder-val="{{ false }}"><button onClick="{{lcArm}}" style="flex:1;height:34px;background:#33cc99;color:#000;font-weight:700">Arm</button></sc-if>
+<sc-if value="{{lcCanAbort}}" hint-placeholder-val="{{ true }}"><button onClick="{{lcAbort}}" style="flex:1;height:34px;background:#dd4444;color:#000;font-weight:700">Abort</button></sc-if>
+</div>
+<a href="ZI1-Autopilot-Status.dc.html" style="color:#a9b4ff;font-size:13px">Open the autopilot page ›</a>
+</div>
+</sc-if>
+</div><button aria-label="Operator menu" style="background:#ff9966;color:#000;font-weight:700;border-radius:0 15px 15px 0;padding:0 18px 0 14px">MR</button>
+</div>
+<span style="position:absolute;left:0;top:30px;width:26px;height:26px;background:radial-gradient(circle at 100% 100%,transparent 25.5px,#ff9900 26px)"></span>
+<div style="height:30px;display:flex;align-items:center;gap:22px;padding-left:40px;white-space:nowrap"><span style="color:#ff9900;font-size:19px;font-weight:700">Radomsky</span>
+<span style="color:#9a9aa5">Credits <span style="color:#f5f6fa;font-weight:600;font-size:16px">175,000</span></span>
+<span style="color:#9a9aa5">Faction <span style="color:#f5f6fa;font-weight:600">Cosmic</span></span>
+<span style="color:#9a9aa5">Ships <span style="color:#f5f6fa;font-weight:600">2</span></span>
+</div>
+</div>
+<nav aria-label="Sections" style="display:flex;flex-direction:column;gap:4px;min-height:0"><a href="Z1-LCARS-Fleet.dc.html" aria-current="false" style="height:44px;flex:none;background:#ffbb88;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">01</span><span>Overview</span></a><a href="ZH1-Fleet-Table-Card.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">02</span><span>Fleet</span></a><a href="ZI1-Autopilot-Status.dc.html" aria-current="page" style="height:44px;flex:none;background:#f5f6fa;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">03</span><span>Autopilot</span></a><a href="ZJ1-Trading.dc.html" aria-current="false" style="height:44px;flex:none;background:#cc88ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">04</span><span>Trading</span></a><a href="ZG1-Contracts-List-Card.dc.html" aria-current="false" style="height:44px;flex:none;background:#7788ff;color:#000;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;font-weight:700;font-size:13px;text-decoration:none"><span style="font-size:11px;font-weight:600">05</span><span>Contracts</span></a><div style="flex:1;min-height:20px;background:#ff9966;border-radius:0 0 0 30px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 10px 10px;color:#000;font-size:12px;font-weight:600">AP-0004</div></nav>
+<div style="min-width:0;min-height:0;padding-left:10px;display:flex;flex-direction:column;gap:8px">
+
+<div style="display:flex;align-items:center;height:44px;gap:16px;background:#15151c;border-radius:22px;padding:0 6px 0 18px;flex:none;white-space:nowrap"><span style="font-size:19px;font-weight:700;color:#33cc99">Autopilot</span><span style="font-size:12px;font-weight:700;color:#000;background:#ffcc33;padding:0 6px">Example · the routines are real, ships and money invented</span><span style="flex:1"></span><div style="display:flex;gap:3px;border-radius:16px;overflow:hidden"><a href="ZI1-Autopilot-Status.dc.html" style="height:32px;padding:0 18px;background:#3a2d22;color:#ffbb88;font-weight:700;display:flex;align-items:center;text-decoration:none">Status</a><a href="ZI2-Autopilot-Knobs.dc.html" style="height:32px;padding:0 18px;background:#3a2d22;color:#ffbb88;font-weight:700;display:flex;align-items:center;text-decoration:none">Knobs</a><a href="Z10-LCARS-Log.dc.html" style="height:32px;padding:0 18px;background:#3a2d22;color:#ffbb88;font-weight:700;display:flex;align-items:center;text-decoration:none">Log</a><a href="ZQ2-Autopilot-Routines.dc.html" style="height:32px;padding:0 18px;background:#ffbb88;color:#000;font-weight:700;display:flex;align-items:center;text-decoration:none">Routines</a></div><button style="height:32px;padding:0 16px;border-radius:16px;background:transparent;color:#f5f6fa;box-shadow:inset 0 0 0 1px #55556a;font-weight:700">Replan now</button></div>
+<div style="flex:1;min-height:0;display:flex;gap:16px">
+<section style="position:relative;border-left:12px solid #ff9966;border-top:5px solid #ff9966;border-radius:22px 0 0 0;margin-top:10px;padding:14px 0 0 10px;display:flex;flex-direction:column;gap:8px;min-height:0;width:380px;flex:none;display:flex;flex-direction:column"><span style="position:absolute;top:-13px;right:14px;background:#000;padding:0 8px;font-size:15px;line-height:20px;font-weight:700;color:#ff9966;white-space:nowrap">Routines · 3</span><div style="display:flex;flex-direction:column;gap:3px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="display:flex;align-items:center;gap:10px;padding:0 10px;height:34px;background:#15151c;font-size:14px;white-space:nowrap;height:56px;flex:none;background:{{r.bg}};border-left:4px solid {{r.edge}};text-align:left;color:#f5f6fa"><span style="width:10px;height:10px;flex:none;background:{{r.col}}"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">{{r.name}}</b><span style="font-size:12px;color:#9a9aa5;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:.02em">{{r.text}}</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><b style="font-size:14px;color:{{r.nc}}">{{r.net}}</b><span style="font-size:12px;color:#9a9aa5">{{r.ships}}</span></span></button></sc-for></div>
+<span style="font-size:12px;line-height:17px;color:#9a9aa5;text-transform:none;letter-spacing:.02em;padding:6px 4px 0">A routine is what a ship does in one cycle of a kind of work. These three are built into the service. Trade, siphoning, construction and the roles of a route appear here when they are built.</span>
+<span style="font-size:12px;line-height:17px;color:#9a9aa5;text-transform:none;letter-spacing:.02em;padding:0 4px">Reading only: a routine cannot be changed here yet.</span></section>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;margin-top:10px">
+<div style="display:flex;flex-direction:column;gap:4px;flex:none"><div style="display:flex;align-items:baseline;gap:14px"><b style="font-size:24px;color:{{rCol}};flex:1">{{rName}}</b><span style="font-size:12px;color:#9a9aa5;white-space:nowrap">Built in · {{rShips}} · {{rNet}} over 6 h</span></div><span style="font-size:13px;line-height:18px;text-transform:none;letter-spacing:.02em;color:#c9c9d2">{{rText}}</span></div>
+<div style="display:flex;flex-direction:column;gap:3px;overflow:auto;min-height:0"><sc-for list="{{flow}}" as="x" hint-placeholder-count="6"><sc-if value="{{x.isLoop}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;font-size:13px;color:#9a9aa5;flex:none"><b style="color:#a9b4ff;font-size:15px">↻</b><span>Repeat until {{x.cond}}</span><span style="font-size:11px;text-transform:none;letter-spacing:.02em;color:#6a6a78">{{x.raw}}</span></div></sc-if>
+<sc-if value="{{x.isEnd}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;font-size:13px;color:#9a9aa5;flex:none"><b>■</b><span>End of the cycle: the ship goes back to the planner</span></div></sc-if>
+<sc-if value="{{x.isStep}}" hint-placeholder-val="{{ true }}"><button onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;margin-left:{{x.ml}}px;background:{{x.bg}};border-left:4px solid {{x.edge}};text-align:left;color:#f5f6fa;flex:none"><span style="width:18px;font-size:12px;color:#9a9aa5;font-weight:700">{{x.n}}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><b style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{x.words}}</b><span style="font-size:11px;color:#6a6a78;text-transform:none;letter-spacing:.02em">{{x.raw}}</span></span><span style="display:flex;gap:4px;flex:none"><sc-for list="{{x.ships}}" as="s" hint-placeholder-count="1"><b style="height:24px;padding:0 8px;display:flex;align-items:center;font-size:12px;background:{{s.bg}};color:{{s.col}}">{{s.n}}</b></sc-for></span></button></sc-if></sc-for></div>
+<span style="font-size:12px;line-height:17px;color:#9a9aa5;text-transform:none;letter-spacing:.02em;flex:none">A block on a step is a ship that is on it now; red is a ship that keeps failing there. Orbit, dock, refuelling and cooldowns are not steps: each action does them by itself.</span>
+</div>
+<div style="width:400px;flex:none;margin-top:10px;background:#15151c;padding:18px;display:flex;flex-direction:column;gap:12px;align-self:flex-start">
+<div style="display:flex;align-items:baseline;gap:10px"><span style="flex:1;font-size:20px;font-weight:700">{{cTitle}}</span><span style="font-size:12px;color:#9a9aa5">Step {{cN}}</span></div>
+<span style="font-size:14px;line-height:20px;text-transform:none;letter-spacing:.02em">{{cSelf}}</span>
+<div style="display:flex;flex-direction:column;font-size:14px"><sc-for list="{{cLines}}" as="l" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:12px;min-height:28px;align-items:center;border-bottom:1px solid #22222c"><span style="color:#9a9aa5">{{l.k}}</span><span style="font-weight:700;text-align:right;color:{{l.c}}">{{l.v}}</span></div></sc-for></div>
+<span style="font-size:12px;color:#9a9aa5">On this step now · {{cCount}}</span>
+<div style="display:flex;flex-direction:column;gap:3px"><sc-for list="{{cShips}}" as="s" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:10px;padding:0 10px;height:34px;background:#15151c;font-size:14px;white-space:nowrap;height:44px;border-left:4px solid {{s.edge}}"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><b>{{s.name}}</b><span style="font-size:12px;color:{{s.sc}};overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:.02em">{{s.note}}</span></span><a href="ZE1-Ship-Full.dc.html" style="font-size:12px;font-weight:700;color:#a9b4ff;text-decoration:none">Open ship ›</a></div></sc-for></div>
+<sc-if value="{{cNone}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#9a9aa5;text-transform:none;letter-spacing:.02em">No ship is on this step.</span></sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function lcVals(self) { const S = self.state, M = { armed: ['#33cc99', 'Autopilot · armed', 'Armed · live · orders go to the fleet'], paused: ['#ffcc33', 'Autopilot · paused', 'Paused · ships finish their step, then wait'], aborted: ['#dd4444', 'Autopilot · aborted', 'Aborted · everything stopped'] }[S.lcMode];
+  const set = function (m) { return function () { self.setState({ lcMode: m }); }; };
+  return { lcOpen: S.lcOpen, lcBg: M[0], lcLabel: M[1], lcState: M[2], lcToggle: function () { self.setState({ lcOpen: !S.lcOpen }); },
+    lcArmed: S.lcMode === 'armed', lcNotArmed: S.lcMode !== 'armed', lcCanAbort: S.lcMode !== 'aborted', lcPause: set('paused'), lcArm: set('armed'), lcAbort: set('aborted') }; }
+class Component extends DCLogic {
+state = { lcOpen: false, lcMode: 'armed', kind: 'mining', step: 'EXTRACT' };
+renderVals() { return Object.assign(lcVals(this), this.rv()); }
+rv() {
+const self = this, S = this.state;
+const R = {"mining": {"name": "Mining", "col": "#ffbb88", "text": "Survey and extract until the hold is full, then sell until it is empty.", "net": "+12,900 cr/h", "flow": [{"t": "s", "n": 1, "phase": "TRAVEL_TO_ASTEROID", "action": "goTo", "place": "assignedField", "ind": 0}, {"t": "l", "cond": "cargoFull", "ind": 0}, {"t": "s", "n": 2, "phase": "SURVEY", "action": "survey", "place": null, "ind": 1}, {"t": "s", "n": 3, "phase": "EXTRACT", "action": "extract", "place": null, "ind": 1}, {"t": "l", "cond": "holdEmpty", "ind": 0}, {"t": "s", "n": 4, "phase": "TRAVEL_TO_MARKET", "action": "goTo", "place": "bestMarket", "ind": 1}, {"t": "s", "n": 5, "phase": "SELL", "action": "sellHold", "place": null, "ind": 1}, {"t": "e"}]}, "contract": {"name": "Contract", "col": "#7788ff", "text": "Sell what else is aboard, then buy what is owed and deliver it until all is delivered, then fulfil.", "net": "+9,400 cr/h", "flow": [{"t": "l", "cond": "noOtherGoods", "ind": 0}, {"t": "s", "n": 1, "phase": "CONTRACT_TRAVEL_TO_SELL", "action": "goTo", "place": "contractBuyer", "ind": 1}, {"t": "s", "n": 2, "phase": "CONTRACT_SELL", "action": "sellOthers", "place": null, "ind": 1}, {"t": "l", "cond": "contractDelivered", "ind": 0}, {"t": "s", "n": 3, "phase": "CONTRACT_TRAVEL_TO_MARKET", "action": "goTo", "place": "contractMarket", "ind": 1}, {"t": "s", "n": 4, "phase": "CONTRACT_PURCHASE", "action": "buyOwed", "place": null, "ind": 1}, {"t": "s", "n": 5, "phase": "CONTRACT_TRAVEL_TO_DESTINATION", "action": "goTo", "place": "contractDestination", "ind": 1}, {"t": "s", "n": 6, "phase": "CONTRACT_DELIVER", "action": "deliver", "place": null, "ind": 1}, {"t": "s", "n": 7, "phase": "CONTRACT_FULFILL", "action": "fulfil", "place": null, "ind": 0}, {"t": "e"}]}, "scout": {"name": "Scout", "col": "#66ddee", "text": "Fly to the assigned market and read it.", "net": "−300 cr/h", "flow": [{"t": "s", "n": 1, "phase": "SCOUT_TRAVEL", "action": "goTo", "place": "assignedMarket", "ind": 0}, {"t": "s", "n": 2, "phase": "SCOUT_REFRESH", "action": "readMarket", "place": "assignedMarket", "ind": 0}, {"t": "e"}]}};
+const ACT = {"goTo": "Fly to", "readMarket": "Read the market", "survey": "Survey", "extract": "Extract", "sellHold": "Sell the hold", "sellOthers": "Sell what is not for the contract", "buyOwed": "Buy what the contract still needs", "deliver": "Deliver", "fulfil": "Fulfil the contract"}, PLACE = {"assignedMarket": "the assigned market", "assignedField": "the assigned field", "bestMarket": "the best market", "contractBuyer": "a buyer for the other goods", "contractMarket": "the contract’s market", "contractDestination": "the contract’s destination"}, COND = {"cargoFull": "the hold is full", "holdEmpty": "the hold is empty", "noOtherGoods": "nothing else is aboard", "contractDelivered": "everything is delivered"}, SELF = {"goTo": "Leaves the dock, flies and waits for the arrival by itself.", "readMarket": "Docks, tops the tank up and reads the prices.", "survey": "Goes to orbit and waits out the cooldown by itself.", "extract": "Goes to orbit and waits out the cooldown by itself. One extraction per cooldown.", "sellHold": "Docks at the market that pays most for what is aboard, tops the tank up and sells in lots of the market’s trade volume. Stays on this step until nothing more sells here.", "sellOthers": "Docks and sells every good the contract does not ask for.", "buyOwed": "Docks, tops the tank up and buys as much of the owed good as the hold, the trade volume and the cash floor allow.", "deliver": "Docks and delivers what is aboard for the contract.", "fulfil": "One call: the contract pays out."};
+const SHIPS = {"mining": {"EXTRACT": [["Radomsky-8", "hold 12 of 15 · cooling down 42 s", 0], ["Radomsky-17", "refused 3× in a row: the hold is full and no market in reach buys the ore", 1]], "TRAVEL_TO_MARKET": [["Radomsky-21", "under way to A1 · arrives in 4 min", 0]]}, "contract": {"CONTRACT_TRAVEL_TO_DESTINATION": [["Radomsky-9", "under way to H58 · arrives in 6 min · 48 of 120 delivered", 0]]}, "scout": {"SCOUT_REFRESH": [["Radomsky-2", "docked at A1 · reading the market", 0]]}};
+const first = { mining: 'EXTRACT', contract: 'CONTRACT_TRAVEL_TO_DESTINATION', scout: 'SCOUT_REFRESH' };
+const words = function (x) { return x.action === 'goTo' ? 'Fly to ' + PLACE[x.place] : ACT[x.action]; };
+const r = R[S.kind], on = SHIPS[S.kind] || {};
+const count = function (k) { let n = 0; const o = SHIPS[k] || {}; Object.keys(o).forEach(function (p) { n += o[p].length; }); return n; };
+const rows = Object.keys(R).map(function (k) { const v = R[k], sel = k === S.kind, n = count(k); return { name: v.name, text: v.text, col: v.col, net: v.net, nc: v.net.charAt(0) === '−' ? '#ffcc33' : '#33cc99', ships: n + (n === 1 ? ' ship' : ' ships') + ' · ' + v.flow.filter(function (x) { return x.t === 's'; }).length + ' steps', on: sel, bg: sel ? '#2a2114' : '#15151c', edge: sel ? '#ff9966' : 'transparent', pick: function () { self.setState({ kind: k, step: first[k] }); } }; });
+const flow = r.flow.map(function (x) {
+  if (x.t === 'l') return { isLoop: true, isEnd: false, isStep: false, cond: COND[x.cond], raw: x.cond };
+  if (x.t === 'e') return { isLoop: false, isEnd: true, isStep: false };
+  const sel = x.phase === S.step, sh = on[x.phase] || [];
+  return { isLoop: false, isEnd: false, isStep: true, n: x.n, words: words(x), raw: x.phase + ' · ' + x.action + (x.place ? ' · ' + x.place : ''), ml: x.ind * 22, on: sel, bg: sel ? '#1b1e2c' : '#0c0c10', edge: sel ? r.col : 'transparent', ships: sh.map(function (s) { return { n: s[0].split('-')[1], bg: s[2] ? '#ff5544' : r.col, col: '#000' }; }), pick: function () { self.setState({ step: x.phase }); } };
+});
+const cur = r.flow.filter(function (x) { return x.phase === S.step; })[0] || r.flow[0], cs = on[cur.phase] || [];
+return { rows: rows, flow: flow, rName: r.name, rCol: r.col, rText: r.text, rShips: count(S.kind) + (count(S.kind) === 1 ? ' ship on it' : ' ships on it'), rNet: r.net,
+  cTitle: words(cur), cN: cur.n, cSelf: SELF[cur.action],
+  cLines: [{ k: 'Action', v: cur.action, c: '#f5f6fa' }, { k: 'Place', v: cur.place ? PLACE[cur.place] : '—', c: '#f5f6fa' }, { k: 'Phase name', v: cur.phase, c: '#c9c9d2' }],
+  cCount: cs.length, cNone: cs.length === 0, cShips: cs.map(function (s) { return { name: s[0], note: s[1], sc: s[2] ? '#ff8877' : '#9a9aa5', edge: s[2] ? '#ff5544' : 'transparent' }; }) };
+}
+}
+</script>
+</body>
+</html>
